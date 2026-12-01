@@ -254,7 +254,7 @@ Next up is the CITATION_NAME_UPDATER section:
 
 [CITATION_NAME_UPDATER]
 MAKE_CHANGES = off
-TEMPLATE_DEFAULT = on
+ALWAYS_USE_DEFAULT_TEMPLATE = on
 TEMPLATE_FROM_SOURCE_TEMPLATE = off
 CUSTOM_TEMPLATE =
 
@@ -269,24 +269,25 @@ Always leave this off for the first run.
 With this set to off, no changes will be made to the database, but the report
 will show exactly what your filter selections have done.
 
-It will also list the default template for all source templates encountered.
-This section of text will be very helpful when writing your own templates as it
-gives the names of all the citation data fields.
+It will also list the default template for all source templates encountered, along with
+any Citation Name Template defined for that source template. This section of text will be 
+very helpful when writing your own templates as it gives the names of all the citation 
+data fields.
 
-TEMPLATE_DEFAULT  on / off
+ALWAYS_USE_DEFAULT_TEMPLATE  on / off
 If on, then the default template defined by the citations name's source template
 is used to update the citations selected by the FILTER section parameters.
 It overrides the next two parameters, TEMPLATE_FROM_SOURCE_TEMPLATE and
 CUSTOM_TEMPLATE.
 
-If TEMPLATE_DEFAULT is off, the the other options are considered.
+If ALWAYS_USE_DEFAULT_TEMPLATE is off, the the next options are considered.
 
 TEMPLATE_FROM_SOURCE_TEMPLATE  on / off
 If on, then for each citation, its source template is examined. If the source
 template has a RM v12 custom template defined (or at least the value in
 non-blank), then it will be used for all its citations.
-If the source template does not have a citation name template, then the citation
-name is changed to blank.
+If the source template does not have a citation name template, then the default
+template defined by the source template is used.
 "on" for this parameter overrides the next option.
 
 CUSTOM_TEMPLATE may be set to a text string.
@@ -855,5 +856,5 @@ SOFTWARE.
 ================================================================================
 Suite Version: 1.2.0 BETA
 Utility Version: 0.9 BETA
-Built: 2026-11-27 15:20:16
+Built: 2026-12-01 08:41:58
 ================================================================================

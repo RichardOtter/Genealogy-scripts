@@ -30,7 +30,7 @@ import xml.etree.ElementTree as ET
 #    FILTER   USE_REGEXP
 
 #   CITATION_NAME_UPDATER  MAKE_CHANGES
-#   CITATION_NAME_UPDATER  TEMPLATE_DEFAULT
+#   CITATION_NAME_UPDATER  ALWAYS_USE_DEFAULT_TEMPLATE
 #   CITATION_NAME_UPDATER  TEMPLATE_FROM_SOURCE_TEMPLATE
 #   CITATION_NAME_UPDATER  CUSTOM_TEMPLATE
 
@@ -64,10 +64,10 @@ def run_update_citation_name(config, db_connection, report_file):
 
     use_regexp = RMc.get_bool_option(config, "FILTER", "USE_REGEXP")
     make_changes = RMc.get_bool_option(config, "CITATION_NAME_UPDATER", "MAKE_CHANGES")
-    template_default = RMc.get_bool_option(
-        config, "CITATION_NAME_UPDATER", "TEMPLATE_DEFAULT")
+    always_use_default_template = RMc.get_bool_option(
+        config, "CITATION_NAME_UPDATER", "ALWAYS_USE_DEFAULT_TEMPLATE")
 
-    if template_default:
+    if always_use_default_template:
         template_from_source_template = False
         custom_template = ""
     else:
@@ -317,8 +317,8 @@ def run_update_citation_name(config, db_connection, report_file):
     template_data = {}
     citations_missing_template = []
 
-    # Build template_data from selected_rows (index 3=s.TemplateID, 5=st.FieldDefs, 6=st.Name)
-    for (citation_id, _, _, template_id, _, field_defs_xml,
+    # Build template_data from selected_rows (index 3=s.TemplateID, 4=st.CitationName, 5=st.FieldDefs, 6=st.Name)
+    for (citation_id, _, _, template_id, source_template_citation_name, field_defs_xml,
          template_name, _, _) in selected_rows:
         if template_id is None:
             citations_missing_template.append(citation_id)
@@ -337,7 +337,7 @@ def run_update_citation_name(config, db_connection, report_file):
                 display_name = template_name if template_name else f"Template {template_id}"
 
             template_data[template_id] = (
-                display_name, definitions, default_template)
+                display_name, definitions, default_template, source_template_citation_name)
 
     report_file.write("\n+=+=+=+= Default templates for SourceTemplate used by selected citations\n")
     if not template_data:
@@ -345,12 +345,14 @@ def run_update_citation_name(config, db_connection, report_file):
     else:
         report_file.write(f"Found {len(template_data)} source template(s)\n")
     for template_id in sorted(template_data.keys()):
-        template_name, _, default_template = template_data[template_id]
+        template_name, _, default_template, citation_name_template = template_data[template_id]
+        citation_name_display = citation_name_template if citation_name_template else "(blank)"
         report_file.write(
             f"\nSource template {template_id}: {template_name}\n"
-            f"{default_template}\n\n")
+            f"Default template: {default_template}\n"
+            f"Citation Name Template: {citation_name_display}\n\n")
 
-    if not template_default and not template_from_source_template and len(template_data) > 1:
+    if not always_use_default_template and not template_from_source_template and len(template_data) > 1:
         raise RMc.RM_Py_Exception(
             "ERROR: CUSTOM_TEMPLATE requires all selected citations to "
             "use the same source template. No changes were made.")
@@ -362,14 +364,14 @@ def run_update_citation_name(config, db_connection, report_file):
          source_template_citation_name, _, _, source_name, source_id) in selected_rows:
         if template_id is None:
             continue
-        _, definitions, default_template = template_data[template_id]
+        _, definitions, default_template, _ = template_data[template_id]
         citation_fields = parse_xml_fields(
             citation_fields_xml, "Citation Fields", f"citation {citation_id}")
 
-        if template_default:
+        if always_use_default_template:
             template = default_template
         elif template_from_source_template:
-            template = source_template_citation_name or ""
+            template = source_template_citation_name or default_template
         else:
             template = custom_template
 
