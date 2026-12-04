@@ -85,6 +85,10 @@ COPY_DEFINITIONS = [
     {
         "source": SOURCE_FOLDER / "Mini report" / "MiniReport.pyw",
         "name": "99  MiniReport.pyw",
+    },
+    {
+        "source": SOURCE_FOLDER / "Citation name updater" / "CitationNameUpdater.py",
+        "name": "99  CitationNameUpdater.py",
     }
 
 ]

@@ -1,84 +1,154 @@
-Update all files in local git repo - make sure main branch is correct.
-
-For now, building from Main branch from local files
-
-
+===========================================DIV50==
 First test any changes to the build util scripts and configuration files.
 Confirm old and current version numbers are correct.
-BuildRelease.py
 projects-to-build.yaml
 _util_info.yaml
 
-Confirm documentation correct, both the top level ReadMe in the doc folder
-and the individual ReadMe's for each utility.
+Run test build-
+build-suite-distribution.py
 
-Do a test run of the main build script in repo\dev util scripts
+Move the generated release folder form the repo to-
+"C:\Users\rotter\dev\Genealogy\Genealogy-scripts builds\in test phase"
+
+check that it looks right
+version number, correct projects and names
+each project has correct files
+top level read me file
+
+
+===========================================DIV50==
+Update all files in local git repo.
+
+Make sure main branch is correct.
+
+For now, building from Main branch from local files
+
+===========================================DIV50==
+Docs
+
+Confirm documentation correct in the top level ReadMe.
+"C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\doc\_ReadMe Top Level.txt"
+
+Confirm documentation correct in the project level ReadMe in the 
+"C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\doc\docs-generated"
+
+The distributed readme files have a build date at end, 
+so do a new Doc build before release.
+
+in "dev util scripts/Build doc" folder-
+ run-
+ Build-ReadMe-files.py
+ uses template and reuse library files to create the ReadMe in generated-docs
+ It uses project list in projects-to-build.yaml to determine what to build.
+
+ run-
+ Copy-ReadMe-to-Projects.py
+ This overwrites all ReadMe files in the project folders
+ with the corresponding file currently in:
+"C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\doc\docs-generated"
+
+
+===========================================DIV50==
+Build script
 
 Run the main build script in dev util scripts:
-BuildRelease.py
+build-suite-distribution.py
 from its normal location
-
 
 The Release Folder is created in the repo RM folder. A typical name is-
 Release RM_Utilities_Suite_v1.0.2 2025-01-01_155604
 
+Move the generated release folder form the repo to-
+"C:\Users\rotter\dev\Genealogy\Genealogy-scripts builds\in test phase"
+
 If all OK-
+Do a git dif to see what's new.
+Do final local checkin before build.
+
 push all code to github main
+push main origin
 
 
-RELEASE PROCEDURE for GitHub
+===========================================DIV50==
 see build script output for git tag name, git release title and git commands
 
+e.g.
+-------------------------------
+Release tag and name for Release on GitHub
 
-tag local with command line
-write tag comment in default text editor, save and close.
-(with notepad, must do an explicit save before quitting notepad.)
+tag git:
+git tag --annotate RM_Utilities_Suite_v1.2.0
+Write text in default text editor, save and close. Perhaps mini release notes
 
-Perhaps mini release notes?
+Push tag to github:
+git push origin RM_Utilities_Suite_v1.2.0
+
+Draft a release, titled:
+RM_Utilities_Suite v1.2.0
+-------------------------------
+
+
+
+
+then do the local tag. the tag name cannot have embedded spaces:
+use format like-
+RM_Utilities_Suite_v1.0.2
+and
+RM_Utilities_Suite_v1.2.0-BETA-2    start with BETA-1 and increment
+
+git tag TAG_NAME   or git tag --annotate TAG_NAME
+
+
+Can use annotated tag if want to include some release notes etc, or regular tags
+when there is nothing to note.
+
+(for annotate, suggest do this first-
+git config --global core.editor "code --wait --new-window"
+to use a reasonable editor
+with notepad and code?, must do an explicit save before quitting.
+)
 
 push tag with command line
+git push origin TAG_NAME
 
 
-
-That subfolder should be moved to the upper level Releases folder when done.
-
+===========================================DIV50==
 Draft a release at Github
+
+  select the correct tag
   see build output for release Title
   Check previous title for pattern (use spaces in title, not in tag)
   Select the git tag in the drop down list
+
+  For release name, use format like
+  RM_Utilities_Suite v1.2.0 BETA-2
+  RM_Utilities_Suite v1.2.0
+
+  The release build folder won't have the -N after the build type, but it has a timestamp.
+
 Add the zip file
-Save as draft and let it sit and age for a while
+Save as draft and let it sit and age for a while-
+or mark it pre-release so it is not linked to the "latest" url.
 Publish the release
 Update website.
 Write an announcement post to groups.
 
 
 
+===========================================DIV50==
+Move the generated release folder form-
+"C:\Users\rotter\dev\Genealogy\Genealogy-scripts builds\in test phase"
+to:
+"C:\Users\rotter\dev\Genealogy\Genealogy-scripts builds\RM_Utilities_Suite_releases"
+
+
+
+
+
+
 see -  https://git-scm.com/docs/git-tag
 tags can be deleted and or renamed-  see   https://phoenixnap.com/kb/git-rename-tag
 
-
-Required software
-
-Python language
-	from Python.org
-	or
-	Microsoft store
-
-python.exe -m pip install --upgrade pip
-pip install --upgrade PyYAML
-
-
-For a new Python install or for each upgrade of python, do the following:
-
-Add to path-
-C:\Users\rotter\AppData\Local\Programs\Python\PythonNNN\Scripts
-(or update existing path to new ver number)
-
-confirm pip is working or install pip 
-Currently, see:  https://pip.pypa.io/en/stable/installation/
-
-Install these packages:
-
-pip install PyYAML
-
+For environment set up and build tools, python packages, etc
+see-
+"C:\Users\rotter\dev\Genealogy\repo Maintenance\Python info\Python update procedure and winget.txt"

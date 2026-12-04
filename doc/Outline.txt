@@ -1,6 +1,6 @@
 =========================================================================DIV80==
 <LONG-DESCRIPTIVE-NAME>
-<PY-FILE-NAME>
+{SCRIPT_NAME}
 
 INCLUDE: LIB_INTRO
 =========================================================================DIV80==
@@ -44,6 +44,8 @@ INCLUDE: LIB_USE_NEW_DB
 CONSTANT
 ONLY in the 2 big change scripts
 =========================================================================DIV80==
+INCLUDE: LIB_APPENDIX_PYTHON
+=========================================================================DIV80==
 INCLUDE: LIB_APPENDIX_DB_NEW_LOCATION
         ONLY in TestExternalFiles and ExternalFilesInfo
 INCLUDE: LIB_APPENDIX_CONFIG_DETAILS
@@ -54,10 +56,9 @@ INCLUDE: LIB_APPENDIX_CONFIG_MAPPING
 
 INCLUDE: LIB_APPENDIX_CONFIG_ENCODE
 =========================================================================DIV80==
-INCLUDE: LIB_APPENDIX_PYTHON
-=========================================================================DIV80==
-INCLUDE: LIB_APPENDIX_UNIFUZZ64DLL
-        ONLY in RunSQL & LumpSources
+INCLUDE: LIB_APPENDIX_RMNOCASE
+        ONLY in RunSQL & LumpSources & CitationNameUpdater
+INCLUDE: LIB_APPENDIX_REGEXP
 =========================================================================DIV80==
 INCLUDE: LIB_APPENDIX_TROUBLE
 VARIABLE

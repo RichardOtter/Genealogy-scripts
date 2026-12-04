@@ -1,5 +1,7 @@
 # Note on the Collation RMNOCASE
 
+## Background
+
 SQLite needs the ability to sort data. It does so by comparing two items and determining if one is equal, less than or greater than the other by using a collation function.
 
 This is from the official [SQLite documention](https://www.sqlite.org/quirks.html). It describes a peculiarity of SQLite:
@@ -24,36 +26,41 @@ RMNOCASE is the name of a custom collation used by the RM schema to do Unicode c
 
 Collations specified in the table declaration are the default collations for any index created using that column and are also the default collations used for the operators =, <, >, <=, >=, !=, IS, and IS NOT.
 
+
 RMNOCASE is designed to sort upper and lower case names together (not tested by me) like SQLite's builtin NOCASE collation.
 NOCASE does this for the 26 letters of the latin alphabet (ASCII), but not for accented characters or characters with diacritical marks found, for example, in many European languages.
 
-RMNOCASE is not part of SQLite. It's a piece of SW created by RM Inc. that functions as a SQLite extension. That software is proprietary and its specification has not be made public.
+RMNOCASE is not part of SQLite. It's a piece of software created by RM Inc. that functions as a SQLite extension. That software is proprietary and its specification has not be made public.
 
-A shared library (dll in Windows) that approximates the function of the RMNOCASE collation extension is on Tom Holden's site, SQLiteToolsForRootsMagic.com. We'll call it the "fake RMNOCASE". The actual name of the dll is "unifuzz64.dll"
-
-A key point is that unifuzz64.dll and the proprietary code found inside RootsMagic do not function identically.
+Various substitute RMNOCASE collations have been created.  See below.
 
 ## What to worry about
 
 While operating on a database with RootsMagic alone, there is no problem. The authentic RMNOCASE collation is always used.
 
-When working on a RootsMagic database externally, there can be issues if precautions are not take. This is because the authentic RMNOCASE collation function is not available outside the RM app and the fake RMNOCASE is used instead.
+When working on a RootsMagic database externally, there can be issues if precautions are not take. This is because the authentic RMNOCASE collation function is not available outside the RM app and a substitute RMNOCASE must be used instead, especially if data is updated.
 
 If names contain only the 26 Latin characters, it would seem that there should not be a problem because the fake and authentic RMNOCASE should produce the same results. NOT TESTED
 
-Indexes contain data that can be easily reconstructed by the SQLite command "reindex". However, if a database is opened and it already has an index created with, say the authentic RMNOCASE and one operates on the data using the fake RMNOCASE and an index using RMNOCASE collation is used, bad things may happen, especially if an index is updated.
+Indexes contain data that can be easily reconstructed by the SQLite command "reindex". 
+
+When a database is created in RM, it has a several indexes created with the authentic RMNOCASE.
+
+TODO
+
+ and one operates on the data indexed using the substitute RMNOCASE and an index using RMNOCASE collation is used, bad things may happen, especially if an index is updated.
 
 ## Workarounds
 
-When doing read-only queries externally, one can often include in the SQL statement a collation sequence that will override the defalut specified in the table declaration. This may mean that existing indexes won't be used which could impact speed.
+When doing read-only queries externally, one can often include in the SQL statement a collation sequence that will override the default specified in the table or index declaration. Existing indexes won't be used which will impact performance.
 
 For data modifying SQL, the safest procedure is-\
 -close the database in RM\
--open it in an external app and load the “fake” RMNOCASE collation extension\
+-open it in an external app and load the substitute RMNOCASE collation extension\
 -do a “ReIndex RMNOCASE;” SQL command\
 -do whatever SQL operations are desired, including updates and inserts\
 -close the database\
--open the database in RM and immediately use the RM tools to rebuild indexes.
+-open the database in RM and immediately use the RM database tools menu to rebuild indexes.
 
 Another idea-\
 Modify the RM database tables so that the they do not specify RMNOCASE. Once would have to move all of the data to the newly created tables, delete the old tables, and then rename the tables, and then rebuild the indexes.
@@ -63,8 +70,6 @@ Of course, one would want to create the corresponding SQL to return the schema b
 This can be easily done by dumping the database, change RMNOCASE => NOCASE in the DDL, and reimporting.
 No problems seems after brief testing in RM.
 
-
-
 Another idea-\
 Reverse engineer the real RMNOCASE collation and write an extension that implements it exactly.
 
@@ -73,13 +78,22 @@ https://github.com/RichardOtter/RMNOCASE_surrogate/
 
 
 Another idea-\
-The "sqlean" project by Anton Zhiyanov at: https://github.com/nalgeon/sqlean
-has a unicode aware collation SQLite database extension, that when loaded, overrides the default NOCASE collation. It could probably be modified to provide a RMNOCASE.
-
-Another idea-\
 Determine whether the RMNOCASE code used inside RM can\\could be extracted from the RootsMagic.exe file and then used as an extension by external apps. It is probably loaded at runtime as a dll so it make be extracted to a temp folder.
 
-### The Fake RMNOCASE: unifuzz64.dll
+## Substitute RMNOCASE SQLite loadable extensions
+
+A key point is that the substitute RMNOCASE collations and the proprietary code found inside RootsMagic do not necessarily function identically.
+
+The RMNOCASE implemented by RM INC on Windows and MacOS versions of TM 10 and 11 did not even function identically. see below
+
+### RMNOCASE_surrogate.dll
+
+A new attempt, November 2026, to create a substitute for RootsMagic's RMNOCASE as a loadable SQLite extension
+is located in GitHub.com in the repo-
+https://github.com/RichardOtter/RMNOCASE_surrogate
+
+
+### unifuzz64.dll
 
 direct download:\
 https://sqlitetoolsforrootsmagic.com/wp-content/uploads/2018/05/unifuzz64.dll
