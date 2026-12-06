@@ -116,7 +116,7 @@ output.
 
 The default name of the configuration file (called, hereinafter, the
 "config file") is "RM-Python-config.ini". For now, it should be located in the
-same folder as the MainScriptFile.py file and the RMpy folder.
+same folder as the {SCRIPT_NAME} file and the RMpy folder.
 =========================================================================DIV80==
 REUSE_LIB_OVERVIEW_B_STD
 
@@ -223,7 +223,7 @@ report file name and its location.
 
 The next key: REPORT_FILE_PATH tells the utility where to create the report
 file. The setting as it is in the sample says create a file with a name starting
-withe "REPORT_" in the current (working) folder.
+with "REPORT_" in the current (working) folder.
 
 The next key: REPORT_FILE_DISPLAY_APP names the app that will be automatically
 called to display the report file.
@@ -287,7 +287,7 @@ Installation using winget.
 
 1. Open a command line terminal.
    A quick method is to right click the Windows menu icon in the file manager
-   task bar and select the Terminal command; not the "Terminal (Admin)" command.
+   Task Bar and select the Terminal command; not the "Terminal (Admin)" command.
 
 2. Type (copy and paste) the following command in the window and hit Enter:
 
@@ -334,7 +334,7 @@ https://docs.python.org/3.15/using/windows.html
 REUSE_LIB_APPENDIX_RMNOCASE_DLL
 APPENDIX  RMNOCASE_surrogate.dll and unifuzz64.dll
 
-The path to the dll file in the config file is given by the RMNOCASE key.
+The path to the dll file in the config file is given by the RMNOCASE_PATH key.
 
 =======================DIV30==
 There are two recommended sources for the dll that can provide the needed
@@ -515,7 +515,7 @@ Sections, Keys, Values and Comments.
 
 A name in square brackets is a section name that identifies the start
 of a section. A section continues until a new section starts. The order of
-sections is a config file is not important, but all of the sample config files
+sections in a config file is not important, but all of the sample config files
 start with the [FILE_PATHS] section.
 
 A section contains one or more key-value pairs and comment lines. Every key
@@ -558,29 +558,31 @@ editing information.
 
 These keys all appear in the [FILE_PATHS] section of the config file.
 
-DB_PATH     =  TEST.rmtree
-DB_PATH     =  my TEST database.rmtree
-DB_PATH     =  my database folder\TEST.rmtree
-DB_PATH     =  ..\..\TEST.rmtree
-DB_PATH     =  Y:\weird drive\TEST.rmtree
-
+DB_PATH
 Specifies the file path to the RM database to be analyzed.
 The path may be an absolute or relative path.
 Leading an trailing white space is ignored.
 
-REPORT_FILE_PATH         = Report.txt
-REPORT_FILE_PATH         = ..\Report.txt
+These examples show some of the ways that the path can be specified.
+DB_PATH     =  TEST.rmtree
+            =  my TEST database.rmtree
+            =  my database folder\TEST.rmtree
+            =  ..\..\TEST.rmtree
+            =  Y:\weird drive\TEST.rmtree
+
+REPORT_FILE_PATH
 
 The name and path to the report file generated for each run.
 This path must be writeable.
 An existing file will be overwritten.
-The path may be absolute or relative path.
-Leading an trailing white space is ignored
+
+Same rules and examples as for DB_PATH, above.
+
 
 REPORT_FILE_DISPLAY_APP  = C:\Windows\System32\notepad.exe
 
 The application used to display the report at the end of the run.
-If this key is not given (say, the line is commented out), then the report is
+If this key is not listed (say, the line is commented out), then the report is
 generated but not automatically displayed.
 
 =========================================================================DIV80==
@@ -754,7 +756,7 @@ APPENDIX  Troubleshooting
 =========-
 No Report File displayed
 
-If the terminal windows displays the message: RM-Python-config.ini file contains
+If the terminal window displays the message: RM-Python-config.ini file contains
 a format error, see the section below.
 
 If no report file is generated, look at the terminal window for error messages

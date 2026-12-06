@@ -52,7 +52,7 @@ The RMNOCASE_PATH and REGEXP_PATH keys, also in the [FILE_PATHS] section, point
 to helper files needed by the utility to make SQLite operate as needed.
 
 █_INCLUDE: REUSE_LIB_STEPS_2_A
-The 2 dll helper files and described in the appendixes-
+The 2 SQLite helper dll files are described in the appendixes-
 APPENDIX  RMNOCASE_surrogate.dll and unifuzz64.dll
 and
 APPENDIX  regexp.dll SQLite extension, source and information
@@ -86,6 +86,12 @@ Filter 3: allows specification of a particular existing citation name.
 If you leave it blank, as it is, then there will be no selection based on
 the existing citation name and all citations passed from the second filter,
 no matter what their names, will be updated.
+
+Start out with the filters set to limit the number of citation names to update
+to a small, manageable number. That will allow you to inspect them and not be
+overwhelmed. Later, when you become more confident, you may consider removing
+the filters and regenerating all citation names.  That will probably be the way
+the utility is most often used.
 
 An example
 Say that you have a source template which you have modified by adding a
