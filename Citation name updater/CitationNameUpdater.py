@@ -131,8 +131,9 @@ def run_update_citation_name(config, db_connection, report_file):
             "\n\n")
 
     report_file.write(
-        "+=+=+=+= Citation name filters\n"
-        f"Mode: {'update database' if make_changes else 'preview only'}\n")
+        f"+=+=+=+= Operating Mode\n{'update database' if make_changes else 'preview only'}\n"
+        "\n\n"
+        "+=+=+=+= Citation Filtering\n")
     remaining = count_citations()
 
     if source_template_filter:
@@ -240,16 +241,29 @@ def run_update_citation_name(config, db_connection, report_file):
         " WHERE " + " AND ".join(filter_conditions)
         if filter_conditions else "")
 
-    distinct_templates = db_connection.execute(
-        "SELECT COUNT(DISTINCT st.TemplateID) " + from_clause + where_clause,
+    distinct_templates_query = db_connection.execute(
+        "SELECT COUNT(DISTINCT s.TemplateID) " + from_clause + where_clause +
+        (" AND " if filter_conditions else " WHERE ") + "s.TemplateID != 0",
         filter_parameters).fetchone()[0]
+
+    has_free_form_in_query = db_connection.execute(
+        "SELECT COUNT(DISTINCT s.TemplateID) " + from_clause + where_clause +
+        (" AND " if filter_conditions else " WHERE ") + "s.TemplateID = 0",
+        filter_parameters).fetchone()[0] > 0
+
+    distinct_templates = distinct_templates_query
 
     distinct_sources = db_connection.execute(
         "SELECT COUNT(DISTINCT s.SourceID) " + from_clause + where_clause,
         filter_parameters).fetchone()[0]
 
+    templates_display = (
+        f"{distinct_templates} source template(s) (and 1 free form type)"
+        if has_free_form_in_query
+        else f"{distinct_templates} source template(s)"
+    )
     report_file.write(
-        f"Source templates: {distinct_templates}\n"
+        f"Source templates: {templates_display}\n"
         f"Sources: {distinct_sources}\n"
         f"Selected citations: {remaining}\n")
 
@@ -325,28 +339,38 @@ def run_update_citation_name(config, db_connection, report_file):
             continue
 
         if template_id not in template_data:
-            definitions = parse_field_definitions(
-                field_defs_xml, f"source template {template_id}")
-            default_template = "; ".join(
-                f"[{name}]" for name, _ in definitions.values())
-
-            # Template ID 0 means free-form source
+            # Template ID 0 means free-form source - always has [Page] field
             if template_id == 0:
                 display_name = "FREE-FORM SOURCE (No Template)"
+                definitions = {"page": ("Page", "text")}
+                default_template = "[Page]"
             else:
+                definitions = parse_field_definitions(
+                    field_defs_xml, f"source template {template_id}")
+                default_template = "; ".join(
+                    f"[{name}]" for name, _ in definitions.values())
                 display_name = template_name if template_name else f"Template {template_id}"
 
             template_data[template_id] = (
                 display_name, definitions, default_template, source_template_citation_name)
 
-    report_file.write("\n+=+=+=+= Default templates for SourceTemplate used by selected citations\n")
+    report_file.write("\n\n+=+=+=+= Default citation name templates for source template used by selected citations\n")
     if not template_data:
         report_file.write("No source templates selected.\n")
     else:
-        report_file.write(f"Found {len(template_data)} source template(s)\n")
+        has_free_form = any(tid == 0 for tid in template_data)
+        regular_count = len(template_data) - (1 if has_free_form else 0)
+        if has_free_form:
+            report_file.write(
+                f"Found {regular_count} source template(s) (and 1 free form type)\n")
+        else:
+            report_file.write(f"Found {len(template_data)} source template(s)\n")
     for template_id in sorted(template_data.keys()):
         template_name, _, default_template, citation_name_template = template_data[template_id]
-        citation_name_display = citation_name_template if citation_name_template else "(blank)"
+        if template_id == 0:
+            citation_name_display = "(not applicable)"
+        else:
+            citation_name_display = citation_name_template if citation_name_template else "(blank)"
         report_file.write(
             f"\nSource template {template_id}: {template_name}\n"
             f"Default template: {default_template}\n"
@@ -401,7 +425,8 @@ def run_update_citation_name(config, db_connection, report_file):
     report_file.write(
         "\n+=+=+=+= Citation name changes listing\n\n"
         "Key:\n"
-        "Citation number\nOld CitationName\nNew CitationName\n\n")
+        "--- Source Template Name:\n--  Source Name:\n\n  Citation number\n"
+          "  Old CitationName\n  New CitationName\n\n")
 
     updated = 0
     current_template = None

@@ -62,36 +62,121 @@ The first settings specific to the {UTILITY_NAME} are those in the
 [FILTER] section.
 
 [FILTER]
-SOURCE_TEMPLATE = example source template name
-SOURCE_NAME =
+SOURCE_TEMPLATE =
+SOURCE_NAME = My-source-name-example
 CITATION_NAME =
 USE_REGEXP = off
 
+See the Notes section below for details.
+
 These settings determine which citation names will be updated.
+For this first run, look at your database in RM and select a source that has
+at least several citations. 
+Copy its Source Name and paste it over 'My-source-name-example' in the
+SOURCE_NAME line in the config file. Don't worry about embedded spaces.
+
+USE_REGEXP = off
+For now, leave this off.
+The setting is also explained in the Notes section below.
+
+==========-
+Next up is the CITATION_NAME_UPDATER section:
+
+[CITATION_NAME_UPDATER]
+MAKE_CHANGES = off
+ALWAYS_USE_DEFAULT_TEMPLATE = off
+TEMPLATE_FROM_SOURCE_TEMPLATE = on
+CUSTOM_TEMPLATE =
+
+Leave these settings as they are for this first run.
+See the Notes section below for details.
+
+==========-
+Save the config file but leave it open in Notepad.
+
+=========-
+Double click the "CitationNameUpdater.py" file in the working folder
+to start the utility.
+
+=========-
+A terminal window is momentarily displayed while the utility processes
+the commands.
+
+=========-
+The terminal window closes and the report file is displayed in Notepad for
+your inspection.
+
+=========-
+Check the report to see what the proposed citation name changes are.
+Rer-run the utility after making any desired config file changes.
+When satisfied, change the config setting MAKE_CHANGES to 'on' and run again.
+
+█_INCLUDE: REUSE_LIB_STEPS_REINDEX_RMNOCASE
+=========-
+Examine the changed database in RM and confirm the desired changes have
+been accomplished.
+
+=========-
+Consider whether to use the TEST.rmtree database as your new research database.
+
+
+
+=========================================================================DIV80==
+Notes
+
+===========-
+The utility can operate in a Preview mode in which the database is not altered.
+Running the utility in this mode allows one to work on the filter options to
+determine the correct set of citation names to update.
+
+It also displays, in the report, the default citation name template for each
+SourceTemplate under consideration. This default template lists all citation
+data fields and is of assistance when writing your own template.
+
+===========-
+How to configure the parameters-
+
+[FILTER]
+SOURCE_TEMPLATE =
+SOURCE_NAME = 
+CITATION_NAME =
+USE_REGEXP = off
+
 
 SOURCE_TEMPLATE
-Filter 1: allows specification of a particular source template name.
-If you leave it blank, as it is, then there will be no selection based on
-source templates. All citations, no matter which source template was used to
-create their source will be passed to the next filter.
+ Filter 1 lets you filter on the source template name.
 
-SOURCE_NAME =
+If left blank (the default), no filtering is performed based on source 
+templates. Citations created from any source template will pass through to the
+next filter.
+
+This filter performs a partial-text match. Any source template whose name
+contains the specified search text, whether in whole or in part, will be matched.
+
+SOURCE_NAME
 Filter 2: allows specification of a particular source name.
 If you leave it blank, as it is, then there will be no selection based on
 source name. All citations passed from the first filter, no matter which
 source the citation is part of will be passed to the next filter.
 
-CITATION_NAME =
+This filter performs a partial-text match. Any source whose name contains the
+specified search text, whether in whole or in part, will be matched.
+
+CITATION_NAME
 Filter 3: allows specification of a particular existing citation name.
 If you leave it blank, as it is, then there will be no selection based on
 the existing citation name and all citations passed from the second filter,
 no matter what their names, will be updated.
 
+This filter performs a partial-text match. Any citation whose name contains the
+specified search text, whether in whole or in part, will be matched.
+
+
 Start out with the filters set to limit the number of citation names to update
-to a small, manageable number. That will allow you to inspect them and not be
-overwhelmed. Later, when you become more confident, you may consider removing
-the filters and regenerating all citation names.  That will probably be the way
-the utility is most often used.
+to a small, manageable number, say 20. That will allow you to inspect them and
+not be overwhelmed. Later, when you become more confident, you may consider
+removing the filters and regenerating all citation names.  That will probably be
+the way the utility is most often used.
 
 An example
 Say that you have a source template which you have modified by adding a
@@ -139,10 +224,12 @@ very helpful when writing your own templates as it gives the names of all the ci
 data fields.
 
 ALWAYS_USE_DEFAULT_TEMPLATE  on / off
-If on, then the default template defined by the citations name's source template
+If on, then the default template derived from the citations name's source template
 is used to update the citations selected by the FILTER section parameters.
 It overrides the next two parameters, TEMPLATE_FROM_SOURCE_TEMPLATE and
 CUSTOM_TEMPLATE.
+The default template was used in RM v11 and earlier. It is also used in RM v12
+when the citation name template in the source template is blank.
 
 If ALWAYS_USE_DEFAULT_TEMPLATE is off, the the next options are considered.
 
@@ -154,6 +241,8 @@ If the source template does not have a citation name template, then the default
 template defined by the source template is used.
 "on" for this parameter overrides the next option.
 
+This is the option most likely to be routinely used.
+
 CUSTOM_TEMPLATE may be set to a text string.
 Probably only useful when using a pre-RM V12 database.
 This is only considered when TEMPLATE_FROM_SOURCE_TEMPLATE is off.
@@ -161,70 +250,32 @@ Since only a single template can be specified in the config file, this
 should be used only when the filtering generates a list of citations all
 based on one source template.
 
-Values in config file sections [FILTER] and [CITATION_NAME_UPDATER] may be
-in quotes.
-
-==========-
-Save the config file but leave it open in Notepad.
-
-=========-
-Double click the "CitationNameUpdater.py" file in the working folder
-to start the utility.
-
-=========-
-A terminal window is momentarily displayed while the utility processes
-the commands.
-
-=========-
-The terminal window closes and the report file is displayed in Notepad for
-your inspection.
-
-=========-
-Check the report to see what the proposed citation name changes are.
-Rer-run the utility after making config file changes.
-When satisfied, change the config setting MAKE_CHANGES to on and run again.
-
-█_INCLUDE: REUSE_LIB_STEPS_REINDEX_RMNOCASE
-=========-
-Examine the changed database in RM and confirm the desired changes have
-been accomplished.
-
-=========-
-Consider whether to use the TEST.rmtree database as your new research database.
-
-
-
-=========================================================================DIV80==
-Notes
-
 ===========-
-The utility can operate in a Preview mode in which the database is not altered.
-Running the utility in this mode allows one to work on the filter options to
-determine the correct set of citation names to update.
-
-It also displays, in the report, the default citation name template for each
-SourceTemplate under consideration. This default template lists all citation
-data fields and is of assistance when writing your own template.
-
-===========-
-Start out with the filters set to limit the number of citation names to update
-to a small, manageable number. That will allow you to inspect them and not be
-overwhelmed.
-Later, when you become more confident, you may consider removing the filters and
-regenerating all citation names.
+Caution
+Some citation names may have been previously created as custom text; perhaps
+not even derived from the field data. They will be overwritten if their
+citations have been selected by the filters.
 
 ===========-
 A list of data field names that could not be found (if any) will be printed at
 the end of the report. Be sure to check it.
+These citations will also be a problem when RM generates a footnote. Use the 
+utility ChangeSourceTemplate to repair those citations (by creating a
+corrected copy of the existing template and then moving the sources and
+citations to the new template)
 
 ===========-
-USE_REGEXP = on
+USE_REGEXP = off
 
 SQLite does not provide regular expression matching by default. To be able
 to use regular expression matching, one must load an extension dll.
 
-This requires that the REGEXP_PATH be set to a SQLite extension library that
-implements RegExp matching.
+You will probably not need to create filers that require regular expressions,
+but the ability exists
+
+Use of regular expressions in the filtering parameters requires that the 
+USE_REGEXP be set to on and REGEXP_PATH be set to a SQLite extension library
+that implements RegExp matching
 
 This utility has been tested with the free sqlean regexp extension distributed
 with this software.
@@ -271,7 +322,16 @@ Just mention that you are using "sqlean regexp".
 TODO
 
 *  ?? what would you find useful?
+Possible additions- 
+This utility could use something similar to RM's sentance lanuage to interpret
+a citation template. 
+Could add conditionals <>
+Could take a date and change its format to ISO8??  (YYYY-MM-DD) so they would
+properly sort
+Could do a substring function, say only use the first 10 chars of a data field.
 
+The problem is that RM would not use this language in generating the citation
+names itself.
 
 =========================================================================DIV80==
 █_INCLUDE: REUSE_LIB_FEEDBACK
