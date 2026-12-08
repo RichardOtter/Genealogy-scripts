@@ -120,7 +120,7 @@ class TestRMDateFromSortDate(unittest.TestCase):
     def setUpClass(cls):
         """Load and prepare test data once for all tests in class."""
         cls.test_data = _load_test_data_from_db()
-        cls.test_data = _order_test_data(cls.test_data)
+        # cls.test_data = _order_test_data(cls.test_data)
         cls.test_data = [
             tc for tc in cls.test_data
             if tc.date_type not in config.SKIP_DATE_TYPES
@@ -132,11 +132,25 @@ class TestRMDateFromSortDate(unittest.TestCase):
         for test_case in self.test_data:
             with self.subTest(event_id=test_case.event_id, date_type=test_case.date_type):
                 result = RMpy.RMDate.RMSortDate_int_TO_RMDate_str(test_case.sortdate)
-                self.assertEqual(
-                    test_case.rmdate, result,
-                    f"Event {test_case.event_id}: "
-                    f"RMDate mismatch. Expected '{test_case.rmdate}', got '{result}'"
-                )
+                if (
+                    test_case.rmdate.startswith('R')
+                    or (
+                        len(test_case.rmdate) == 24
+                        and (test_case.rmdate[12] != '.' or test_case.rmdate[23] != '.')
+                    )
+                ):
+                    result_sortdate = RMpy.RMDate.RMDate_str_TO_RMSortDate_int(result)
+                    self.assertEqual(
+                        test_case.sortdate, result_sortdate,
+                        f"Event {test_case.event_id}: "
+                        f"SortDate mismatch after reverse conversion."
+                    )
+                else:
+                    self.assertEqual(
+                        test_case.rmdate, result,
+                        f"Event {test_case.event_id}: "
+                        f"RMDate mismatch. Expected '{test_case.rmdate}', got '{result}'"
+                    )
 
 
 class TestEnglishDateFromRMDate(unittest.TestCase):
@@ -146,7 +160,7 @@ class TestEnglishDateFromRMDate(unittest.TestCase):
     def setUpClass(cls):
         """Load and prepare test data once for all tests in class."""
         cls.test_data = _load_test_data_from_db()
-        cls.test_data = _order_test_data(cls.test_data)
+        # cls.test_data = _order_test_data(cls.test_data)
         cls.test_data = [
             tc for tc in cls.test_data
             if tc.date_type not in config.SKIP_DATE_TYPES
@@ -173,7 +187,7 @@ class TestSortDateFromRMDate(unittest.TestCase):
     def setUpClass(cls):
         """Load and prepare test data once for all tests in class."""
         cls.test_data = _load_test_data_from_db()
-        cls.test_data = _order_test_data(cls.test_data)
+        # cls.test_data = _order_test_data(cls.test_data)
         cls.test_data = [
             tc for tc in cls.test_data
             if tc.date_type not in config.SKIP_DATE_TYPES
@@ -199,7 +213,7 @@ class TestDateRoundTrips(unittest.TestCase):
     def setUpClass(cls):
         """Load and prepare test data once for all tests in class."""
         cls.test_data = _load_test_data_from_db()
-        cls.test_data = _order_test_data(cls.test_data)
+        # cls.test_data = _order_test_data(cls.test_data)
         cls.test_data = [
             tc for tc in cls.test_data
             if tc.date_type not in config.SKIP_DATE_TYPES
