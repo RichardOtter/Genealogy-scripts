@@ -1,20 +1,335 @@
-test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip)
-Test RMDate -> English -> RMDate preserves value. ... ok
-test_english_date_from_rmdate (test_rmdate.TestEnglishDateFromRMDate.test_english_date_from_rmdate)
-Test English date derived from DB RMDate matches GUI display format. ... ok
+test_event_106 (test_rmdate.TestDateRoundTrips.test_event_106) ... ok
+test_event_107 (test_rmdate.TestDateRoundTrips.test_event_107) ... ok
+test_event_108 (test_rmdate.TestDateRoundTrips.test_event_108) ... ok
+test_event_109 (test_rmdate.TestDateRoundTrips.test_event_109) ... ok
+test_event_11 (test_rmdate.TestDateRoundTrips.test_event_11) ... ok
+test_event_110 (test_rmdate.TestDateRoundTrips.test_event_110) ... ok
+test_event_111 (test_rmdate.TestDateRoundTrips.test_event_111) ... ok
+test_event_112 (test_rmdate.TestDateRoundTrips.test_event_112) ... ok
+test_event_113 (test_rmdate.TestDateRoundTrips.test_event_113) ... ok
+test_event_114 (test_rmdate.TestDateRoundTrips.test_event_114) ... ok
+test_event_12 (test_rmdate.TestDateRoundTrips.test_event_12) ... ok
+test_event_14 (test_rmdate.TestDateRoundTrips.test_event_14) ... ok
+test_event_15 (test_rmdate.TestDateRoundTrips.test_event_15) ... ok
+test_event_16 (test_rmdate.TestDateRoundTrips.test_event_16) ... ok
+test_event_17 (test_rmdate.TestDateRoundTrips.test_event_17) ... ok
+test_event_18 (test_rmdate.TestDateRoundTrips.test_event_18) ... ok
+test_event_20 (test_rmdate.TestDateRoundTrips.test_event_20) ... ok
+test_event_21 (test_rmdate.TestDateRoundTrips.test_event_21) ... ok
+test_event_22 (test_rmdate.TestDateRoundTrips.test_event_22) ... ok
+test_event_23 (test_rmdate.TestDateRoundTrips.test_event_23) ... ok
+test_event_25 (test_rmdate.TestDateRoundTrips.test_event_25) ... ok
+test_event_26 (test_rmdate.TestDateRoundTrips.test_event_26) ... ok
+test_event_27 (test_rmdate.TestDateRoundTrips.test_event_27) ... ok
+test_event_28 (test_rmdate.TestDateRoundTrips.test_event_28) ... ok
+test_event_29 (test_rmdate.TestDateRoundTrips.test_event_29) ... ok
+test_event_3 (test_rmdate.TestDateRoundTrips.test_event_3) ... ok
+test_event_30 (test_rmdate.TestDateRoundTrips.test_event_30) ... ok
+test_event_31 (test_rmdate.TestDateRoundTrips.test_event_31) ... ok
+test_event_32 (test_rmdate.TestDateRoundTrips.test_event_32) ... ok
+test_event_33 (test_rmdate.TestDateRoundTrips.test_event_33) ... ok
+test_event_35 (test_rmdate.TestDateRoundTrips.test_event_35) ... ok
+test_event_36 (test_rmdate.TestDateRoundTrips.test_event_36) ... ok
+test_event_37 (test_rmdate.TestDateRoundTrips.test_event_37) ... ok
+test_event_4 (test_rmdate.TestDateRoundTrips.test_event_4) ... ok
+test_event_41 (test_rmdate.TestDateRoundTrips.test_event_41) ... ok
+test_event_42 (test_rmdate.TestDateRoundTrips.test_event_42) ... ok
+test_event_44 (test_rmdate.TestDateRoundTrips.test_event_44) ... ok
+test_event_45 (test_rmdate.TestDateRoundTrips.test_event_45) ... ok
+test_event_46 (test_rmdate.TestDateRoundTrips.test_event_46) ... ok
+test_event_47 (test_rmdate.TestDateRoundTrips.test_event_47) ... ok
+test_event_48 (test_rmdate.TestDateRoundTrips.test_event_48) ... ok
+test_event_49 (test_rmdate.TestDateRoundTrips.test_event_49) ... ok
+test_event_5 (test_rmdate.TestDateRoundTrips.test_event_5) ... ok
+test_event_50 (test_rmdate.TestDateRoundTrips.test_event_50) ... ok
+test_event_51 (test_rmdate.TestDateRoundTrips.test_event_51) ... ok
+test_event_53 (test_rmdate.TestDateRoundTrips.test_event_53) ... ok
+test_event_54 (test_rmdate.TestDateRoundTrips.test_event_54) ... ok
+test_event_55 (test_rmdate.TestDateRoundTrips.test_event_55) ... ok
+test_event_56 (test_rmdate.TestDateRoundTrips.test_event_56) ... ok
+test_event_57 (test_rmdate.TestDateRoundTrips.test_event_57) ... ok
+test_event_58 (test_rmdate.TestDateRoundTrips.test_event_58) ... ok
+test_event_59 (test_rmdate.TestDateRoundTrips.test_event_59) ... ok
+test_event_6 (test_rmdate.TestDateRoundTrips.test_event_6) ... ok
+test_event_60 (test_rmdate.TestDateRoundTrips.test_event_60) ... ok
+test_event_63 (test_rmdate.TestDateRoundTrips.test_event_63) ... ok
+test_event_67 (test_rmdate.TestDateRoundTrips.test_event_67) ... ok
+test_event_69 (test_rmdate.TestDateRoundTrips.test_event_69) ... ok
+test_event_7 (test_rmdate.TestDateRoundTrips.test_event_7) ... ok
+test_event_71 (test_rmdate.TestDateRoundTrips.test_event_71) ... ok
+test_event_72 (test_rmdate.TestDateRoundTrips.test_event_72) ... ok
+test_event_73 (test_rmdate.TestDateRoundTrips.test_event_73) ... ok
+test_event_74 (test_rmdate.TestDateRoundTrips.test_event_74) ... ok
+test_event_75 (test_rmdate.TestDateRoundTrips.test_event_75) ... ok
+test_event_78 (test_rmdate.TestDateRoundTrips.test_event_78) ... ok
+test_event_79 (test_rmdate.TestDateRoundTrips.test_event_79) ... ok
+test_event_8 (test_rmdate.TestDateRoundTrips.test_event_8) ... ok
+test_event_80 (test_rmdate.TestDateRoundTrips.test_event_80) ... ok
+test_event_81 (test_rmdate.TestDateRoundTrips.test_event_81) ... ok
+test_event_82 (test_rmdate.TestDateRoundTrips.test_event_82) ... ok
+test_event_84 (test_rmdate.TestDateRoundTrips.test_event_84) ... ok
+test_event_87 (test_rmdate.TestDateRoundTrips.test_event_87) ... ok
+test_event_88 (test_rmdate.TestDateRoundTrips.test_event_88) ... ok
+test_event_89 (test_rmdate.TestDateRoundTrips.test_event_89) ... ok
+test_event_91 (test_rmdate.TestDateRoundTrips.test_event_91) ... ok
+test_event_92 (test_rmdate.TestDateRoundTrips.test_event_92) ... ok
+test_event_106 (test_rmdate.TestEnglishDateFromRMDate.test_event_106) ... ok
+test_event_107 (test_rmdate.TestEnglishDateFromRMDate.test_event_107) ... ok
+test_event_108 (test_rmdate.TestEnglishDateFromRMDate.test_event_108) ... ok
+test_event_109 (test_rmdate.TestEnglishDateFromRMDate.test_event_109) ... ok
+test_event_11 (test_rmdate.TestEnglishDateFromRMDate.test_event_11) ... ok
+test_event_110 (test_rmdate.TestEnglishDateFromRMDate.test_event_110) ... ok
+test_event_111 (test_rmdate.TestEnglishDateFromRMDate.test_event_111) ... ok
+test_event_112 (test_rmdate.TestEnglishDateFromRMDate.test_event_112) ... ok
+test_event_113 (test_rmdate.TestEnglishDateFromRMDate.test_event_113) ... ok
+test_event_114 (test_rmdate.TestEnglishDateFromRMDate.test_event_114) ... ok
+test_event_12 (test_rmdate.TestEnglishDateFromRMDate.test_event_12) ... ok
+test_event_14 (test_rmdate.TestEnglishDateFromRMDate.test_event_14) ... ok
+test_event_15 (test_rmdate.TestEnglishDateFromRMDate.test_event_15) ... ok
+test_event_16 (test_rmdate.TestEnglishDateFromRMDate.test_event_16) ... ok
+test_event_17 (test_rmdate.TestEnglishDateFromRMDate.test_event_17) ... ok
+test_event_18 (test_rmdate.TestEnglishDateFromRMDate.test_event_18) ... ok
+test_event_20 (test_rmdate.TestEnglishDateFromRMDate.test_event_20) ... ok
+test_event_21 (test_rmdate.TestEnglishDateFromRMDate.test_event_21) ... ok
+test_event_22 (test_rmdate.TestEnglishDateFromRMDate.test_event_22) ... ok
+test_event_23 (test_rmdate.TestEnglishDateFromRMDate.test_event_23) ... ok
+test_event_25 (test_rmdate.TestEnglishDateFromRMDate.test_event_25) ... ok
+test_event_26 (test_rmdate.TestEnglishDateFromRMDate.test_event_26) ... ok
+test_event_27 (test_rmdate.TestEnglishDateFromRMDate.test_event_27) ... ok
+test_event_28 (test_rmdate.TestEnglishDateFromRMDate.test_event_28) ... ok
+test_event_29 (test_rmdate.TestEnglishDateFromRMDate.test_event_29) ... ok
+test_event_3 (test_rmdate.TestEnglishDateFromRMDate.test_event_3) ... ok
+test_event_30 (test_rmdate.TestEnglishDateFromRMDate.test_event_30) ... ok
+test_event_31 (test_rmdate.TestEnglishDateFromRMDate.test_event_31) ... ok
+test_event_32 (test_rmdate.TestEnglishDateFromRMDate.test_event_32) ... ok
+test_event_33 (test_rmdate.TestEnglishDateFromRMDate.test_event_33) ... ok
+test_event_35 (test_rmdate.TestEnglishDateFromRMDate.test_event_35) ... ok
+test_event_36 (test_rmdate.TestEnglishDateFromRMDate.test_event_36) ... ok
+test_event_37 (test_rmdate.TestEnglishDateFromRMDate.test_event_37) ... ok
+test_event_4 (test_rmdate.TestEnglishDateFromRMDate.test_event_4) ... ok
+test_event_41 (test_rmdate.TestEnglishDateFromRMDate.test_event_41) ... ok
+test_event_42 (test_rmdate.TestEnglishDateFromRMDate.test_event_42) ... ok
+test_event_44 (test_rmdate.TestEnglishDateFromRMDate.test_event_44) ... ok
+test_event_45 (test_rmdate.TestEnglishDateFromRMDate.test_event_45) ... ok
+test_event_46 (test_rmdate.TestEnglishDateFromRMDate.test_event_46) ... ok
+test_event_47 (test_rmdate.TestEnglishDateFromRMDate.test_event_47) ... ok
+test_event_48 (test_rmdate.TestEnglishDateFromRMDate.test_event_48) ... ok
+test_event_49 (test_rmdate.TestEnglishDateFromRMDate.test_event_49) ... ok
+test_event_5 (test_rmdate.TestEnglishDateFromRMDate.test_event_5) ... ok
+test_event_50 (test_rmdate.TestEnglishDateFromRMDate.test_event_50) ... ok
+test_event_51 (test_rmdate.TestEnglishDateFromRMDate.test_event_51) ... ok
+test_event_53 (test_rmdate.TestEnglishDateFromRMDate.test_event_53) ... ok
+test_event_54 (test_rmdate.TestEnglishDateFromRMDate.test_event_54) ... ok
+test_event_55 (test_rmdate.TestEnglishDateFromRMDate.test_event_55) ... ok
+test_event_56 (test_rmdate.TestEnglishDateFromRMDate.test_event_56) ... ok
+test_event_57 (test_rmdate.TestEnglishDateFromRMDate.test_event_57) ... ok
+test_event_58 (test_rmdate.TestEnglishDateFromRMDate.test_event_58) ... ok
+test_event_59 (test_rmdate.TestEnglishDateFromRMDate.test_event_59) ... ok
+test_event_6 (test_rmdate.TestEnglishDateFromRMDate.test_event_6) ... ok
+test_event_60 (test_rmdate.TestEnglishDateFromRMDate.test_event_60) ... ok
+test_event_63 (test_rmdate.TestEnglishDateFromRMDate.test_event_63) ... ok
+test_event_67 (test_rmdate.TestEnglishDateFromRMDate.test_event_67) ... ok
+test_event_69 (test_rmdate.TestEnglishDateFromRMDate.test_event_69) ... ok
+test_event_7 (test_rmdate.TestEnglishDateFromRMDate.test_event_7) ... ok
+test_event_71 (test_rmdate.TestEnglishDateFromRMDate.test_event_71) ... ok
+test_event_72 (test_rmdate.TestEnglishDateFromRMDate.test_event_72) ... FAIL
+test_event_73 (test_rmdate.TestEnglishDateFromRMDate.test_event_73) ... ok
+test_event_74 (test_rmdate.TestEnglishDateFromRMDate.test_event_74) ... ok
+test_event_75 (test_rmdate.TestEnglishDateFromRMDate.test_event_75) ... ok
+test_event_78 (test_rmdate.TestEnglishDateFromRMDate.test_event_78) ... ok
+test_event_79 (test_rmdate.TestEnglishDateFromRMDate.test_event_79) ... ok
+test_event_8 (test_rmdate.TestEnglishDateFromRMDate.test_event_8) ... ok
+test_event_80 (test_rmdate.TestEnglishDateFromRMDate.test_event_80) ... ok
+test_event_81 (test_rmdate.TestEnglishDateFromRMDate.test_event_81) ... ok
+test_event_82 (test_rmdate.TestEnglishDateFromRMDate.test_event_82) ... ok
+test_event_84 (test_rmdate.TestEnglishDateFromRMDate.test_event_84) ... ok
+test_event_87 (test_rmdate.TestEnglishDateFromRMDate.test_event_87) ... ok
+test_event_88 (test_rmdate.TestEnglishDateFromRMDate.test_event_88) ... ok
+test_event_89 (test_rmdate.TestEnglishDateFromRMDate.test_event_89) ... ok
+test_event_91 (test_rmdate.TestEnglishDateFromRMDate.test_event_91) ... ok
+test_event_92 (test_rmdate.TestEnglishDateFromRMDate.test_event_92) ... ok
 test_quaker_month_without_year_is_ambiguous (test_rmdate.TestQuakerDateSupport.test_quaker_month_without_year_is_ambiguous) ... ok
-test_rmdate_from_sortdate_conversion (test_rmdate.TestRMDateFromSortDate.test_rmdate_from_sortdate_conversion)
-Test RMDate derived from SortDate matches DB RMDate. ... ok
-test_sortdate_from_rmdate_conversion (test_rmdate.TestSortDateFromRMDate.test_sortdate_from_rmdate_conversion)
-Test SortDate derived from RMDate matches DB SortDate. ... ok
+test_event_106 (test_rmdate.TestRMDateFromSortDate.test_event_106) ... ok
+test_event_107 (test_rmdate.TestRMDateFromSortDate.test_event_107) ... ok
+test_event_108 (test_rmdate.TestRMDateFromSortDate.test_event_108) ... ok
+test_event_109 (test_rmdate.TestRMDateFromSortDate.test_event_109) ... ok
+test_event_11 (test_rmdate.TestRMDateFromSortDate.test_event_11) ... ok
+test_event_110 (test_rmdate.TestRMDateFromSortDate.test_event_110) ... ok
+test_event_111 (test_rmdate.TestRMDateFromSortDate.test_event_111) ... ok
+test_event_112 (test_rmdate.TestRMDateFromSortDate.test_event_112) ... ok
+test_event_113 (test_rmdate.TestRMDateFromSortDate.test_event_113) ... ok
+test_event_114 (test_rmdate.TestRMDateFromSortDate.test_event_114) ... ok
+test_event_12 (test_rmdate.TestRMDateFromSortDate.test_event_12) ... ok
+test_event_14 (test_rmdate.TestRMDateFromSortDate.test_event_14) ... ok
+test_event_15 (test_rmdate.TestRMDateFromSortDate.test_event_15) ... ok
+test_event_16 (test_rmdate.TestRMDateFromSortDate.test_event_16) ... ok
+test_event_17 (test_rmdate.TestRMDateFromSortDate.test_event_17) ... ok
+test_event_18 (test_rmdate.TestRMDateFromSortDate.test_event_18) ... ok
+test_event_20 (test_rmdate.TestRMDateFromSortDate.test_event_20) ... ok
+test_event_21 (test_rmdate.TestRMDateFromSortDate.test_event_21) ... ok
+test_event_22 (test_rmdate.TestRMDateFromSortDate.test_event_22) ... ok
+test_event_23 (test_rmdate.TestRMDateFromSortDate.test_event_23) ... ok
+test_event_25 (test_rmdate.TestRMDateFromSortDate.test_event_25) ... ok
+test_event_26 (test_rmdate.TestRMDateFromSortDate.test_event_26) ... ok
+test_event_27 (test_rmdate.TestRMDateFromSortDate.test_event_27) ... ok
+test_event_28 (test_rmdate.TestRMDateFromSortDate.test_event_28) ... ok
+test_event_29 (test_rmdate.TestRMDateFromSortDate.test_event_29) ... ok
+test_event_3 (test_rmdate.TestRMDateFromSortDate.test_event_3) ... ok
+test_event_30 (test_rmdate.TestRMDateFromSortDate.test_event_30) ... ok
+test_event_31 (test_rmdate.TestRMDateFromSortDate.test_event_31) ... ok
+test_event_32 (test_rmdate.TestRMDateFromSortDate.test_event_32) ... ok
+test_event_33 (test_rmdate.TestRMDateFromSortDate.test_event_33) ... ok
+test_event_35 (test_rmdate.TestRMDateFromSortDate.test_event_35) ... ok
+test_event_36 (test_rmdate.TestRMDateFromSortDate.test_event_36) ... ok
+test_event_37 (test_rmdate.TestRMDateFromSortDate.test_event_37) ... ok
+test_event_4 (test_rmdate.TestRMDateFromSortDate.test_event_4) ... ok
+test_event_41 (test_rmdate.TestRMDateFromSortDate.test_event_41) ... ok
+test_event_42 (test_rmdate.TestRMDateFromSortDate.test_event_42) ... ok
+test_event_44 (test_rmdate.TestRMDateFromSortDate.test_event_44) ... ok
+test_event_45 (test_rmdate.TestRMDateFromSortDate.test_event_45) ... ok
+test_event_46 (test_rmdate.TestRMDateFromSortDate.test_event_46) ... ok
+test_event_47 (test_rmdate.TestRMDateFromSortDate.test_event_47) ... ok
+test_event_48 (test_rmdate.TestRMDateFromSortDate.test_event_48) ... ok
+test_event_49 (test_rmdate.TestRMDateFromSortDate.test_event_49) ... ok
+test_event_5 (test_rmdate.TestRMDateFromSortDate.test_event_5) ... ok
+test_event_50 (test_rmdate.TestRMDateFromSortDate.test_event_50) ... ok
+test_event_51 (test_rmdate.TestRMDateFromSortDate.test_event_51) ... ok
+test_event_53 (test_rmdate.TestRMDateFromSortDate.test_event_53) ... ok
+test_event_54 (test_rmdate.TestRMDateFromSortDate.test_event_54) ... ok
+test_event_55 (test_rmdate.TestRMDateFromSortDate.test_event_55) ... ok
+test_event_56 (test_rmdate.TestRMDateFromSortDate.test_event_56) ... ok
+test_event_57 (test_rmdate.TestRMDateFromSortDate.test_event_57) ... ok
+test_event_58 (test_rmdate.TestRMDateFromSortDate.test_event_58) ... ok
+test_event_59 (test_rmdate.TestRMDateFromSortDate.test_event_59) ... ok
+test_event_6 (test_rmdate.TestRMDateFromSortDate.test_event_6) ... ok
+test_event_60 (test_rmdate.TestRMDateFromSortDate.test_event_60) ... ok
+test_event_63 (test_rmdate.TestRMDateFromSortDate.test_event_63) ... ok
+test_event_67 (test_rmdate.TestRMDateFromSortDate.test_event_67) ... ok
+test_event_69 (test_rmdate.TestRMDateFromSortDate.test_event_69) ... ok
+test_event_7 (test_rmdate.TestRMDateFromSortDate.test_event_7) ... ok
+test_event_71 (test_rmdate.TestRMDateFromSortDate.test_event_71) ... ok
+test_event_72 (test_rmdate.TestRMDateFromSortDate.test_event_72) ... ok
+test_event_73 (test_rmdate.TestRMDateFromSortDate.test_event_73) ... ok
+test_event_74 (test_rmdate.TestRMDateFromSortDate.test_event_74) ... ok
+test_event_75 (test_rmdate.TestRMDateFromSortDate.test_event_75) ... ok
+test_event_78 (test_rmdate.TestRMDateFromSortDate.test_event_78) ... ok
+test_event_79 (test_rmdate.TestRMDateFromSortDate.test_event_79) ... ok
+test_event_8 (test_rmdate.TestRMDateFromSortDate.test_event_8) ... ok
+test_event_80 (test_rmdate.TestRMDateFromSortDate.test_event_80) ... ok
+test_event_81 (test_rmdate.TestRMDateFromSortDate.test_event_81) ... ok
+test_event_82 (test_rmdate.TestRMDateFromSortDate.test_event_82) ... ok
+test_event_84 (test_rmdate.TestRMDateFromSortDate.test_event_84) ... ok
+test_event_87 (test_rmdate.TestRMDateFromSortDate.test_event_87) ... ok
+test_event_88 (test_rmdate.TestRMDateFromSortDate.test_event_88) ... ok
+test_event_89 (test_rmdate.TestRMDateFromSortDate.test_event_89) ... ok
+test_event_91 (test_rmdate.TestRMDateFromSortDate.test_event_91) ... ok
+test_event_92 (test_rmdate.TestRMDateFromSortDate.test_event_92) ... ok
+test_event_106 (test_rmdate.TestSortDateFromRMDate.test_event_106) ... ok
+test_event_107 (test_rmdate.TestSortDateFromRMDate.test_event_107) ... ok
+test_event_108 (test_rmdate.TestSortDateFromRMDate.test_event_108) ... ok
+test_event_109 (test_rmdate.TestSortDateFromRMDate.test_event_109) ... ok
+test_event_11 (test_rmdate.TestSortDateFromRMDate.test_event_11) ... ok
+test_event_110 (test_rmdate.TestSortDateFromRMDate.test_event_110) ... ok
+test_event_111 (test_rmdate.TestSortDateFromRMDate.test_event_111) ... ok
+test_event_112 (test_rmdate.TestSortDateFromRMDate.test_event_112) ... ok
+test_event_113 (test_rmdate.TestSortDateFromRMDate.test_event_113) ... ok
+test_event_114 (test_rmdate.TestSortDateFromRMDate.test_event_114) ... ok
+test_event_12 (test_rmdate.TestSortDateFromRMDate.test_event_12) ... ok
+test_event_14 (test_rmdate.TestSortDateFromRMDate.test_event_14) ... ok
+test_event_15 (test_rmdate.TestSortDateFromRMDate.test_event_15) ... ok
+test_event_16 (test_rmdate.TestSortDateFromRMDate.test_event_16) ... ok
+test_event_17 (test_rmdate.TestSortDateFromRMDate.test_event_17) ... ok
+test_event_18 (test_rmdate.TestSortDateFromRMDate.test_event_18) ... ok
+test_event_20 (test_rmdate.TestSortDateFromRMDate.test_event_20) ... ok
+test_event_21 (test_rmdate.TestSortDateFromRMDate.test_event_21) ... ok
+test_event_22 (test_rmdate.TestSortDateFromRMDate.test_event_22) ... ok
+test_event_23 (test_rmdate.TestSortDateFromRMDate.test_event_23) ... ok
+test_event_25 (test_rmdate.TestSortDateFromRMDate.test_event_25) ... ok
+test_event_26 (test_rmdate.TestSortDateFromRMDate.test_event_26) ... ok
+test_event_27 (test_rmdate.TestSortDateFromRMDate.test_event_27) ... ok
+test_event_28 (test_rmdate.TestSortDateFromRMDate.test_event_28) ... ok
+test_event_29 (test_rmdate.TestSortDateFromRMDate.test_event_29) ... ok
+test_event_3 (test_rmdate.TestSortDateFromRMDate.test_event_3) ... ok
+test_event_30 (test_rmdate.TestSortDateFromRMDate.test_event_30) ... ok
+test_event_31 (test_rmdate.TestSortDateFromRMDate.test_event_31) ... ok
+test_event_32 (test_rmdate.TestSortDateFromRMDate.test_event_32) ... ok
+test_event_33 (test_rmdate.TestSortDateFromRMDate.test_event_33) ... ok
+test_event_35 (test_rmdate.TestSortDateFromRMDate.test_event_35) ... ok
+test_event_36 (test_rmdate.TestSortDateFromRMDate.test_event_36) ... ok
+test_event_37 (test_rmdate.TestSortDateFromRMDate.test_event_37) ... ok
+test_event_4 (test_rmdate.TestSortDateFromRMDate.test_event_4) ... ok
+test_event_41 (test_rmdate.TestSortDateFromRMDate.test_event_41) ... ok
+test_event_42 (test_rmdate.TestSortDateFromRMDate.test_event_42) ... ok
+test_event_44 (test_rmdate.TestSortDateFromRMDate.test_event_44) ... ok
+test_event_45 (test_rmdate.TestSortDateFromRMDate.test_event_45) ... ok
+test_event_46 (test_rmdate.TestSortDateFromRMDate.test_event_46) ... ok
+test_event_47 (test_rmdate.TestSortDateFromRMDate.test_event_47) ... ok
+test_event_48 (test_rmdate.TestSortDateFromRMDate.test_event_48) ... ok
+test_event_49 (test_rmdate.TestSortDateFromRMDate.test_event_49) ... ok
+test_event_5 (test_rmdate.TestSortDateFromRMDate.test_event_5) ... ok
+test_event_50 (test_rmdate.TestSortDateFromRMDate.test_event_50) ... ok
+test_event_51 (test_rmdate.TestSortDateFromRMDate.test_event_51) ... ok
+test_event_53 (test_rmdate.TestSortDateFromRMDate.test_event_53) ... ok
+test_event_54 (test_rmdate.TestSortDateFromRMDate.test_event_54) ... ok
+test_event_55 (test_rmdate.TestSortDateFromRMDate.test_event_55) ... ok
+test_event_56 (test_rmdate.TestSortDateFromRMDate.test_event_56) ... ok
+test_event_57 (test_rmdate.TestSortDateFromRMDate.test_event_57) ... ok
+test_event_58 (test_rmdate.TestSortDateFromRMDate.test_event_58) ... ok
+test_event_59 (test_rmdate.TestSortDateFromRMDate.test_event_59) ... ok
+test_event_6 (test_rmdate.TestSortDateFromRMDate.test_event_6) ... ok
+test_event_60 (test_rmdate.TestSortDateFromRMDate.test_event_60) ... ok
+test_event_63 (test_rmdate.TestSortDateFromRMDate.test_event_63) ... ok
+test_event_67 (test_rmdate.TestSortDateFromRMDate.test_event_67) ... ok
+test_event_69 (test_rmdate.TestSortDateFromRMDate.test_event_69) ... ok
+test_event_7 (test_rmdate.TestSortDateFromRMDate.test_event_7) ... ok
+test_event_71 (test_rmdate.TestSortDateFromRMDate.test_event_71) ... ok
+test_event_72 (test_rmdate.TestSortDateFromRMDate.test_event_72) ... ok
+test_event_73 (test_rmdate.TestSortDateFromRMDate.test_event_73) ... ok
+test_event_74 (test_rmdate.TestSortDateFromRMDate.test_event_74) ... ok
+test_event_75 (test_rmdate.TestSortDateFromRMDate.test_event_75) ... ok
+test_event_78 (test_rmdate.TestSortDateFromRMDate.test_event_78) ... ok
+test_event_79 (test_rmdate.TestSortDateFromRMDate.test_event_79) ... ok
+test_event_8 (test_rmdate.TestSortDateFromRMDate.test_event_8) ... ok
+test_event_80 (test_rmdate.TestSortDateFromRMDate.test_event_80) ... ok
+test_event_81 (test_rmdate.TestSortDateFromRMDate.test_event_81) ... ok
+test_event_82 (test_rmdate.TestSortDateFromRMDate.test_event_82) ... ok
+test_event_84 (test_rmdate.TestSortDateFromRMDate.test_event_84) ... ok
+test_event_87 (test_rmdate.TestSortDateFromRMDate.test_event_87) ... ok
+test_event_88 (test_rmdate.TestSortDateFromRMDate.test_event_88) ... ok
+test_event_89 (test_rmdate.TestSortDateFromRMDate.test_event_89) ... ok
+test_event_91 (test_rmdate.TestSortDateFromRMDate.test_event_91) ... ok
+test_event_92 (test_rmdate.TestSortDateFromRMDate.test_event_92) ... ok
 test_today_date_formats (test_rmdate.TestSystemDates.test_today_date_formats)
-Verify today's date can be converted to all supported formats. ... 2026-12-08 11:34:34,169 - test_rmdate - INFO - 
-2026-12-08 11:34:34,169 - test_rmdate - INFO - Today: 2026-12-08
-2026-12-08 11:34:34,169 - test_rmdate - INFO - RMDate: D.+20261208..+00000000..
-2026-12-08 11:34:34,169 - test_rmdate - INFO - SortDate: 6770462767535095820
+Verify today's date can be converted to all supported formats. ... 2026-12-08 12:12:15,268 - test_rmdate - INFO - 
+2026-12-08 12:12:15,268 - test_rmdate - INFO - Today: 2026-12-08
+2026-12-08 12:12:15,268 - test_rmdate - INFO - RMDate: D.+20261208..+00000000..
+2026-12-08 12:12:15,268 - test_rmdate - INFO - SortDate: 6770462767535095820
 ok
 
+======================================================================
+FAIL: test_event_72 (test_rmdate.TestEnglishDateFromRMDate.test_event_72)
 ----------------------------------------------------------------------
-Ran 6 tests in 0.010s
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 185, in test
+    self.check_date(test_case)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 119, in check_date
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        expected_english, result,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"Event {test_case.event_id}: "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"English date mismatch. Expected '{expected_english}', got '{result}'"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: '2' != '1'
+- 2
++ 1
+ : Event 72: English date mismatch. Expected '2', got '1'
 
-OK
+----------------------------------------------------------------------
+Ran 302 tests in 0.011s
+
+FAILED (failures=1)

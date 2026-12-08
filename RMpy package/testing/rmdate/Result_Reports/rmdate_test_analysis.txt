@@ -4,26 +4,44 @@ RMDate TEST RESULTS ANALYSIS
 
 1. SUMMARY STATISTICS
 ----------------------------------------------------------------------
-Total Test Cases: 301
-Passing: 301 (100.0%)
-Failing: 0
+Total Test Cases: 302
+Passing: 301 (99.7%)
+Failing: 1
 Errors: 0
-Test Methods: 6
-Status: OK
+Skipped: 0
+Test Methods: 302
+Status: FAILED
 
 2. BREAKDOWN BY TEST CLASS
 ----------------------------------------------------------------------
-PASS TestDateRoundTrips                        75/ 75 pass (100.0%)    0 fail    0 error
-PASS TestEnglishDateFromRMDate                 75/ 75 pass (100.0%)    0 fail    0 error
-PASS TestRMDateFromSortDate                    75/ 75 pass (100.0%)    0 fail    0 error
-PASS TestSortDateFromRMDate                    75/ 75 pass (100.0%)    0 fail    0 error
-PASS TestSystemDates                            1/  1 pass (100.0%)    0 fail    0 error
+PASS TestDateRoundTrips                        75/ 75 pass (100.0%)    0 fail    0 error    0 skipped
+FAIL TestEnglishDateFromRMDate                 74/ 75 pass ( 98.7%)    1 fail    0 error    0 skipped
+PASS TestQuakerDateSupport                      1/  1 pass (100.0%)    0 fail    0 error    0 skipped
+PASS TestRMDateFromSortDate                    75/ 75 pass (100.0%)    0 fail    0 error    0 skipped
+PASS TestSortDateFromRMDate                    75/ 75 pass (100.0%)    0 fail    0 error    0 skipped
+PASS TestSystemDates                            1/  1 pass (100.0%)    0 fail    0 error    0 skipped
 
 3. FAILURE GROUPING BY ERROR TYPE
 ----------------------------------------------------------------------
-No errors or failures
+AssertionError                             1 occurrences
 
 4. TEST CASE ANALYSIS BY DATE TYPE
 ----------------------------------------------------------------------
-Date Type                                 Pass  Fail Error  Pass Rate
+Date Type                                 Pass  Fail Error  Skip  Pass Rate
 ----------------------------------------------------------------------
+C_Quaker                                    32     0     0     0     100.0%
+Quar_1                                      28     0     0     0     100.0%
+Quar_2                                       8     0     0     0     100.0%
+Std_1                                       51     1     0     0      98.1%
+Std_1 BC                                    12     0     0     0     100.0%
+Std_1_LY                                     8     0     0     0     100.0%
+Std_1_Mod                                   36     0     0     0     100.0%
+Std_1_Mod_p                                 24     0     0     0     100.0%
+Std_2_Dash                                  60     0     0     0     100.0%
+Std_2_Mod                                   20     0     0     0     100.0%
+Std_2_Mod_RevTL                             16     0     0     0     100.0%
+Std_2_Mod_p                                  4     0     0     0     100.0%
+
+5. FAILURES AND ERRORS WITH SORTDATE POSITION (ZERO-BASED)
+----------------------------------------------------------------------
+FAIL    Event  72 [Pos   4] | TestEnglishDateFromRMDate      | Std_1                | AssertionError

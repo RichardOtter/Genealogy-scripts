@@ -88,117 +88,64 @@ def _parse_description(text: str, field_index: int) -> str:
 class TestRMDateFromSortDate(unittest.TestCase):
     """Test RMDate conversion from SortDate."""
 
-    @classmethod
-    def setUpClass(cls):
-        """Load and prepare test data once for all tests in class."""
-        cls.test_data = _load_test_data_from_db()
-        cls.test_data = [
-            tc for tc in cls.test_data
-            if tc.date_type not in config.SKIP_DATE_TYPES
-            and tc.event_id not in config.SKIP_EVENT_IDS
-        ]
-
-    def test_rmdate_from_sortdate_conversion(self):
-        """Test RMDate derived from SortDate matches DB RMDate."""
-        for test_case in self.test_data:
-            with self.subTest(event_id=test_case.event_id, date_type=test_case.date_type):
-                result = RMpy.RMDate.RMSortDate_int_TO_RMDate_str(test_case.sortdate)
-                if (
-                    test_case.rmdate.startswith(('Q', 'R'))
-                    or (
-                        len(test_case.rmdate) == 24
-                        and (test_case.rmdate[12] != '.' or test_case.rmdate[23] != '.')
-                    )
-                ):
-                    result_sortdate = RMpy.RMDate.RMDate_str_TO_RMSortDate_int(result)
-                    self.assertEqual(
-                        test_case.sortdate, result_sortdate,
-                        f"Event {test_case.event_id}: "
-                        f"SortDate mismatch after reverse conversion."
-                    )
-                else:
-                    self.assertEqual(
-                        test_case.rmdate, result,
-                        f"Event {test_case.event_id}: "
-                        f"RMDate mismatch. Expected '{test_case.rmdate}', got '{result}'"
-                    )
+    def check_date(self, test_case: DateTestCase):
+        result = RMpy.RMDate.RMSortDate_int_TO_RMDate_str(test_case.sortdate)
+        if (
+            test_case.rmdate.startswith(('Q', 'R'))
+            or (
+                len(test_case.rmdate) == 24
+                and (test_case.rmdate[12] != '.' or test_case.rmdate[23] != '.')
+            )
+        ):
+            result_sortdate = RMpy.RMDate.RMDate_str_TO_RMSortDate_int(result)
+            self.assertEqual(
+                test_case.sortdate, result_sortdate,
+                f"Event {test_case.event_id}: SortDate mismatch after reverse conversion."
+            )
+        else:
+            self.assertEqual(
+                test_case.rmdate, result,
+                f"Event {test_case.event_id}: "
+                f"RMDate mismatch. Expected '{test_case.rmdate}', got '{result}'"
+            )
 
 
 class TestEnglishDateFromRMDate(unittest.TestCase):
     """Test English date conversion from RMDate."""
 
-    @classmethod
-    def setUpClass(cls):
-        """Load and prepare test data once for all tests in class."""
-        cls.test_data = _load_test_data_from_db()
-        cls.test_data = [
-            tc for tc in cls.test_data
-            if tc.date_type not in config.SKIP_DATE_TYPES
-            and tc.event_id not in config.SKIP_EVENT_IDS
-        ]
-
-    def test_english_date_from_rmdate(self):
-        """Test English date derived from DB RMDate matches GUI display format."""
-        for test_case in self.test_data:
-            with self.subTest(event_id=test_case.event_id, date_type=test_case.date_type):
-                expected_english = _parse_description(test_case.details, 0)
-                result = RMpy.RMDate.RMDate_str_TO_English_str(test_case.rmdate)
-                self.assertEqual(
-                    expected_english, result,
-                    f"Event {test_case.event_id}: "
-                    f"English date mismatch. Expected '{expected_english}', got '{result}'"
-                )
+    def check_date(self, test_case: DateTestCase):
+        expected_english = _parse_description(test_case.details, 0)
+        result = RMpy.RMDate.RMDate_str_TO_English_str(test_case.rmdate)
+        self.assertEqual(
+            expected_english, result,
+            f"Event {test_case.event_id}: "
+            f"English date mismatch. Expected '{expected_english}', got '{result}'"
+        )
 
 
 class TestSortDateFromRMDate(unittest.TestCase):
     """Test SortDate conversion from RMDate."""
 
-    @classmethod
-    def setUpClass(cls):
-        """Load and prepare test data once for all tests in class."""
-        cls.test_data = _load_test_data_from_db()
-        cls.test_data = [
-            tc for tc in cls.test_data
-            if tc.date_type not in config.SKIP_DATE_TYPES
-            and tc.event_id not in config.SKIP_EVENT_IDS
-        ]
-
-    def test_sortdate_from_rmdate_conversion(self):
-        """Test SortDate derived from RMDate matches DB SortDate."""
-        for test_case in self.test_data:
-            with self.subTest(event_id=test_case.event_id, date_type=test_case.date_type):
-                result = RMpy.RMDate.RMDate_str_TO_RMSortDate_int(test_case.rmdate)
-                self.assertEqual(
-                    test_case.sortdate, result,
-                    f"Event {test_case.event_id}: "
-                    f"SortDate mismatch. Expected {test_case.sortdate}, got {result}"
-                )
+    def check_date(self, test_case: DateTestCase):
+        result = RMpy.RMDate.RMDate_str_TO_RMSortDate_int(test_case.rmdate)
+        self.assertEqual(
+            test_case.sortdate, result,
+            f"Event {test_case.event_id}: "
+            f"SortDate mismatch. Expected {test_case.sortdate}, got {result}"
+        )
 
 
 class TestDateRoundTrips(unittest.TestCase):
     """Test round-trip conversions maintain data integrity."""
 
-    @classmethod
-    def setUpClass(cls):
-        """Load and prepare test data once for all tests in class."""
-        cls.test_data = _load_test_data_from_db()
-        cls.test_data = [
-            tc for tc in cls.test_data
-            if tc.date_type not in config.SKIP_DATE_TYPES
-            and tc.event_id not in config.SKIP_EVENT_IDS
-        ]
-
-    def test_rmdate_to_english_to_rmdate_roundtrip(self):
-        """Test RMDate -> English -> RMDate preserves value."""
-        for test_case in self.test_data:
-            with self.subTest(event_id=test_case.event_id, date_type=test_case.date_type):
-                english = RMpy.RMDate.RMDate_str_TO_English_str(test_case.rmdate)
-                result = RMpy.RMDate.en_str_TO_RMDate_str(english)
-                self.assertEqual(
-                    test_case.rmdate, result,
-                    f"Event {test_case.event_id}: "
-                    f"RMDate mismatch after round-trip. Expected '{test_case.rmdate}', got '{result}'"
-                )
+    def check_date(self, test_case: DateTestCase):
+        english = RMpy.RMDate.RMDate_str_TO_English_str(test_case.rmdate)
+        result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+        self.assertEqual(
+            test_case.rmdate, result,
+            f"Event {test_case.event_id}: "
+            f"RMDate mismatch after round-trip. Expected '{test_case.rmdate}', got '{result}'"
+        )
 
 
 class TestQuakerDateSupport(unittest.TestCase):
@@ -230,6 +177,29 @@ class TestSystemDates(unittest.TestCase):
         self.assertIsInstance(rmdate, str)
         self.assertIsInstance(sortdate, int)
         self.assertEqual(len(rmdate), 24)
+
+
+def _make_date_test(test_case: DateTestCase):
+    def test(self):
+        self.date_case = test_case
+        self.check_date(test_case)
+
+    return test
+
+
+def _generate_date_tests(test_data: list[DateTestCase]):
+    for test_case in test_data:
+        if test_case.date_type in config.SKIP_DATE_TYPES or test_case.event_id in config.SKIP_EVENT_IDS:
+            continue
+        for test_class in (
+            TestRMDateFromSortDate, TestEnglishDateFromRMDate,
+            TestSortDateFromRMDate, TestDateRoundTrips,
+        ):
+            setattr(test_class, f"test_event_{test_case.event_id}", _make_date_test(test_case))
+
+
+TEST_DATA = _load_test_data_from_db()
+_generate_date_tests(TEST_DATA)
 
 
 if __name__ == '__main__':
