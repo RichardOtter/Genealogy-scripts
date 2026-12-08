@@ -12,11 +12,55 @@ from pathlib import Path
 from collections import defaultdict
 import re
 
+sys.path.append(str(Path.resolve(Path(__file__).resolve().parent / '../../../RMpy package')))
+
+import RMpy.common as RMc
+import rmdate_test_config as config
+
+
+def _load_test_data_sortdate_order() -> dict:
+    """Load test data sorted by SortDate and create event_id -> position mapping."""
+    db_path = config.TEST_DATABASE_PATH
+
+    if not db_path.exists():
+        raise RMc.RM_Py_Exception(
+            f'ERROR: Database path not found:\n"{db_path}"\n'
+            f"Set RMDATE_TEST_DATA_FOLDER environment variable if path differs."
+        )
+
+    db_connection = RMc.create_db_connection(db_path, None)
+    db_cursor = db_connection.cursor()
+
+    sql_stmt = """
+    SELECT EventID, ftt.Name, et.Date, et.SortDate, et.Details
+    FROM EventTable AS et
+    INNER JOIN FactTypeTable AS ftt ON et.EventType = ftt.FactTypeID
+    ORDER BY et.SortDate ASC;
+    """
+    db_cursor.execute(sql_stmt)
+
+    sortdate_order = {}
+    position = 1
+    for row in db_cursor:
+        event_id = row[0]
+        sortdate_order[event_id] = position
+        position += 1
+
+    db_connection.close()
+    return sortdate_order
+
 def run_tests():
     """Run the RMDate test suite and save results to rmdate_test_results.txt."""
     # Script is in the testing folder, so test_dir is the same as script's directory
     test_dir = Path(__file__).resolve().parent
     sys.path.insert(0, str(test_dir))
+    
+    # Load SortDate ordering
+    try:
+        sortdate_order = _load_test_data_sortdate_order()
+    except Exception as e:
+        print(f"Warning: Could not load SortDate ordering: {e}")
+        sortdate_order = {}
     
     # Save results to rmdate_test_results.txt in the testing folder
     results_file = test_dir / "rmdate_test_results.txt"
@@ -32,7 +76,7 @@ def run_tests():
     print(f"Test results saved to: {results_file}")
     
     # Analyze results
-    analysis = analyze_results(results_file)
+    analysis = analyze_results(results_file, sortdate_order)
     
     # Print analysis to console
     print_analysis(analysis)
@@ -46,8 +90,11 @@ def run_tests():
     return result.returncode
 
 
-def analyze_results(results_file):
+def analyze_results(results_file, sortdate_order=None):
     """Parse test results and generate analysis."""
+    if sortdate_order is None:
+        sortdate_order = {}
+    
     with open(results_file, "r", encoding="utf-8") as f:
         content = f.read()
     
@@ -56,7 +103,8 @@ def analyze_results(results_file):
         "by_test_class": defaultdict(lambda: {"pass": 0, "fail": 0, "error": 0}),
         "by_error_type": defaultdict(int),
         "by_date_type": defaultdict(lambda: {"pass": 0, "fail": 0, "error": 0}),
-        "failure_details": []
+        "failure_details": [],
+        "sortdate_order": sortdate_order
     }
     
     # Extract summary line (Ran X tests)
@@ -105,12 +153,18 @@ def analyze_results(results_file):
         test_info = match.group(1)
         error_msg = match.group(2).strip()
         
-        # Extract test class and date_type
+        # Extract test class, date_type, and event_id
         test_class_match = re.search(r"test_rmdate\.(\w+)\.", test_info)
         date_type_match = re.search(r"date_type='([^']+)'", test_info)
+        event_id_match = re.search(r"event_id=(\d+)", test_info)
         
         test_class = test_class_match.group(1) if test_class_match else "Unknown"
         date_type = date_type_match.group(1) if date_type_match else "Unknown"
+        event_id = int(event_id_match.group(1)) if event_id_match else None
+        
+        # Get SortDate position
+        sortdate_pos = sortdate_order.get(event_id, None) if event_id else None
+        sortdate_str = f" [SortDate pos {sortdate_pos}]" if sortdate_pos else ""
         
         analysis["by_test_class"][test_class]["error"] += 1
         analysis["by_date_type"][date_type]["error"] += 1
@@ -129,6 +183,8 @@ def analyze_results(results_file):
             "type": "error",
             "test_class": test_class,
             "date_type": date_type,
+            "event_id": event_id,
+            "sortdate_pos": sortdate_pos,
             "error": error_type,
             "message": error_msg.split('\n')[0][:100]
         })
@@ -139,12 +195,18 @@ def analyze_results(results_file):
         test_info = match.group(1)
         error_msg = match.group(2).strip()
         
-        # Extract test class and date_type
+        # Extract test class, date_type, and event_id
         test_class_match = re.search(r"test_rmdate\.(\w+)\.", test_info)
         date_type_match = re.search(r"date_type='([^']+)'", test_info)
+        event_id_match = re.search(r"event_id=(\d+)", test_info)
         
         test_class = test_class_match.group(1) if test_class_match else "Unknown"
         date_type = date_type_match.group(1) if date_type_match else "Unknown"
+        event_id = int(event_id_match.group(1)) if event_id_match else None
+        
+        # Get SortDate position
+        sortdate_pos = sortdate_order.get(event_id, None) if event_id else None
+        sortdate_str = f" [SortDate pos {sortdate_pos}]" if sortdate_pos else ""
         
         analysis["by_test_class"][test_class]["fail"] += 1
         analysis["by_date_type"][date_type]["fail"] += 1
@@ -158,6 +220,8 @@ def analyze_results(results_file):
             "type": "failure",
             "test_class": test_class,
             "date_type": date_type,
+            "event_id": event_id,
+            "sortdate_pos": sortdate_pos,
             "error": error_type,
             "message": error_msg.split('\n')[0][:100]
         })
@@ -288,6 +352,32 @@ def format_analysis(analysis):
         if total > 0:
             pass_rate = (counts["pass"] / total * 100)
             lines.append(f"{date_type:40} {counts['pass']:>5} {counts['fail']:>5} {counts['error']:>5} {pass_rate:>9.1f}%")
+    
+    # Failure Details with SortDate positions
+    if analysis["failure_details"]:
+        lines.append("\n5. FAILURES AND ERRORS WITH SORTDATE POSITION")
+        lines.append("-" * 70)
+        
+        # Sort by SortDate position for context
+        sorted_failures = sorted(
+            analysis["failure_details"],
+            key=lambda x: (x["sortdate_pos"] if x["sortdate_pos"] is not None else 999999)
+        )
+        
+        for detail in sorted_failures:
+            event_id = detail.get("event_id", "?")
+            sortdate_pos = detail.get("sortdate_pos", "?")
+            test_type = detail["type"].upper()
+            test_class = detail["test_class"]
+            date_type = detail["date_type"]
+            error = detail["error"]
+            
+            if sortdate_pos != "?":
+                pos_str = f"Event {event_id:3d} [Pos {sortdate_pos:3d}]"
+            else:
+                pos_str = f"Event {event_id:>3s}"
+            
+            lines.append(f"{test_type:7} {pos_str} | {test_class:30} | {date_type:20} | {error}")
     
     return "\n".join(lines)
 
