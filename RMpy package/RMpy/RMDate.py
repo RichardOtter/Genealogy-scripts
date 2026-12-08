@@ -7,6 +7,7 @@ import RMpy.common as RMc  # type: ignore
 #from enum import Enum
 import enum
 from datetime import date
+from typing import Optional
 
 
 
@@ -102,6 +103,120 @@ def RMDate_str_TO_ISO_str(DateStr : str)-> str:
     return  'D.+' + YYYY + MM + DD + '..+00000000..'
 
 
+def _ordinal_str(number: int) -> str:
+    if number % 100 in (11, 12, 13):
+        suffix = 'th'
+    else:
+        suffix = {1: 'st', 2: 'nd', 3: 'rd'}.get(number % 10, 'th')
+    return f"{number}{suffix}"
+
+
+def _quaker_sort_fields(year: int, month: int, double_date: bool) -> tuple[int, int]:
+    if month < 0 or month > 12:
+        raise Exception("Malformed Quaker Date: month out of range")
+    if year == 0 and month:
+        raise Exception(
+            "Cannot sort Quaker month without a year: calendar convention is ambiguous"
+        )
+
+    if year and year < 1752:
+        if month in {11, 12}:
+            year += 1
+        if month:
+            month = ((month + 1) % 12) + 1
+    if double_date and year:
+        year += 1
+    return year, month
+
+
+def _quaker_year_str(year: int, double_date: bool, is_bc: bool) -> str:
+    if year == 0:
+        if double_date:
+            raise Exception("Malformed Quaker date: double date has no year")
+        return ""
+
+    year_text = str(abs(year))
+    if double_date:
+        next_year = abs(year) + 1
+        if abs(year) // 10 == next_year // 10:
+            suffix = str(next_year % 10)
+        elif abs(year) // 100 == next_year // 100:
+            suffix = f"{next_year % 100:02d}"
+        else:
+            suffix = f"{next_year:04d}"
+        year_text += f"/{suffix}"
+
+    if is_bc:
+        year_text += " BC"
+    return year_text
+
+
+def _quaker_part(rmdate: str, base: int, style) -> tuple[str, int, int, int, str]:
+    sign = rmdate[base]
+    if sign not in {'+', '-'}:
+        raise Exception("Malformed Quaker Date: year indicator")
+
+    try:
+        year = int(rmdate[base + 1:base + 5])
+        month = int(rmdate[base + 5:base + 7])
+        day = int(rmdate[base + 7:base + 9])
+    except ValueError as ve:
+        raise Exception("Malformed Quaker Date: invalid date fields") from ve
+
+    if month > 12 or day > 31:
+        raise Exception("Malformed Quaker Date: date field out of range")
+
+    date_separator = rmdate[base + 9]
+    if date_separator not in {'.', '/'}:
+        raise Exception("Malformed Quaker Date: double-date indicator")
+    double_date = date_separator == '/'
+
+    confidence_data = RMdate_confidence()
+    confidence = confidence_data.get_str(
+        confidence_data.get_enum_from_symbol(rmdate[base + 10]),
+        style
+    )
+    date_parts = []
+    if day:
+        day_text = f"{day}da" if style == Format.SHORT else f"{_ordinal_str(day)} da"
+        date_parts.append(day_text)
+    if month:
+        month_text = f"{month}mo" if style == Format.SHORT else f"{_ordinal_str(month)} mo"
+        date_parts.append(month_text)
+    year_text = _quaker_year_str(-year if sign == '-' else year, double_date, sign == '-')
+    if year_text:
+        date_parts.append(year_text)
+
+    return ' '.join(date_parts), year, month, day, confidence
+
+
+def _quaker_rmdate_to_en(rmdate: str, style) -> str:
+    if len(rmdate) != 24:
+        raise Exception("Malformed Quaker Date: wrong length")
+
+    structure = RMdate_structure()
+    struct_code = structure.get_enum_from_symbol(rmdate[1])
+    date1, _, _, _, confidence1 = _quaker_part(rmdate, 2, style)
+    date2, year2, month2, day2, confidence2 = _quaker_part(rmdate, 13, style)
+    is_single = year2 == 0 and month2 == 0 and day2 == 0 and rmdate[13] == '+'
+
+    if is_single and structure.get_num_from_enum(struct_code) != 1:
+        raise Exception("Malformed Quaker date: conflict between structure and second date")
+
+    result = (
+        structure.get_str_1(struct_code, style)
+        + confidence1
+        + date1
+    )
+    if not is_single:
+        result += (
+            structure.get_str_2(struct_code, style)
+            + confidence2
+            + date2
+        )
+    return result
+
+
 # ===================================================DIV60==
 def RMDate_str_TO_en_str(RMDate : str, form)-> str:
     # RMDate str to English str
@@ -109,12 +224,13 @@ def RMDate_str_TO_en_str(RMDate : str, form)-> str:
     # form is Format.LONG, Format.SHORT
 
     char_0_1 = RMDate[0:1]
+    quarter_date = False
     if char_0_1 == 'T':
         return RMDate[1:]
     elif char_0_1 == 'Q':
-        raise Exception("RM Quaker dates not yet supported")
+        return _quaker_rmdate_to_en(RMDate, form)
     elif char_0_1 == 'R':
-        raise Exception("RM Quarter dates not yet supported")
+        quarter_date = True
     elif char_0_1 == '.':
         return ""
     elif char_0_1 == 'D':
@@ -207,8 +323,12 @@ def RMDate_str_TO_en_str(RMDate : str, form)-> str:
     else:
         month_trsp_1 = ' '
 
+    if quarter_date and 1 <= month_1_i <= 4 and day_1 == '':
+        month_1_str = _quarter_month_str(month_1_i, form)
+    else:
+        month_1_str = NumToMonthStr(month_1_i, form)
     fDate_1 = (data_s.get_str_1(StructCodeE, form) + data_c.get_str(ConfidenceE_1, form)
-                + day_1 + NumToMonthStr(month_1_i, form) + month_trsp_1 + year_1 + bc_ad_1)
+                + day_1 + month_1_str + month_trsp_1 + year_1 + bc_ad_1)
 
     month_trsp_2 = ''
     fDate = ''
@@ -224,8 +344,12 @@ def RMDate_str_TO_en_str(RMDate : str, form)-> str:
             month_trsp_2 = ''
         else:
             month_trsp_2 = ' '
+        if quarter_date and 1 <= month_2_i <= 4 and day_2 == '':
+            month_2_str = _quarter_month_str(month_2_i, form)
+        else:
+            month_2_str = NumToMonthStr(month_2_i, form)
         fDate_2 = (data_s.get_str_2(StructCodeE, form) + data_c.get_str(ConfidenceE_2, form)
-             + day_2 + NumToMonthStr(month_2_i, form) + month_trsp_2 + year_2 + bc_ad_2)
+             + day_2 + month_2_str + month_trsp_2 + year_2 + bc_ad_2)
         fDate = fDate_1 + fDate_2
 
     return fDate
@@ -240,9 +364,9 @@ def RMDate_str_TO_RMSortDate_int(RMDate : str)-> int :
         #  9223372036854775807    ( 2^63,  sign bit is 0, largest possible signed 64 bit int)
         return 0x7F_FF_FF_FF_FF_FF_FF_FF
     elif date_type == 'Q':
-        raise Exception("RM Quaker dates not yet supported")
+        pass
     elif date_type == 'R':
-        raise Exception("RM Quarter dates not yet supported")
+        pass
     elif date_type == '.':
         #  9223372036854775807    ( 2^63,  sign bit is 0, largest possible signed 64 bit int)
         return 0x7F_FF_FF_FF_FF_FF_FF_FF
@@ -253,14 +377,9 @@ def RMDate_str_TO_RMSortDate_int(RMDate : str)-> int :
 
     # Process D type dates
 
-    # Julian date / slash date
-    date_type_slash_1 = False
-    date_type_slash_2 = False
-    if  RMDate[11:12]== '/':
-        date_type_slash_1 == True
-        raise Exception("J-G / Slash dates not yet supported")
-    if  RMDate[22:23]== '/':
-        date_type_slash_1 == True
+    date_type_slash_1 = RMDate[11:12] == '/'
+    date_type_slash_2 = RMDate[22:23] == '/'
+    if (date_type_slash_1 or date_type_slash_2) and date_type != 'Q':
         raise Exception("J-G / Slash dates not yet supported")
 
     try:
@@ -277,6 +396,19 @@ def RMDate_str_TO_RMSortDate_int(RMDate : str)-> int :
         day_2 = int(RMDate[20:22])
     except ValueError as ve:
         raise Exception("Malformed RM Date: Invalid characters in date part 2  " + ve)
+
+    if date_type == 'Q':
+        year_1, month_1 = _quaker_sort_fields(year_1, month_1, date_type_slash_1)
+        year_2, month_2 = _quaker_sort_fields(year_2, month_2, date_type_slash_2)
+        date_type_slash_1 = False
+        date_type_slash_2 = False
+
+    if date_type == 'R':
+        # RM stores quarter numbers; SortDate stores each quarter's first month.
+        if 1 <= month_1 <= 4 and day_1 == 0:
+            month_1 = (month_1 - 1) * 3 + 1
+        if 1 <= month_2 <= 4 and day_2 == 0:
+            month_2 = (month_2 - 1) * 3 + 1
 
     Char_1_2 = RMDate[1:2]
     struct_data = RMdate_structure()
@@ -750,6 +882,137 @@ _MONTH_LOOKUP = {
     'december': '12', 'dec': '12'
 }
 
+_QUARTER_MONTH_LOOKUP = {
+    'march': 1, 'mar': 1,
+    'june': 2, 'jun': 2,
+    'september': 3, 'sep': 3, 'sept': 3,
+    'december': 4, 'dec': 4
+}
+
+_QUARTER_NAMES = (
+    ('', ''),
+    ('March Quarter', 'Mar Qtr'),
+    ('June Quarter', 'Jun Qtr'),
+    ('September Quarter', 'Sep Qtr'),
+    ('December Quarter', 'Dec Qtr')
+)
+
+
+def _quarter_month_number(date_str: str) -> Optional[int]:
+    parts = date_str.strip().lower().split()
+    if len(parts) < 2 or parts[1] not in {'quarter', 'qtr'}:
+        return None
+    return _QUARTER_MONTH_LOOKUP.get(parts[0])
+
+
+def _quarter_month_str(quarter: int, style: Format) -> str:
+    if quarter < 1 or quarter > 4:
+        raise Exception("Quarter number out of range")
+    if style == Format.LONG:
+        return _QUARTER_NAMES[quarter][0]
+    if style == Format.SHORT:
+        return _QUARTER_NAMES[quarter][1]
+    raise Exception("style not supported")
+
+
+def _extract_confidence_modifier(text: str, default: str) -> tuple[str, str]:
+    for _, symbol, short, long in RMdate_confidence._data:
+        for prefix in (long, short):
+            if prefix and text.lower().startswith(prefix.lower()):
+                return text[len(prefix):].strip(), symbol
+    return text, default
+
+
+def _parse_quaker_number(value: str) -> int:
+    for suffix in ('st', 'nd', 'rd', 'th'):
+        if value.lower().endswith(suffix):
+            value = value[:-2]
+            break
+    if not value.isdecimal():
+        raise Exception(f"Invalid Quaker date number: {value}")
+    return int(value)
+
+
+def _parse_quaker_date(date_str: str) -> Optional[tuple]:
+    date_str = date_str.strip()
+    is_bc = date_str.endswith(' BC')
+    if is_bc:
+        date_str = date_str[:-3].strip()
+
+    parts = date_str.split()
+    lowered_parts = [part.lower() for part in parts]
+    if 'mo' not in lowered_parts:
+        return None
+
+    month_index = lowered_parts.index('mo')
+    if month_index == 0:
+        raise Exception("Invalid Quaker date: missing month number")
+    month = _parse_quaker_number(parts[month_index - 1])
+    day = 0
+    if month_index >= 3 and lowered_parts[month_index - 2] == 'da':
+        day = _parse_quaker_number(parts[month_index - 3])
+        date_prefix = parts[:month_index - 3]
+    else:
+        date_prefix = parts[:month_index - 1]
+    if 'da' in [part.lower() for part in date_prefix]:
+        raise Exception("Invalid Quaker date: malformed day")
+    if month < 1 or month > 12 or day > 31:
+        raise Exception("Invalid Quaker date: date field out of range")
+
+    year = 0
+    double_date = False
+    remaining = parts[month_index + 1:]
+    if len(remaining) > 1:
+        raise Exception(f"Invalid Quaker date year: {' '.join(remaining)}")
+    if remaining:
+        year_text = remaining[0]
+        if '/' in year_text:
+            year_parts = year_text.split('/')
+            if len(year_parts) != 2 or not all(part.isdecimal() for part in year_parts):
+                raise Exception(f"Invalid Quaker double date year: {year_text}")
+            year_text = year_parts[0]
+            double_date = True
+        if not year_text.isdecimal():
+            raise Exception(f"Invalid Quaker date year: {year_text}")
+        year = int(year_text)
+
+    return (
+        f"{year:04d}",
+        f"{month:02d}",
+        f"{day:02d}",
+        is_bc,
+        double_date
+    )
+
+
+def _parse_english_date(date_str: str, default_confidence: str) -> tuple[tuple, str, bool, bool]:
+    date_str, confidence = _extract_confidence_modifier(date_str, default_confidence)
+    quaker_date = _parse_quaker_date(date_str)
+    if quaker_date is not None:
+        return quaker_date, confidence, False, True
+    is_quarter = _quarter_month_number(date_str) is not None
+    return _parse_single_date(date_str), confidence, is_quarter, False
+
+
+def _format_rmdate(
+    date_type: str,
+    structure: str,
+    date1: tuple,
+    confidence1: str,
+    date2: Optional[tuple] = None,
+    confidence2: str = '.'
+) -> str:
+    sign1 = '-' if date1[3] else '+'
+    separator1 = '/' if len(date1) > 4 and date1[4] else '.'
+    part1 = f"{sign1}{date1[0]}{date1[1]}{date1[2]}{separator1}{confidence1}"
+    if date2 is None:
+        return f"{date_type}{structure}{part1}+00000000.."
+
+    sign2 = '-' if date2[3] else '+'
+    separator2 = '/' if len(date2) > 4 and date2[4] else '.'
+    part2 = f"{sign2}{date2[0]}{date2[1]}{date2[2]}{separator2}{confidence2}"
+    return f"{date_type}{structure}{part1}{part2}"
+
 
 # ===================================================DIV60==
 def NumToMonthStr(MonthNum : int, style : Format)-> str:
@@ -799,29 +1062,12 @@ def en_str_TO_RMDate_str(english: str) -> str:
     Raises:
         Exception: If the date string cannot be parsed
     """
-    # Empty string means empty/unknown date
     if english == "":
         return "."
-    
-    english = english.strip()
-    
-    # Parse confidence modifier (abt, circa, etc.)
-    confidence_symbol = '.'
+
+    english, confidence_symbol = _extract_confidence_modifier(english.strip(), '.')
     struct_symbol = '.'
-    
-    # Check for confidence modifiers - extract from RMdate_confidence class
-    for conf_enum, conf_sym, conf_short, conf_long in RMdate_confidence._data:
-        # Try both short and long forms
-        if english.startswith(conf_short) and conf_short:
-            confidence_symbol = conf_sym
-            english = english[len(conf_short):].strip()
-            break
-        elif english.startswith(conf_long) and conf_long:
-            confidence_symbol = conf_sym
-            english = english[len(conf_long):].strip()
-            break
-    
-    # Check for date structure modifiers
+
     structure_map = {
         'after ': 'A',
         'before ': 'B',
@@ -832,96 +1078,84 @@ def en_str_TO_RMDate_str(english: str) -> str:
         'by ': 'Y',
         'between ': 'R'
     }
-    
+
     for struct_text, struct_sym in structure_map.items():
         if english.startswith(struct_text):
             struct_symbol = struct_sym
             english = english[len(struct_text):].strip()
             break
-    
-    # Check for 'from...to' pattern (before checking for single word modifiers)
-    # This catches "from 13 January 1921 to 25 January 1922"
+
     if english.find(' to ') > 0 and struct_symbol == 'F':
-        # This is 'from...to' (StructCode.FRTO, symbol 'S')
         to_pos = english.find(' to ')
         date1_str = english[:to_pos].strip()
         date2_str = english[to_pos + 4:].strip()
-        
-        date1 = _parse_single_date(date1_str)
-        date2 = _parse_single_date(date2_str)
-        
-        # RMDate format: D S +/- YYYY MM DD . CONF +/- YYYY MM DD . CONF
-        bc_ad_1 = '-' if date1[3] else '+'
-        bc_ad_2 = '-' if date2[3] else '+'
-        return f"DS{bc_ad_1}{date1[0]}{date1[1]}{date1[2]}.{confidence_symbol}{bc_ad_2}{date2[0]}{date2[1]}{date2[2]}.{confidence_symbol}"
-    
-    # Check for 'X or Y' pattern (without explicit 'or' at start)
-    # This catches "13 January 1921 or 25 January 1922"
+        date1, confidence1, quarter1, quaker1 = _parse_english_date(date1_str, confidence_symbol)
+        date2, confidence2, quarter2, quaker2 = _parse_english_date(date2_str, confidence_symbol)
+        return _format_rmdate(
+            'Q' if quaker1 or quaker2 else 'R' if quarter1 or quarter2 else 'D',
+            'S',
+            date1,
+            confidence1,
+            date2,
+            confidence2
+        )
+
     if ' or ' in english and struct_symbol == '.':
-        # This is 'or' (StructCode.OR, symbol 'O')
         or_pos = english.find(' or ')
         date1_str = english[:or_pos].strip()
         date2_str = english[or_pos + 4:].strip()
-        
-        date1 = _parse_single_date(date1_str)
-        date2 = _parse_single_date(date2_str)
-        
-        # RMDate format: D O +/- YYYY MM DD . CONF +/- YYYY MM DD . CONF
-        bc_ad_1 = '-' if date1[3] else '+'
-        bc_ad_2 = '-' if date2[3] else '+'
-        return f"DO{bc_ad_1}{date1[0]}{date1[1]}{date1[2]}.{confidence_symbol}{bc_ad_2}{date2[0]}{date2[1]}{date2[2]}.{confidence_symbol}"
-    
-    # For 'between X and Y' format
+        date1, confidence1, quarter1, quaker1 = _parse_english_date(date1_str, confidence_symbol)
+        date2, confidence2, quarter2, quaker2 = _parse_english_date(date2_str, confidence_symbol)
+        return _format_rmdate(
+            'Q' if quaker1 or quaker2 else 'R' if quarter1 or quarter2 else 'D',
+            'O',
+            date1,
+            confidence1,
+            date2,
+            confidence2
+        )
+
     if struct_symbol == 'R':
-        # Format: "between <date1> and <date2>"
-        # Find " and " separator
         and_pos = english.find(' and ')
         if and_pos == -1:
             raise Exception(f"Invalid between date format: {english}")
-        
+
         date1_str = english[:and_pos].strip()
         date2_str = english[and_pos + 5:].strip()
-        
-        date1 = _parse_single_date(date1_str)
-        date2 = _parse_single_date(date2_str)
-        
-        # RMDate format: D R +/- YYYY MM DD . CONF +/- YYYY MM DD . CONF
-        bc_ad_1 = '-' if date1[3] else '+'
-        bc_ad_2 = '-' if date2[3] else '+'
-        return f"DR{bc_ad_1}{date1[0]}{date1[1]}{date1[2]}.{confidence_symbol}{bc_ad_2}{date2[0]}{date2[1]}{date2[2]}.{confidence_symbol}"
-    
-    # Check for en-dash (–) separator for dash ranges
+        date1, confidence1, quarter1, quaker1 = _parse_english_date(date1_str, confidence_symbol)
+        date2, confidence2, quarter2, quaker2 = _parse_english_date(date2_str, confidence_symbol)
+        return _format_rmdate(
+            'Q' if quaker1 or quaker2 else 'R' if quarter1 or quarter2 else 'D',
+            'R',
+            date1,
+            confidence1,
+            date2,
+            confidence2
+        )
+
     if '–' in english and struct_symbol == '.':
-        # This is a dash range
-        struct_symbol = '-'
         parts = english.split('–')
         if len(parts) != 2:
             raise Exception(f"Invalid dash date format: {english}")
-        
-        date1_str = parts[0].strip()
-        date2_str = parts[1].strip()
-        
-        date1 = _parse_single_date(date1_str)
-        date2 = _parse_single_date(date2_str)
-        
-        # RMDate format: D - +/- YYYY MM DD . CONF +/- YYYY MM DD . CONF
-        bc_ad_1 = '-' if date1[3] else '+'
-        bc_ad_2 = '-' if date2[3] else '+'
-        return f"D-{bc_ad_1}{date1[0]}{date1[1]}{date1[2]}.{confidence_symbol}{bc_ad_2}{date2[0]}{date2[1]}{date2[2]}.{confidence_symbol}"
-    
-    # Parse single date
-    year, month, day, is_bc = _parse_single_date(english)
-    
-    # Reconstruct RMDate string
-    # RMDate format (24 chars): D [struct] +/- YYYY MM DD . CONF + 0000 00 00 . CONF
-    bc_ad_1 = '-' if is_bc else '+'
-    
-    if struct_symbol == '.':
-        # Normal single date
-        return f"D.{bc_ad_1}{year}{month}{day}.{confidence_symbol}+00000000.."
-    else:
-        # Date with modifier
-        return f"D{struct_symbol}{bc_ad_1}{year}{month}{day}.{confidence_symbol}+00000000.."
+
+        date1, confidence1, quarter1, quaker1 = _parse_english_date(parts[0].strip(), confidence_symbol)
+        date2, confidence2, quarter2, quaker2 = _parse_english_date(parts[1].strip(), confidence_symbol)
+        return _format_rmdate(
+            'Q' if quaker1 or quaker2 else 'R' if quarter1 or quarter2 else 'D',
+            '-',
+            date1,
+            confidence1,
+            date2,
+            confidence2
+        )
+
+    date1, confidence1, is_quarter, is_quaker = _parse_english_date(english, confidence_symbol)
+    return _format_rmdate(
+        'Q' if is_quaker else 'R' if is_quarter else 'D',
+        struct_symbol,
+        date1,
+        confidence1
+    )
 
 
 def _parse_single_date(date_str: str) -> tuple:
@@ -944,6 +1178,18 @@ def _parse_single_date(date_str: str) -> tuple:
     if date_str.endswith(' BC'):
         is_bc = True
         date_str = date_str[:-3].strip()
+
+    quarter = _quarter_month_number(date_str)
+    if quarter is not None:
+        year = "0000"
+        for part in date_str.split()[2:]:
+            try:
+                num = int(part)
+                if num > 0:
+                    year = str(num).zfill(4)
+            except ValueError:
+                pass
+        return (year, f"{quarter:02d}", "00", is_bc)
     
     # Split by spaces
     parts = date_str.split()

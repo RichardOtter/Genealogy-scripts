@@ -133,7 +133,7 @@ class TestRMDateFromSortDate(unittest.TestCase):
             with self.subTest(event_id=test_case.event_id, date_type=test_case.date_type):
                 result = RMpy.RMDate.RMSortDate_int_TO_RMDate_str(test_case.sortdate)
                 if (
-                    test_case.rmdate.startswith('R')
+                    test_case.rmdate.startswith(('Q', 'R'))
                     or (
                         len(test_case.rmdate) == 24
                         and (test_case.rmdate[12] != '.' or test_case.rmdate[23] != '.')
@@ -231,6 +231,16 @@ class TestDateRoundTrips(unittest.TestCase):
                     f"Event {test_case.event_id}: "
                     f"RMDate mismatch after round-trip. Expected '{test_case.rmdate}', got '{result}'"
                 )
+
+
+class TestQuakerDateSupport(unittest.TestCase):
+    """Test Quaker-specific behavior not covered by the fixture rows."""
+
+    def test_quaker_month_without_year_is_ambiguous(self):
+        with self.assertRaisesRegex(Exception, "calendar convention is ambiguous"):
+            RMpy.RMDate.RMDate_str_TO_RMSortDate_int(
+                "Q.+00000300..+00000000.."
+            )
 
 
 class TestSystemDates(unittest.TestCase):

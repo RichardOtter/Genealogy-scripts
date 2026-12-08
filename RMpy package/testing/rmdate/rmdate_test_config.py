@@ -20,7 +20,7 @@ REPORT_FOLDER.mkdir(exist_ok=True)
 
 # Test data filtering - skip these date types
 SKIP_DATE_TYPES = (
-    'C_Quaker', 'C_JulGeor', 'Std_1 FAIL differ',
+    'C_JulGeor', 'Std_1 FAIL differ',
     'Std_1_Conf', 'Std_1_Mod+Conf', 'Std_2_Mod+Conf'  # Confidence codes not stored in SortDate
 )
 
