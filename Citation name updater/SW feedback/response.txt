@@ -1,0 +1,32 @@
+I will update the AI analysis document and include the prompt when I do a release. 
+Asking AI at the repo level generates too much noise. I'll have it look at just the released scripts.
+Good idea.
+
+I'm not clear about your comments regarding my use of the term "default template". 
+Pre RM v12 always generated a citation name as the list of citation data fields separated by semicolons, in the order listed in the source template edit window. RM 12.1.3 does the same if the citation name template in the source template is blank.
+I do need to better define the term since I use it often.
+
+
+
+I really neglected the handling of FreeForm templates. That was a very helpful observation.
+I've updated the SW so that FreeForm sources are handled properly. I'm really glad that you spotted that. 
+You can still use the Beta-2, just don't include free form sources by using the filtering.
+
+I just looked at the one of the new RM source templates and noticed that the name templates
+seem to be using the sentence language. So, I'll need to implement that before
+I'm done- or include a huge disclaimer.
+I only see < > conditionals, << >> nested conditionals, <? > value tests,  | ors, and or course [ ] field 
+substitution elements used.
+There may not be much or a need for this utility after the next RM update and they fix
+the no refresh bug.
+
+I'll get a beta-3 out sometime, not sure when.
+
+
+The new template have elaborate sentence templates
+
+src
+<[Creator]|Source>< — [Title]>< — [Descriptor]>< — [WebsiteTitle]>< — [DatabaseTitle]>
+cit
+<[ItemDescriptor]|[SpecificItem]|Citation><, [ItemDate]><?[ItemDescriptor]|<, [SpecificItem]>><, [WebsiteSpecificItem]>
+

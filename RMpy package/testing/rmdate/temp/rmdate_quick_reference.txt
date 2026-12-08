@@ -1,0 +1,71 @@
+# RMDate Test - Quick Reference
+
+## Most Common Commands
+
+```bash
+# Run all tests
+python test_rmdate.py
+
+# Run with verbose output showing each test
+python -m unittest test_rmdate -v
+
+# Run just one test class
+python -m unittest test_rmdate.TestRMDateFromSortDate -v
+python -m unittest test_rmdate.TestSortDateFromRMDate -v
+python -m unittest test_rmdate.TestDateRoundTrips -v
+
+# Run tests and save output to file
+python -m unittest test_rmdate -v > test_results.txt 2>&1
+```
+
+## Setting Up Environment
+
+```powershell
+# PowerShell - set test database path
+$env:RMDATE_TEST_DATA_FOLDER = "C:\Users\rotter\dev\Genealogy\Test Data\RMDate and SortDate test data"
+python test_rmdate.py -v
+```
+
+## Understanding Output
+
+**Expected output**:
+- `.` = test passed
+- `F` = test failed (assertion error)
+- `E` = test errored (exception during test)
+
+**Example**:
+```
+test_rmdate_from_sortdate_conversion (...) (event_id=18, date_type='Std_1')
+Test RMDate derived from SortDate matches DB RMDate. ... ok
+```
+
+## Configuration
+
+Edit `rmdate_test_config.py` to:
+- Change test database path
+- Skip/include certain date types
+- Adjust test execution order
+- Change logging level
+
+## Test Categories
+
+| Test Class | Purpose | Command |
+|-----------|---------|---------|
+| TestRMDateFromSortDate | SortDate → RMDate conversion | `python -m unittest test_rmdate.TestRMDateFromSortDate -v` |
+| TestEnglishDateFromRMDate | RMDate → English conversion | `python -m unittest test_rmdate.TestEnglishDateFromRMDate -v` |
+| TestSortDateFromRMDate | RMDate → SortDate conversion | `python -m unittest test_rmdate.TestSortDateFromRMDate -v` |
+| TestDateRoundTrips | Round-trip validation | `python -m unittest test_rmdate.TestDateRoundTrips -v` |
+| TestSystemDates | Today's date formats | `python -m unittest test_rmdate.TestSystemDates -v` |
+
+## Key Improvements
+
+✅ Uses unittest framework (standard Python)
+✅ Config file for test data paths
+✅ Proper assertions with clear error messages
+✅ Parameterized subtests (not repetitive if/try blocks)
+✅ Logging instead of file writes
+✅ Environment variable support
+✅ Clear test organization by functionality
+✅ Round-trip validation tests
+
+See RMDATE_TEST_README.md for detailed documentation.

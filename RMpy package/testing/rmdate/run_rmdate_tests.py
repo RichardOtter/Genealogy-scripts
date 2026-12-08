@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""
+Launcher script to run RMDate test suite.
+Can be run directly or imported as a module.
+Saves results to rmdate_test_results.txt in the testing folder.
+Includes analysis of test results (summary statistics, failure grouping, test case analysis).
+"""
+
+import subprocess
+import sys
+from pathlib import Path
+from collections import defaultdict
+import re
+
+def run_tests():
+    """Run the RMDate test suite and save results to rmdate_test_results.txt."""
+    # Script is in the testing folder, so test_dir is the same as script's directory
+    test_dir = Path(__file__).resolve().parent
+    sys.path.insert(0, str(test_dir))
+    
+    # Save results to rmdate_test_results.txt in the testing folder
+    results_file = test_dir / "rmdate_test_results.txt"
+    
+    with open(results_file, "w", encoding="utf-8") as f:
+        result = subprocess.run(
+            [sys.executable, "-m", "unittest", "test_rmdate", "-v"],
+            cwd=test_dir,
+            stdout=f,
+            stderr=subprocess.STDOUT
+        )
+    
+    print(f"Test results saved to: {results_file}")
+    
+    # Analyze results
+    analysis = analyze_results(results_file)
+    
+    # Print analysis to console
+    print_analysis(analysis)
+    
+    # Save analysis to separate file
+    analysis_file = test_dir / "rmdate_test_analysis.txt"
+    with open(analysis_file, "w", encoding="utf-8") as f:
+        f.write(format_analysis(analysis))
+    print(f"Analysis saved to: {analysis_file}")
+    
+    return result.returncode
+
+
+def analyze_results(results_file):
+    """Parse test results and generate analysis."""
+    with open(results_file, "r", encoding="utf-8") as f:
+        content = f.read()
+    
+    analysis = {
+        "summary": {},
+        "by_test_class": defaultdict(lambda: {"pass": 0, "fail": 0, "error": 0}),
+        "by_error_type": defaultdict(int),
+        "by_date_type": defaultdict(lambda: {"pass": 0, "fail": 0, "error": 0}),
+        "failure_details": []
+    }
+    
+    # Extract summary line (Ran X tests)
+    ran_match = re.search(r"Ran (\d+) tests", content)
+    if ran_match:
+        analysis["summary"]["total_tests"] = int(ran_match.group(1))
+    
+    # Extract final result line (OK or FAILED)
+    final_match = re.search(r"(OK|FAILED) \(([^)]+)\)", content)
+    if final_match:
+        status = final_match.group(1)
+        analysis["summary"]["status"] = status
+        
+        # Parse error/failure counts
+        counts_str = final_match.group(2)
+        for count_match in re.finditer(r"(\w+)=(\d+)", counts_str):
+            key, value = count_match.groups()
+            analysis["summary"][key] = int(value)
+    else:
+        # Maybe it's just OK with no details
+        if "OK" in content:
+            analysis["summary"]["status"] = "OK"
+    
+    # Extract passing tests (simple regex for "... ok" lines with test info above)
+    # Format: test_name (test_rmdate.TestClassName.test_method) ... ok
+    pass_pattern = r"^test_(\w+) \(test_rmdate\.(\w+)\.[\w_]+\).*?date_type='([^']+)'\)\s*\n[^\n]*\.\.\. ok"
+    for match in re.finditer(pass_pattern, content, re.MULTILINE):
+        test_name, test_class, date_type = match.groups()
+        analysis["by_test_class"][test_class]["pass"] += 1
+        analysis["by_date_type"][date_type]["pass"] += 1
+    
+    # Also match ok lines with info above (for tests without date_type parameter)
+    simple_pass_pattern = r"^(\w+) \(test_rmdate\.(\w+)\.[\w_]+\)\s*\n[^\n]*\.\.\. ok"
+    for match in re.finditer(simple_pass_pattern, content, re.MULTILINE):
+        test_name, test_class = match.groups()
+        # Only count if not already counted above
+        analysis["by_test_class"][test_class]["pass"] += 1
+    
+    # Count total passes
+    total_passes = sum(counts["pass"] for counts in analysis["by_test_class"].values())
+    analysis["summary"]["passed"] = total_passes
+    
+    # Extract ERROR details
+    error_pattern = r"ERROR: (.+?)\n.*?\n.*?\n(.*?)\n\n"
+    for match in re.finditer(error_pattern, content, re.DOTALL):
+        test_info = match.group(1)
+        error_msg = match.group(2).strip()
+        
+        # Extract test class and date_type
+        test_class_match = re.search(r"test_rmdate\.(\w+)\.", test_info)
+        date_type_match = re.search(r"date_type='([^']+)'", test_info)
+        
+        test_class = test_class_match.group(1) if test_class_match else "Unknown"
+        date_type = date_type_match.group(1) if date_type_match else "Unknown"
+        
+        analysis["by_test_class"][test_class]["error"] += 1
+        analysis["by_date_type"][date_type]["error"] += 1
+        
+        # Extract error type
+        error_type_match = re.search(r"(\w+Error): ", error_msg)
+        if error_type_match:
+            error_type = error_type_match.group(1)
+        else:
+            error_type = error_msg.split('\n')[0][:50]
+        
+        analysis["by_error_type"][error_type] += 1
+        
+        # Store failure details
+        analysis["failure_details"].append({
+            "type": "error",
+            "test_class": test_class,
+            "date_type": date_type,
+            "error": error_type,
+            "message": error_msg.split('\n')[0][:100]
+        })
+    
+    # Extract FAIL details
+    fail_pattern = r"FAIL: (.+?)\n.*?\n.*?\n(.*?)\n\n"
+    for match in re.finditer(fail_pattern, content, re.DOTALL):
+        test_info = match.group(1)
+        error_msg = match.group(2).strip()
+        
+        # Extract test class and date_type
+        test_class_match = re.search(r"test_rmdate\.(\w+)\.", test_info)
+        date_type_match = re.search(r"date_type='([^']+)'", test_info)
+        
+        test_class = test_class_match.group(1) if test_class_match else "Unknown"
+        date_type = date_type_match.group(1) if date_type_match else "Unknown"
+        
+        analysis["by_test_class"][test_class]["fail"] += 1
+        analysis["by_date_type"][date_type]["fail"] += 1
+        
+        # Extract assertion error type
+        error_type = "AssertionError"
+        analysis["by_error_type"][error_type] += 1
+        
+        # Store failure details
+        analysis["failure_details"].append({
+            "type": "failure",
+            "test_class": test_class,
+            "date_type": date_type,
+            "error": error_type,
+            "message": error_msg.split('\n')[0][:100]
+        })
+    
+    return analysis
+
+
+def print_analysis(analysis):
+    """Print analysis to console."""
+    print("\n" + "="*70)
+    print("TEST RESULTS ANALYSIS")
+    print("="*70)
+    
+    # Summary
+    print("\n1. SUMMARY STATISTICS")
+    print("-" * 70)
+    summary = analysis["summary"]
+    total = summary.get("total_tests", 0)
+    passed = summary.get("passed", 0)
+    failed = summary.get("failures", 0)
+    errors = summary.get("errors", 0)
+    
+    if total > 0:
+        pass_rate = (passed / total * 100) if total > 0 else 0
+        print(f"Total Tests: {total}")
+        print(f"Passed: {passed} ({pass_rate:.1f}%)")
+        print(f"Failed: {failed}")
+        print(f"Errors: {errors}")
+        print(f"Status: {summary.get('status', 'Unknown')}")
+    
+    # By Test Class
+    print("\n2. BREAKDOWN BY TEST CLASS")
+    print("-" * 70)
+    for test_class in sorted(analysis["by_test_class"].keys()):
+        counts = analysis["by_test_class"][test_class]
+        total_tests = counts["pass"] + counts["fail"] + counts["error"]
+        pass_rate = (counts["pass"] / total_tests * 100) if total_tests > 0 else 0
+        status = "✅ PASS" if counts["fail"] == 0 and counts["error"] == 0 else "❌ FAIL"
+        print(f"{status} {test_class:40} {counts['pass']:3} pass  {counts['fail']:3} fail  {counts['error']:3} error  ({pass_rate:5.1f}%)")
+    
+    # By Error Type
+    print("\n3. FAILURE GROUPING BY ERROR TYPE")
+    print("-" * 70)
+    if analysis["by_error_type"]:
+        for error_type in sorted(analysis["by_error_type"].keys(), key=lambda x: analysis["by_error_type"][x], reverse=True):
+            count = analysis["by_error_type"][error_type]
+            print(f"{error_type:40} {count:3} occurrences")
+    else:
+        print("No errors or failures")
+    
+    # By Date Type (top failing)
+    print("\n4. TEST CASE ANALYSIS BY DATE TYPE")
+    print("-" * 70)
+    print(f"{'Date Type':40} {'Pass':>5} {'Fail':>5} {'Error':>5} {'Pass Rate':>10}")
+    print("-" * 70)
+    
+    # Sort by pass rate (ascending) to show worst first
+    date_types_sorted = sorted(
+        analysis["by_date_type"].items(),
+        key=lambda x: (x[1]["pass"] / (x[1]["pass"] + x[1]["fail"] + x[1]["error"]) if (x[1]["pass"] + x[1]["fail"] + x[1]["error"]) > 0 else 0)
+    )
+    
+    for date_type, counts in date_types_sorted:
+        total = counts["pass"] + counts["fail"] + counts["error"]
+        if total > 0:
+            pass_rate = (counts["pass"] / total * 100)
+            print(f"{date_type:40} {counts['pass']:>5} {counts['fail']:>5} {counts['error']:>5} {pass_rate:>9.1f}%")
+
+
+def format_analysis(analysis):
+    """Format analysis as a string for file output."""
+    lines = []
+    
+    lines.append("=" * 70)
+    lines.append("RMDate TEST RESULTS ANALYSIS")
+    lines.append("=" * 70)
+    
+    # Summary
+    lines.append("\n1. SUMMARY STATISTICS")
+    lines.append("-" * 70)
+    summary = analysis["summary"]
+    total = summary.get("total_tests", 0)
+    passed = summary.get("passed", 0)
+    failed = summary.get("failures", 0)
+    errors = summary.get("errors", 0)
+    
+    if total > 0:
+        pass_rate = (passed / total * 100) if total > 0 else 0
+        lines.append(f"Total Tests: {total}")
+        lines.append(f"Passed: {passed} ({pass_rate:.1f}%)")
+        lines.append(f"Failed: {failed}")
+        lines.append(f"Errors: {errors}")
+        lines.append(f"Status: {summary.get('status', 'Unknown')}")
+    
+    # By Test Class
+    lines.append("\n2. BREAKDOWN BY TEST CLASS")
+    lines.append("-" * 70)
+    for test_class in sorted(analysis["by_test_class"].keys()):
+        counts = analysis["by_test_class"][test_class]
+        total_tests = counts["pass"] + counts["fail"] + counts["error"]
+        pass_rate = (counts["pass"] / total_tests * 100) if total_tests > 0 else 0
+        status = "PASS" if counts["fail"] == 0 and counts["error"] == 0 else "FAIL"
+        lines.append(f"{status:4} {test_class:40} {counts['pass']:3} pass  {counts['fail']:3} fail  {counts['error']:3} error  ({pass_rate:5.1f}%)")
+    
+    # By Error Type
+    lines.append("\n3. FAILURE GROUPING BY ERROR TYPE")
+    lines.append("-" * 70)
+    if analysis["by_error_type"]:
+        for error_type in sorted(analysis["by_error_type"].keys(), key=lambda x: analysis["by_error_type"][x], reverse=True):
+            count = analysis["by_error_type"][error_type]
+            lines.append(f"{error_type:40} {count:3} occurrences")
+    else:
+        lines.append("No errors or failures")
+    
+    # By Date Type
+    lines.append("\n4. TEST CASE ANALYSIS BY DATE TYPE")
+    lines.append("-" * 70)
+    lines.append(f"{'Date Type':40} {'Pass':>5} {'Fail':>5} {'Error':>5} {'Pass Rate':>10}")
+    lines.append("-" * 70)
+    
+    date_types_sorted = sorted(
+        analysis["by_date_type"].items(),
+        key=lambda x: (x[1]["pass"] / (x[1]["pass"] + x[1]["fail"] + x[1]["error"]) if (x[1]["pass"] + x[1]["fail"] + x[1]["error"]) > 0 else 0)
+    )
+    
+    for date_type, counts in date_types_sorted:
+        total = counts["pass"] + counts["fail"] + counts["error"]
+        if total > 0:
+            pass_rate = (counts["pass"] / total * 100)
+            lines.append(f"{date_type:40} {counts['pass']:>5} {counts['fail']:>5} {counts['error']:>5} {pass_rate:>9.1f}%")
+    
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    sys.exit(run_tests())

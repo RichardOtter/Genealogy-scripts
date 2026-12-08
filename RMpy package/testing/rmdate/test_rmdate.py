@@ -11,7 +11,7 @@ Data is loaded from an RM database file containing test cases.
 
 import sys
 from pathlib import Path
-sys.path.append(str(Path.resolve(Path(__file__).resolve().parent / '../../RMpy package')))
+sys.path.append(str(Path.resolve(Path(__file__).resolve().parent / '../../../RMpy package')))
 
 import unittest
 import logging

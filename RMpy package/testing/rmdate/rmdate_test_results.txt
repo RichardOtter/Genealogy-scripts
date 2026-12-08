@@ -1,0 +1,868 @@
+test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip)
+Test RMDate -> English -> RMDate preserves value. ... 
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=18, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=72, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=41, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=42, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=84, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=28, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=71, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=27, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=29, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=26, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=92, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=30, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=67, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=49, date_type='Std_1 BC')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=50, date_type='Std_1 BC')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=51, date_type='Std_1 BC')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=74, date_type='Std_1_LY')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=82, date_type='Std_1_LY')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=8, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=11, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=6, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=7, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=4, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=5, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=3, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=111, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=44, date_type='Std_1_Mod_p')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=59, date_type='Std_1_Mod_p')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=60, date_type='Std_1_Mod_p')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=87, date_type='Std_1_Mod_p')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=88, date_type='Std_1_Mod_p')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=89, date_type='Std_1_Mod_p')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=106, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=17, date_type='Std_2_Mod')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=14, date_type='Std_2_Mod')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=16, date_type='Std_2_Mod')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=15, date_type='Std_2_Mod')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=110, date_type='Std_2_Mod_RevTL')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=112, date_type='Std_2_Mod_RevTL')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=113, date_type='Std_2_Mod_RevTL')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=114, date_type='Std_2_Mod_RevTL')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=78, date_type='Std_2_Mod')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=69, date_type='Std_2_Mod_p')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=35, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=36, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=37, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=91, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=75, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=58, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=55, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=107, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=108, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=109, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=56, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=53, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=32, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=54, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+  test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=57, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value. ... ERROR
+test_english_date_from_rmdate (test_rmdate.TestEnglishDateFromRMDate.test_english_date_from_rmdate)
+Test English date derived from DB RMDate matches GUI display format. ... 
+  test_english_date_from_rmdate (test_rmdate.TestEnglishDateFromRMDate.test_english_date_from_rmdate) (event_id=92, date_type='Std_1')
+Test English date derived from DB RMDate matches GUI display format. ... FAIL
+  test_english_date_from_rmdate (test_rmdate.TestEnglishDateFromRMDate.test_english_date_from_rmdate) (event_id=87, date_type='Std_1_Mod_p')
+Test English date derived from DB RMDate matches GUI display format. ... FAIL
+  test_english_date_from_rmdate (test_rmdate.TestEnglishDateFromRMDate.test_english_date_from_rmdate) (event_id=89, date_type='Std_1_Mod_p')
+Test English date derived from DB RMDate matches GUI display format. ... FAIL
+  test_english_date_from_rmdate (test_rmdate.TestEnglishDateFromRMDate.test_english_date_from_rmdate) (event_id=107, date_type='Std_2_Dash')
+Test English date derived from DB RMDate matches GUI display format. ... FAIL
+test_rmdate_from_sortdate_conversion (test_rmdate.TestRMDateFromSortDate.test_rmdate_from_sortdate_conversion)
+Test RMDate derived from SortDate matches DB RMDate. ... ok
+test_sortdate_from_rmdate_conversion (test_rmdate.TestSortDateFromRMDate.test_sortdate_from_rmdate_conversion)
+Test SortDate derived from RMDate matches DB SortDate. ... ok
+test_today_date_formats (test_rmdate.TestSystemDates.test_today_date_formats)
+Verify today's date can be converted to all supported formats. ... 2026-12-08 08:31:13,570 - test_rmdate - INFO - 
+2026-12-08 08:31:13,570 - test_rmdate - INFO - Today: 2026-12-08
+2026-12-08 08:31:13,570 - test_rmdate - INFO - RMDate: D.+20261208..+00000000..
+2026-12-08 08:31:13,571 - test_rmdate - INFO - SortDate: 6770462767535095820
+ok
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=18, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=72, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=41, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=42, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=84, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=28, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=71, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=27, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=29, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=26, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=92, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=30, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=67, date_type='Std_1')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=49, date_type='Std_1 BC')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=50, date_type='Std_1 BC')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=51, date_type='Std_1 BC')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=74, date_type='Std_1_LY')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=82, date_type='Std_1_LY')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=8, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=11, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=6, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=7, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=4, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=5, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=3, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=111, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=44, date_type='Std_1_Mod_p')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=59, date_type='Std_1_Mod_p')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=60, date_type='Std_1_Mod_p')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=87, date_type='Std_1_Mod_p')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=88, date_type='Std_1_Mod_p')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=89, date_type='Std_1_Mod_p')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=106, date_type='Std_1_Mod')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=17, date_type='Std_2_Mod')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=14, date_type='Std_2_Mod')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=16, date_type='Std_2_Mod')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=15, date_type='Std_2_Mod')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=110, date_type='Std_2_Mod_RevTL')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=112, date_type='Std_2_Mod_RevTL')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=113, date_type='Std_2_Mod_RevTL')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=114, date_type='Std_2_Mod_RevTL')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=78, date_type='Std_2_Mod')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=69, date_type='Std_2_Mod_p')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=35, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=36, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=37, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=91, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=75, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=58, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=55, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=107, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=108, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=109, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=56, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=53, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=32, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=54, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+ERROR: test_rmdate_to_english_to_rmdate_roundtrip (test_rmdate.TestDateRoundTrips.test_rmdate_to_english_to_rmdate_roundtrip) (event_id=57, date_type='Std_2_Dash')
+Test RMDate -> English -> RMDate preserves value.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 214, in test_rmdate_to_english_to_rmdate_roundtrip
+    result = RMpy.RMDate.en_str_TO_RMDate_str(english)
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\RMpy\RMDate.py", line 775, in en_str_TO_RMDate_str
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+NotImplementedError: English to RMDate conversion not yet implemented
+
+======================================================================
+FAIL: test_english_date_from_rmdate (test_rmdate.TestEnglishDateFromRMDate.test_english_date_from_rmdate) (event_id=92, date_type='Std_1')
+Test English date derived from DB RMDate matches GUI display format.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 162, in test_english_date_from_rmdate
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        expected_english, result,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"Event {test_case.event_id}: "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"English date mismatch. Expected '{expected_english}', got '{result}'"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: '13 ???' != '13 '
+- 13 ???
++ 13 
+ : Event 92: English date mismatch. Expected '13 ???', got '13 '
+
+======================================================================
+FAIL: test_english_date_from_rmdate (test_rmdate.TestEnglishDateFromRMDate.test_english_date_from_rmdate) (event_id=87, date_type='Std_1_Mod_p')
+Test English date derived from DB RMDate matches GUI display format.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 162, in test_english_date_from_rmdate
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        expected_english, result,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"Event {test_case.event_id}: "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"English date mismatch. Expected '{expected_english}', got '{result}'"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 'since 23 ???' != 'since 23 '
+- since 23 ???
+?          ---
++ since 23 
+ : Event 87: English date mismatch. Expected 'since 23 ???', got 'since 23 '
+
+======================================================================
+FAIL: test_english_date_from_rmdate (test_rmdate.TestEnglishDateFromRMDate.test_english_date_from_rmdate) (event_id=89, date_type='Std_1_Mod_p')
+Test English date derived from DB RMDate matches GUI display format.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 162, in test_english_date_from_rmdate
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        expected_english, result,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"Event {test_case.event_id}: "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"English date mismatch. Expected '{expected_english}', got '{result}'"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 'since 23 ???' != 'since 23 '
+- since 23 ???
+?          ---
++ since 23 
+ : Event 89: English date mismatch. Expected 'since 23 ???', got 'since 23 '
+
+======================================================================
+FAIL: test_english_date_from_rmdate (test_rmdate.TestEnglishDateFromRMDate.test_english_date_from_rmdate) (event_id=107, date_type='Std_2_Dash')
+Test English date derived from DB RMDate matches GUI display format.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 162, in test_english_date_from_rmdate
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        expected_english, result,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"Event {test_case.event_id}: "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"English date mismatch. Expected '{expected_english}', got '{result}'"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: '22 ???–1' != '22 –1'
+- 22 ???–1
+?    ---
++ 22 –1
+ : Event 107: English date mismatch. Expected '22 ???–1', got '22 –1'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.026s
+
+FAILED (failures=4, errors=58)
