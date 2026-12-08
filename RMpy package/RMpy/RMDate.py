@@ -451,9 +451,9 @@ def RMSortDate_int_TO_RMDate_str(sd: int) -> str:
     else:
         offset = offset_raw
 
-    struct = RMdate_structure()
-    symbol = struct.get_symbol_from_offset(offset)
-    struct_enum = struct.get_enum_from_symbol(symbol)  # not strictly needed here, but symmetric
+    struct_data = RMdate_structure()
+    symbol = struct_data.get_symbol_from_offset(offset)
+    struct_enum = struct_data.get_enum_from_symbol(symbol)  # not strictly needed here, but symmetric
 
     # ---- Decode years (undo +10000 bias and sentinels) ----
 
@@ -581,55 +581,61 @@ class RMdate_structure:
 # I SINCE = 1047582 = (30 + xFFC00)
 # A AFTER = 1047583 = (31 + xFFC00)
 
+    def __init__(self):
+        # Build lookup dictionaries for O(1) access instead of O(n) linear search
+        self._enum_lookup = {row[0]: row for row in self._data}
+        self._symbol_lookup = {row[1]: row for row in self._data}
+        self._offset_lookup = {row[2]: row for row in self._data}
+
     def get_num_from_enum(self, enum : StructCode)-> int:
-        for date_type in RMdate_structure._data:
-            if enum == date_type[0]:
-                return date_type[3]
+        row = self._enum_lookup.get(enum)
+        if row:
+            return row[3]
         raise Exception(
             "Malformed RM Date: unsupported StructCode: " + str(enum))
 
     def get_enum_from_symbol(self, symbol : str)-> int:
-        for date_type in RMdate_structure._data:
-            if symbol == date_type[1]:
-                return date_type[0]
+        row = self._symbol_lookup.get(symbol)
+        if row:
+            return row[0]
         raise Exception(
             "Malformed RM Date: unsupported symbol: " + symbol)
 
     def get_offset_from_symbol(self, symbol : str)-> int:
-        for date_type in RMdate_structure._data:
-            if symbol == date_type[1]:
-                return date_type[2]
+        row = self._symbol_lookup.get(symbol)
+        if row:
+            return row[2]
         raise Exception(
             "Malformed RM Date: unsupported character: " + symbol)
 
     def get_symbol_from_offset(self, offset : int)-> str:
-        for date_type in RMdate_structure._data:
-            if offset == date_type[2]:
-                return date_type[1]
+        row = self._offset_lookup.get(offset)
+        if row:
+            return row[1]
         raise Exception(
-            "Malformed RM Date: unsupported offset: " + offset)
+            "Malformed RM Date: unsupported offset: " + str(offset))
 
     def get_str_1(self, type, format : Format)-> str:
-        for date_type in RMdate_structure._data:
-            if type == date_type[0]:
-                if format == Format.SHORT:
-                    return date_type[4]
-                elif format == Format.LONG:
-                    return date_type[5]
-                else:
-                    raise Exception("Format not supported")
+        row = self._enum_lookup.get(type)
+        if row:
+            if format == Format.SHORT:
+                return row[4]
+            elif format == Format.LONG:
+                return row[5]
+            else:
+                raise Exception("Format not supported")
         raise Exception(
             "Malformed RM Date: StructCode character, no offset available")
 
     def get_str_2(self, type, format)-> str:
-        for date_type in RMdate_structure._data:
-            if type == date_type[0]:
-                if format == Format.SHORT:
-                    return date_type[6]
-                elif format == Format.LONG:
-                    return date_type[7]
-                else:
-                    raise Exception("Format not supported")
+        row = self._enum_lookup.get(type)
+        if row:
+            if format == Format.SHORT:
+                return row[6]
+            elif format == Format.LONG:
+                return row[7]
+            else:
+                raise Exception("Format not supported")
         raise Exception(
             "Malformed RM Date: StructCode character, no offset available")
 
@@ -674,21 +680,26 @@ class RMdate_confidence:
         # fmt: on
     )
 
+    def __init__(self):
+        # Build lookup dictionaries for O(1) access instead of O(n) linear search
+        self._enum_lookup = {row[0]: row for row in self._data}
+        self._symbol_lookup = {row[1]: row for row in self._data}
+
     def get_enum_from_symbol(self, symbol : str)-> int:
-        for date_type in RMdate_confidence._data:
-            if symbol == date_type[1]:
-                return date_type[0]
+        row = self._symbol_lookup.get(symbol)
+        if row:
+            return row[0]
         raise Exception("Malformed RM Date: Confidence character unknown")
 
     def get_str(self, type, format : Format)-> str:
-        for date_type in RMdate_confidence._data:
-            if type == date_type[0]:
-                if format == Format.SHORT:
-                    return date_type[2]
-                elif format == Format.LONG:
-                    return date_type[3]
-                else:
-                    raise Exception("Format not supported")
+        row = self._enum_lookup.get(type)
+        if row:
+            if format == Format.SHORT:
+                return row[2]
+            elif format == Format.LONG:
+                return row[3]
+            else:
+                raise Exception("Format not supported")
         raise Exception("Confidence enum not supported")
 
 
@@ -705,6 +716,42 @@ class Format(enum.IntEnum):
 
 
 # ===================================================DIV60==
+# Month names lookup table - must stay in this order (index 0-13)
+_MONTH_NAMES = (
+    ('',   ''),
+    ('Jan',  "January"),
+    ('Feb',  "February"),
+    ('Mar',  "March"),
+    ('Apr',  "April"),
+    ('May',  "May"),
+    ('Jun',  "June"),
+    ('Jul',  "July"),
+    ('Aug',  "August"),
+    ('Sep',  "September"),
+    ('Oct',  "October"),
+    ('Nov',  "November"),
+    ('Dec',  "December"),
+    ('???',  "???")
+)
+
+# Reverse lookup for month strings to numbers
+_MONTH_LOOKUP = {
+    'january': '01', 'jan': '01',
+    'february': '02', 'feb': '02',
+    'march': '03', 'mar': '03',
+    'april': '04', 'apr': '04',
+    'may': '05',
+    'june': '06', 'jun': '06',
+    'july': '07', 'jul': '07',
+    'august': '08', 'aug': '08',
+    'september': '09', 'sep': '09', 'sept': '09',
+    'october': '10', 'oct': '10',
+    'november': '11', 'nov': '11',
+    'december': '12', 'dec': '12'
+}
+
+
+# ===================================================DIV60==
 def NumToMonthStr(MonthNum : int, style : Format)-> str:
     if MonthNum < 0 or MonthNum > 13:
         raise Exception("Month number out of range")
@@ -715,24 +762,7 @@ def NumToMonthStr(MonthNum : int, style : Format)-> str:
     else:
         raise Exception("style not supported")
 
-   # Items must appear in this order
-    Months = (
-        ('',   ''),
-        ('Jan',  "January"),
-        ('Feb',  "February"),
-        ('Mar',  "March"),
-        ('Apr',  "April"),
-        ('May',  "May"),
-        ('Jun',  "June"),
-        ('Jul',  "July"),
-        ('Aug',  "August"),
-        ('Sep',  "September"),
-        ('Oct',  "October"),
-        ('Nov',  "November"),
-        ('Dec',  "December"),
-        ('???',  "???")
-    )
-    return Months[MonthNum][index]
+    return _MONTH_NAMES[MonthNum][index]
 
 
 # ===================================================DIV60==
@@ -779,32 +809,16 @@ def en_str_TO_RMDate_str(english: str) -> str:
     confidence_symbol = '.'
     struct_symbol = '.'
     
-    # Check for confidence modifiers
-    confidence_map = {
-        'about ': 'A',
-        'say ': 'S',
-        'circa ': 'C',
-        'ca ': 'C',
-        'estimated ': 'E',
-        'est ': 'E',
-        'calculated ': 'L',
-        'calc ': 'L',
-        'maybe ': '?',
-        'perhaps ': '1',
-        'apparently ': '2',
-        'likely ': '3',
-        'possibly ': '4',
-        'poss ': '4',
-        'probably ': '5',
-        'prob ': '5',
-        'certainly ': '6',
-        'cert ': '6'
-    }
-    
-    for conf_text, conf_sym in confidence_map.items():
-        if english.startswith(conf_text):
+    # Check for confidence modifiers - extract from RMdate_confidence class
+    for conf_enum, conf_sym, conf_short, conf_long in RMdate_confidence._data:
+        # Try both short and long forms
+        if english.startswith(conf_short) and conf_short:
             confidence_symbol = conf_sym
-            english = english[len(conf_text):].strip()
+            english = english[len(conf_short):].strip()
+            break
+        elif english.startswith(conf_long) and conf_long:
+            confidence_symbol = conf_sym
+            english = english[len(conf_long):].strip()
             break
     
     # Check for date structure modifiers
@@ -925,22 +939,6 @@ def _parse_single_date(date_str: str) -> tuple:
     if date_str == "":
         return ("0000", "00", "00", False)
     
-    # Month names
-    month_names = {
-        'january': '01', 'jan': '01',
-        'february': '02', 'feb': '02',
-        'march': '03', 'mar': '03',
-        'april': '04', 'apr': '04',
-        'may': '05',
-        'june': '06', 'jun': '06',
-        'july': '07', 'jul': '07',
-        'august': '08', 'aug': '08',
-        'september': '09', 'sep': '09', 'sept': '09',
-        'october': '10', 'oct': '10',
-        'november': '11', 'nov': '11',
-        'december': '12', 'dec': '12'
-    }
-    
     # Remove BC suffix
     is_bc = False
     if date_str.endswith(' BC'):
@@ -959,8 +957,8 @@ def _parse_single_date(date_str: str) -> tuple:
     has_missing_month = False
     for i, part in enumerate(parts):
         part_lower = part.lower()
-        if part_lower in month_names:
-            month = month_names[part_lower]
+        if part_lower in _MONTH_LOOKUP:
+            month = _MONTH_LOOKUP[part_lower]
             month_index = i
             break
         elif part == '???':
