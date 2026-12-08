@@ -132,7 +132,7 @@ test_event_67 (test_rmdate.TestEnglishDateFromRMDate.test_event_67) ... ok
 test_event_69 (test_rmdate.TestEnglishDateFromRMDate.test_event_69) ... ok
 test_event_7 (test_rmdate.TestEnglishDateFromRMDate.test_event_7) ... ok
 test_event_71 (test_rmdate.TestEnglishDateFromRMDate.test_event_71) ... ok
-test_event_72 (test_rmdate.TestEnglishDateFromRMDate.test_event_72) ... FAIL
+test_event_72 (test_rmdate.TestEnglishDateFromRMDate.test_event_72) ... ok
 test_event_73 (test_rmdate.TestEnglishDateFromRMDate.test_event_73) ... ok
 test_event_74 (test_rmdate.TestEnglishDateFromRMDate.test_event_74) ... ok
 test_event_75 (test_rmdate.TestEnglishDateFromRMDate.test_event_75) ... ok
@@ -300,36 +300,13 @@ test_event_89 (test_rmdate.TestSortDateFromRMDate.test_event_89) ... ok
 test_event_91 (test_rmdate.TestSortDateFromRMDate.test_event_91) ... ok
 test_event_92 (test_rmdate.TestSortDateFromRMDate.test_event_92) ... ok
 test_today_date_formats (test_rmdate.TestSystemDates.test_today_date_formats)
-Verify today's date can be converted to all supported formats. ... 2026-12-08 12:12:15,268 - test_rmdate - INFO - 
-2026-12-08 12:12:15,268 - test_rmdate - INFO - Today: 2026-12-08
-2026-12-08 12:12:15,268 - test_rmdate - INFO - RMDate: D.+20261208..+00000000..
-2026-12-08 12:12:15,268 - test_rmdate - INFO - SortDate: 6770462767535095820
+Verify today's date can be converted to all supported formats. ... 2026-12-08 12:18:41,108 - test_rmdate - INFO - 
+2026-12-08 12:18:41,108 - test_rmdate - INFO - Today: 2026-12-08
+2026-12-08 12:18:41,108 - test_rmdate - INFO - RMDate: D.+20261208..+00000000..
+2026-12-08 12:18:41,108 - test_rmdate - INFO - SortDate: 6770462767535095820
 ok
 
-======================================================================
-FAIL: test_event_72 (test_rmdate.TestEnglishDateFromRMDate.test_event_72)
 ----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 185, in test
-    self.check_date(test_case)
-    ~~~~~~~~~~~~~~~^^^^^^^^^^^
-  File "C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts\RMpy package\testing\rmdate\test_rmdate.py", line 119, in check_date
-    self.assertEqual(
-    ~~~~~~~~~~~~~~~~^
-        expected_english, result,
-        ^^^^^^^^^^^^^^^^^^^^^^^^^
-        f"Event {test_case.event_id}: "
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        f"English date mismatch. Expected '{expected_english}', got '{result}'"
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-AssertionError: '2' != '1'
-- 2
-+ 1
- : Event 72: English date mismatch. Expected '2', got '1'
+Ran 302 tests in 0.010s
 
-----------------------------------------------------------------------
-Ran 302 tests in 0.011s
-
-FAILED (failures=1)
+OK
