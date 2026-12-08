@@ -304,6 +304,62 @@ def RMDate_str_TO_RMSortDate_int(RMDate : str)-> int :
         month_2 = 0xF
         day_2   = 0x3F
 
+    if (offset == (27 + 0xFFC00) and month_1==0 and day_1!=0 ):
+        offset  = 27
+        month_1 = 0xF
+        # day_1 stays as is
+        y2      = 0x3FFF << 20
+        month_2 = 0xF
+        day_2   = 0x3F
+
+    if (offset == (30 + 0xFFC00) and month_1==0 and day_1==0 ):
+        offset  = 30
+        month_1 = 0xF
+        day_1   = 0x3F
+        y2      = 0x3FFF << 20
+        month_2 = 0xF
+        day_2   = 0x3F
+
+    if (offset == (30 + 0xFFC00) and month_1!=0 and day_1==0 ):
+        offset  = 30
+        # month_1 = 0xF
+        day_1   = 0x3F
+        y2      = 0x3FFF << 20
+        month_2 = 0xF
+        day_2   = 0x3F
+
+    if (offset == (30 + 0xFFC00) and month_1==0 and day_1!=0 ):
+        offset  = 30
+        month_1 = 0xF
+        # day_1 stays as is
+        y2      = 0x3FFF << 20
+        month_2 = 0xF
+        day_2   = 0x3F
+
+    if (offset == (31 + 0xFFC00) and month_1==0 and day_1==0 ):
+        offset  = 31
+        month_1 = 0xF
+        day_1   = 0x3F
+        y2      = 0x3FFF << 20
+        month_2 = 0xF
+        day_2   = 0x3F
+
+    if (offset == (31 + 0xFFC00) and month_1!=0 and day_1==0 ):
+        offset  = 31
+        # month_1 = 0xF
+        day_1   = 0x3F
+        y2      = 0x3FFF << 20
+        month_2 = 0xF
+        day_2   = 0x3F
+
+    if (offset == (31 + 0xFFC00) and month_1==0 and day_1!=0 ):
+        offset  = 31
+        month_1 = 0xF
+        # day_1 stays as is
+        y2      = 0x3FFF << 20
+        month_2 = 0xF
+        day_2   = 0x3F
+
 
     if year_2 == 0 and month_2 == 0 and day_2 == 0:
         y2 = 0x3FFF << 20        # 17178820608
@@ -341,30 +397,55 @@ def RMSortDate_int_TO_RMDate_str(sd: int) -> str:
     month2 = (sd >> 16) & 0xF      # 4 bits
     day2   = (sd >> 10) & 0x3F     # 6 bits
 
-    # Offset is stored in low 20 bits (because of 0xFFC00 usage)
-    offset_raw = sd & 0xFFFFF
+    # Offset is stored in low 10 bits (normal case); special FROM/SINCE/AFT encoding handled separately
+    offset_raw = sd & 0x3FF  # Only 10 bits (bits 0-9)
 
     # ---- Undo special FROM/SINCE/AFT encoding for offset 27 + 0xFFC00 ----
-    # In to_RMSortDate you do:
-    #   if offset == (27 + 0xFFC00) and month_1==0 and day_1==0:
-    #       offset  = 27
-    #       month_1 = 0xF
-    #       day_1   = 0x3F
-    #       y2      = 0x3FFF
-    #       month_2 = 0xF
-    #       day_2   = 0x3F
+    # When encoding with offsets 27, 30, or 31 combined with 0xFFC00:
+    # - offset 27 + 0xFFC00 (FROM) with partial dates
+    # - offset 30 + 0xFFC00 (SINCE) with partial dates  
+    # - offset 31 + 0xFFC00 (AFTER) with partial dates
     #
-    #   if offset == (27 + 0xFFC00) and month_1!=0 and day_1==0:
-    #       offset  = 27
-    #       day_1   = 0x3F
-    #       y2      = 0x3FFF
-    #       month_2 = 0xF
-    #       day_2   = 0x3F
+    # The encoder sets:
+    #   offset to 27/30/31 (saves the original 0xFFC00 part implicitly)
+    #   month_1/day_1 to 0xF/0x3F when missing
+    #   y2/month2/day2 to 0x3FFF/0xF/0x3F as placeholders (representing a missing second date)
     #
-    # So if we see offset_raw == 27 and y2/month2/day2 == 0x3FFF/0xF/0x3F,
-    # we restore the original offset 27 + 0xFFC00.
-    if offset_raw == 27 and y2 == 0x3FFF and month2 == 0xF and day2 == 0x3F:
-        offset = 27 + 0xFFC00
+    # We detect this pattern, restore the original offset + 0xFFC00, and undo the month_1/day_1 modifications.
+    if y2 == 0x3FFF and month2 == 0xF and day2 == 0x3F:
+        is_special_offset = False
+        if offset_raw == 27:
+            offset = 27 + 0xFFC00
+            is_special_offset = True
+        elif offset_raw == 30:
+            offset = 30 + 0xFFC00
+            is_special_offset = True
+        elif offset_raw == 31:
+            offset = 31 + 0xFFC00
+            is_special_offset = True
+        else:
+            offset = offset_raw
+        
+        # Undo the encoding modifications to month_1/day_1
+        # The encoder set month_1=0xF and/or day_1=0x3F when the original was 0.
+        # We need to reverse this based on which condition was encoded:
+        if is_special_offset:
+            # Reconstruct original month_1/day_1 from the encoded values
+            # Case 1: month_1==0xF and day_1==0x3F → original was both 0
+            if month1 == 0xF and day1 == 0x3F:
+                month1 = 0
+                day1 = 0
+            # Case 2: month_1!=0xF and day_1==0x3F → original was month!=0 and day==0
+            elif day1 == 0x3F:
+                day1 = 0
+            # Case 3: month_1==0xF and day_1!=0x3F → original was month==0 and day!=0
+            elif month1 == 0xF:
+                month1 = 0
+        
+        # Clear the placeholder second-date fields so decode_year_2 handles them correctly
+        # Keep y2=0x3FFF so decode_year_2 recognizes it as "completely empty".
+        month2 = 0
+        day2 = 0
     else:
         offset = offset_raw
 
