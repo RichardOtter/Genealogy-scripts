@@ -764,16 +764,248 @@ def en_str_TO_RMDate_str(english: str) -> str:
         english: English human-readable date string
         
     Returns:
-        RMDate string in internal RM format
+        RMDate string in internal RM format (24 characters)
         
     Raises:
         Exception: If the date string cannot be parsed
-        
-    Note:
-        This is a placeholder implementation. Full implementation requires
-        parsing English date format, handling date modifiers (Abt, Cal, etc.),
-        and reconstructing the internal RMDate structure.
     """
-    raise NotImplementedError("English to RMDate conversion not yet implemented")
+    # Empty string means empty/unknown date
+    if english == "":
+        return "."
+    
+    english = english.strip()
+    
+    # Parse confidence modifier (abt, circa, etc.)
+    confidence_symbol = '.'
+    struct_symbol = '.'
+    
+    # Check for confidence modifiers
+    confidence_map = {
+        'about ': 'A',
+        'say ': 'S',
+        'circa ': 'C',
+        'ca ': 'C',
+        'estimated ': 'E',
+        'est ': 'E',
+        'calculated ': 'L',
+        'calc ': 'L',
+        'maybe ': '?',
+        'perhaps ': '1',
+        'apparently ': '2',
+        'likely ': '3',
+        'possibly ': '4',
+        'poss ': '4',
+        'probably ': '5',
+        'prob ': '5',
+        'certainly ': '6',
+        'cert ': '6'
+    }
+    
+    for conf_text, conf_sym in confidence_map.items():
+        if english.startswith(conf_text):
+            confidence_symbol = conf_sym
+            english = english[len(conf_text):].strip()
+            break
+    
+    # Check for date structure modifiers
+    structure_map = {
+        'after ': 'A',
+        'before ': 'B',
+        'from ': 'F',
+        'since ': 'I',
+        'to ': 'T',
+        'until ': 'U',
+        'by ': 'Y',
+        'between ': 'R'
+    }
+    
+    for struct_text, struct_sym in structure_map.items():
+        if english.startswith(struct_text):
+            struct_symbol = struct_sym
+            english = english[len(struct_text):].strip()
+            break
+    
+    # Check for 'from...to' pattern (before checking for single word modifiers)
+    # This catches "from 13 January 1921 to 25 January 1922"
+    if english.find(' to ') > 0 and struct_symbol == 'F':
+        # This is 'from...to' (StructCode.FRTO, symbol 'S')
+        to_pos = english.find(' to ')
+        date1_str = english[:to_pos].strip()
+        date2_str = english[to_pos + 4:].strip()
+        
+        date1 = _parse_single_date(date1_str)
+        date2 = _parse_single_date(date2_str)
+        
+        # RMDate format: D S +/- YYYY MM DD . CONF +/- YYYY MM DD . CONF
+        bc_ad_1 = '-' if date1[3] else '+'
+        bc_ad_2 = '-' if date2[3] else '+'
+        return f"DS{bc_ad_1}{date1[0]}{date1[1]}{date1[2]}.{confidence_symbol}{bc_ad_2}{date2[0]}{date2[1]}{date2[2]}.{confidence_symbol}"
+    
+    # Check for 'X or Y' pattern (without explicit 'or' at start)
+    # This catches "13 January 1921 or 25 January 1922"
+    if ' or ' in english and struct_symbol == '.':
+        # This is 'or' (StructCode.OR, symbol 'O')
+        or_pos = english.find(' or ')
+        date1_str = english[:or_pos].strip()
+        date2_str = english[or_pos + 4:].strip()
+        
+        date1 = _parse_single_date(date1_str)
+        date2 = _parse_single_date(date2_str)
+        
+        # RMDate format: D O +/- YYYY MM DD . CONF +/- YYYY MM DD . CONF
+        bc_ad_1 = '-' if date1[3] else '+'
+        bc_ad_2 = '-' if date2[3] else '+'
+        return f"DO{bc_ad_1}{date1[0]}{date1[1]}{date1[2]}.{confidence_symbol}{bc_ad_2}{date2[0]}{date2[1]}{date2[2]}.{confidence_symbol}"
+    
+    # For 'between X and Y' format
+    if struct_symbol == 'R':
+        # Format: "between <date1> and <date2>"
+        # Find " and " separator
+        and_pos = english.find(' and ')
+        if and_pos == -1:
+            raise Exception(f"Invalid between date format: {english}")
+        
+        date1_str = english[:and_pos].strip()
+        date2_str = english[and_pos + 5:].strip()
+        
+        date1 = _parse_single_date(date1_str)
+        date2 = _parse_single_date(date2_str)
+        
+        # RMDate format: D R +/- YYYY MM DD . CONF +/- YYYY MM DD . CONF
+        bc_ad_1 = '-' if date1[3] else '+'
+        bc_ad_2 = '-' if date2[3] else '+'
+        return f"DR{bc_ad_1}{date1[0]}{date1[1]}{date1[2]}.{confidence_symbol}{bc_ad_2}{date2[0]}{date2[1]}{date2[2]}.{confidence_symbol}"
+    
+    # Check for en-dash (–) separator for dash ranges
+    if '–' in english and struct_symbol == '.':
+        # This is a dash range
+        struct_symbol = '-'
+        parts = english.split('–')
+        if len(parts) != 2:
+            raise Exception(f"Invalid dash date format: {english}")
+        
+        date1_str = parts[0].strip()
+        date2_str = parts[1].strip()
+        
+        date1 = _parse_single_date(date1_str)
+        date2 = _parse_single_date(date2_str)
+        
+        # RMDate format: D - +/- YYYY MM DD . CONF +/- YYYY MM DD . CONF
+        bc_ad_1 = '-' if date1[3] else '+'
+        bc_ad_2 = '-' if date2[3] else '+'
+        return f"D-{bc_ad_1}{date1[0]}{date1[1]}{date1[2]}.{confidence_symbol}{bc_ad_2}{date2[0]}{date2[1]}{date2[2]}.{confidence_symbol}"
+    
+    # Parse single date
+    year, month, day, is_bc = _parse_single_date(english)
+    
+    # Reconstruct RMDate string
+    # RMDate format (24 chars): D [struct] +/- YYYY MM DD . CONF + 0000 00 00 . CONF
+    bc_ad_1 = '-' if is_bc else '+'
+    
+    if struct_symbol == '.':
+        # Normal single date
+        return f"D.{bc_ad_1}{year}{month}{day}.{confidence_symbol}+00000000.."
+    else:
+        # Date with modifier
+        return f"D{struct_symbol}{bc_ad_1}{year}{month}{day}.{confidence_symbol}+00000000.."
+
+
+def _parse_single_date(date_str: str) -> tuple:
+    """Parse a single English date string into (year_padded, month_padded, day_padded, is_bc).
+    
+    Handles patterns like:
+    - "13 January 1921" -> ("1921", "01", "13", False)
+    - "13 ??? 1921" -> ("1921", "00", "13", False) - missing month
+    - "1921" -> ("1921", "00", "00", False) - year only
+    - "13 ???" -> ("0000", "00", "13", False) - day only
+    - "1 January 10 BC" -> ("0010", "01", "01", True)
+    """
+    date_str = date_str.strip()
+    
+    if date_str == "":
+        return ("0000", "00", "00", False)
+    
+    # Month names
+    month_names = {
+        'january': '01', 'jan': '01',
+        'february': '02', 'feb': '02',
+        'march': '03', 'mar': '03',
+        'april': '04', 'apr': '04',
+        'may': '05',
+        'june': '06', 'jun': '06',
+        'july': '07', 'jul': '07',
+        'august': '08', 'aug': '08',
+        'september': '09', 'sep': '09', 'sept': '09',
+        'october': '10', 'oct': '10',
+        'november': '11', 'nov': '11',
+        'december': '12', 'dec': '12'
+    }
+    
+    # Remove BC suffix
+    is_bc = False
+    if date_str.endswith(' BC'):
+        is_bc = True
+        date_str = date_str[:-3].strip()
+    
+    # Split by spaces
+    parts = date_str.split()
+    
+    year = "0000"
+    month = "00"
+    day = "00"
+    
+    # Find month first to understand structure
+    month_index = -1
+    has_missing_month = False
+    for i, part in enumerate(parts):
+        part_lower = part.lower()
+        if part_lower in month_names:
+            month = month_names[part_lower]
+            month_index = i
+            break
+        elif part == '???':
+            # ??? is a placeholder for missing month
+            has_missing_month = True
+            month_index = i
+            month = "00"
+            break
+    
+    # Parse based on month position
+    if month_index >= 0:
+        # We found a month (or ???), so parse relative to it
+        # Pattern: [DAY] MONTH/??? YEAR
+        for i, part in enumerate(parts):
+            if i == month_index:
+                continue  # Skip the month itself or the ???
+            
+            try:
+                num = int(part)
+                if num < 0:
+                    continue
+                
+                if i < month_index:
+                    # Number before month: should be day (1-31)
+                    if 1 <= num <= 31:
+                        day = str(num).zfill(2)
+                else:
+                    # Number after month: should be year
+                    year = str(num).zfill(4)
+            except ValueError:
+                # Not a number, skip
+                pass
+    else:
+        # No month found, all numbers should be treated as years
+        for part in parts:
+            try:
+                num = int(part)
+                if num < 0:
+                    continue
+                if num > 0:
+                    year = str(num).zfill(4)
+            except ValueError:
+                # Not a number, skip
+                pass
+    
+    return (year, month, day, is_bc)
 
 # ===================================================DIV60==

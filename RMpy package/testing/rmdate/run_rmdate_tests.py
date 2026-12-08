@@ -49,18 +49,60 @@ def _load_test_data_sortdate_order() -> dict:
     db_connection.close()
     return sortdate_order
 
+
+def _get_test_case_counts_per_class() -> dict:
+    """Get the number of test cases each test class has by loading test data."""
+    test_dir = Path(__file__).resolve().parent
+    sys.path.insert(0, str(test_dir))
+    
+    try:
+        # Import the test module to use its data loading functions
+        import test_rmdate
+        
+        # Load test data using the same process as the test classes
+        test_data = test_rmdate._load_test_data_from_db()
+        test_data = test_rmdate._order_test_data(test_data)
+        test_data_filtered = [
+            tc for tc in test_data
+            if tc.date_type not in config.SKIP_DATE_TYPES
+            and tc.event_id not in config.SKIP_EVENT_IDS
+        ]
+        
+        num_test_cases = len(test_data_filtered)
+        
+        # All test classes use the same filtered test data for subtests
+        # (TestSystemDates is the only one without subtests)
+        counts = {
+            'TestEnglishDateFromRMDate': num_test_cases,
+            'TestRMDateFromSortDate': num_test_cases,
+            'TestSortDateFromRMDate': num_test_cases,
+            'TestDateRoundTrips': num_test_cases,
+            'TestSystemDates': 1  # One test for today's date
+        }
+        
+        return counts
+    except Exception as e:
+        # If we can't load, return empty dict
+        return {}
+
 def run_tests():
     """Run the RMDate test suite and save results to rmdate_test_results.txt."""
     # Script is in the testing folder, so test_dir is the same as script's directory
     test_dir = Path(__file__).resolve().parent
     sys.path.insert(0, str(test_dir))
     
-    # Load SortDate ordering
+    # Load SortDate ordering and test case counts
     try:
         sortdate_order = _load_test_data_sortdate_order()
     except Exception as e:
         print(f"Warning: Could not load SortDate ordering: {e}")
         sortdate_order = {}
+    
+    try:
+        test_case_counts = _get_test_case_counts_per_class()
+    except Exception as e:
+        print(f"Warning: Could not load test case counts: {e}")
+        test_case_counts = {}
     
     # Save results to rmdate_test_results.txt in the testing folder
     results_file = test_dir / "rmdate_test_results.txt"
@@ -76,7 +118,7 @@ def run_tests():
     print(f"Test results saved to: {results_file}")
     
     # Analyze results
-    analysis = analyze_results(results_file, sortdate_order)
+    analysis = analyze_results(results_file, sortdate_order, test_case_counts)
     
     # Print analysis to console
     print_analysis(analysis)
@@ -90,21 +132,24 @@ def run_tests():
     return result.returncode
 
 
-def analyze_results(results_file, sortdate_order=None):
+def analyze_results(results_file, sortdate_order=None, test_case_counts=None):
     """Parse test results and generate analysis."""
     if sortdate_order is None:
         sortdate_order = {}
+    if test_case_counts is None:
+        test_case_counts = {}
     
     with open(results_file, "r", encoding="utf-8") as f:
         content = f.read()
     
     analysis = {
         "summary": {},
-        "by_test_class": defaultdict(lambda: {"pass": 0, "fail": 0, "error": 0}),
+        "by_test_class": defaultdict(lambda: {"pass": 0, "fail": 0, "error": 0, "total": 0}),
         "by_error_type": defaultdict(int),
         "by_date_type": defaultdict(lambda: {"pass": 0, "fail": 0, "error": 0}),
         "failure_details": [],
-        "sortdate_order": sortdate_order
+        "sortdate_order": sortdate_order,
+        "test_case_counts": test_case_counts
     }
     
     # Extract summary line (Ran X tests)
@@ -128,20 +173,38 @@ def analyze_results(results_file, sortdate_order=None):
         if "OK" in content:
             analysis["summary"]["status"] = "OK"
     
-    # Extract passing tests (simple regex for "... ok" lines with test info above)
-    # Format: test_name (test_rmdate.TestClassName.test_method) ... ok
-    pass_pattern = r"^test_(\w+) \(test_rmdate\.(\w+)\.[\w_]+\).*?date_type='([^']+)'\)\s*\n[^\n]*\.\.\. ok"
-    for match in re.finditer(pass_pattern, content, re.MULTILINE):
-        test_name, test_class, date_type = match.groups()
-        analysis["by_test_class"][test_class]["pass"] += 1
-        analysis["by_date_type"][date_type]["pass"] += 1
+    # First, initialize all test classes with their expected test case counts
+    test_case_counts = analysis.get("test_case_counts", {})
+    for test_class, total in test_case_counts.items():
+        analysis["by_test_class"][test_class]["total"] = total
     
-    # Also match ok lines with info above (for tests without date_type parameter)
-    simple_pass_pattern = r"^(\w+) \(test_rmdate\.(\w+)\.[\w_]+\)\s*\n[^\n]*\.\.\. ok"
-    for match in re.finditer(simple_pass_pattern, content, re.MULTILINE):
-        test_name, test_class = match.groups()
-        # Only count if not already counted above
-        analysis["by_test_class"][test_class]["pass"] += 1
+    # Extract passing tests by parsing line-by-line
+    # Track the current test being processed
+    lines = content.split('\n')
+    current_test_class = None
+    current_test_name = None
+    current_date_type = None
+    test_name_pattern = re.compile(r'^(test_\w+|test_\w+) \(test_rmdate\.(\w+)\.[\w_]+\)')
+    
+    for i, line in enumerate(lines):
+        # Check if this line starts a new test
+        test_match = test_name_pattern.match(line)
+        if test_match:
+            current_test_name, current_test_class = test_match.groups()
+            current_date_type = None
+            
+            # Check if there's a date_type parameter on this line
+            date_type_match = re.search(r"date_type='([^']+)'", line)
+            if date_type_match:
+                current_date_type = date_type_match.group(1)
+        
+        # Check if this line contains "ok" (indicating test passed)
+        # It could be "... ok" on the same line or just "ok" on its own line
+        elif line.strip() == "ok" or "... ok" in line:
+            if current_test_class:
+                # For tests that use subtests, if it shows "ok", ALL subtests passed
+                total_for_class = test_case_counts.get(current_test_class, 1)
+                analysis["by_test_class"][current_test_class]["pass"] = total_for_class
     
     # Count total passes
     total_passes = sum(counts["pass"] for counts in analysis["by_test_class"].values())
@@ -164,7 +227,6 @@ def analyze_results(results_file, sortdate_order=None):
         
         # Get SortDate position
         sortdate_pos = sortdate_order.get(event_id, None) if event_id else None
-        sortdate_str = f" [SortDate pos {sortdate_pos}]" if sortdate_pos else ""
         
         analysis["by_test_class"][test_class]["error"] += 1
         analysis["by_date_type"][date_type]["error"] += 1
@@ -206,7 +268,6 @@ def analyze_results(results_file, sortdate_order=None):
         
         # Get SortDate position
         sortdate_pos = sortdate_order.get(event_id, None) if event_id else None
-        sortdate_str = f" [SortDate pos {sortdate_pos}]" if sortdate_pos else ""
         
         analysis["by_test_class"][test_class]["fail"] += 1
         analysis["by_date_type"][date_type]["fail"] += 1
@@ -225,6 +286,12 @@ def analyze_results(results_file, sortdate_order=None):
             "error": error_type,
             "message": error_msg.split('\n')[0][:100]
         })
+    
+    # Calculate pass count for each test class as: total - fail - error
+    # (or use the pass count already set if it shows "ok")
+    for test_class, counts in analysis["by_test_class"].items():
+        if counts["pass"] == 0:  # Not explicitly set by "ok" detection
+            counts["pass"] = max(0, counts["total"] - counts["fail"] - counts["error"])
     
     return analysis
 
@@ -267,10 +334,10 @@ def print_analysis(analysis):
     print("-" * 70)
     for test_class in sorted(analysis["by_test_class"].keys()):
         counts = analysis["by_test_class"][test_class]
-        total_tests = counts["pass"] + counts["fail"] + counts["error"]
-        pass_rate = (counts["pass"] / total_tests * 100) if total_tests > 0 else 0
+        total_in_class = counts.get("total", counts["pass"] + counts["fail"] + counts["error"])
+        pass_rate = (counts["pass"] / total_in_class * 100) if total_in_class > 0 else 0
         status = "✅ PASS" if counts["fail"] == 0 and counts["error"] == 0 else "❌ FAIL"
-        print(f"{status} {test_class:40} {counts['pass']:3}/{total_tests:3} pass ({pass_rate:5.1f}%)  {counts['fail']:3} fail  {counts['error']:3} error")
+        print(f"{status} {test_class:40} {counts['pass']:3}/{total_in_class:3} pass ({pass_rate:5.1f}%)  {counts['fail']:3} fail  {counts['error']:3} error")
     
     # By Error Type
     print("\n3. FAILURE GROUPING BY ERROR TYPE")
@@ -341,10 +408,10 @@ def format_analysis(analysis):
     lines.append("-" * 70)
     for test_class in sorted(analysis["by_test_class"].keys()):
         counts = analysis["by_test_class"][test_class]
-        total_tests = counts["pass"] + counts["fail"] + counts["error"]
-        pass_rate = (counts["pass"] / total_tests * 100) if total_tests > 0 else 0
+        total_in_class = counts.get("total", counts["pass"] + counts["fail"] + counts["error"])
+        pass_rate = (counts["pass"] / total_in_class * 100) if total_in_class > 0 else 0
         status = "PASS" if counts["fail"] == 0 and counts["error"] == 0 else "FAIL"
-        lines.append(f"{status:4} {test_class:40} {counts['pass']:3}/{total_tests:3} pass ({pass_rate:5.1f}%)  {counts['fail']:3} fail  {counts['error']:3} error")
+        lines.append(f"{status:4} {test_class:40} {counts['pass']:3}/{total_in_class:3} pass ({pass_rate:5.1f}%)  {counts['fail']:3} fail  {counts['error']:3} error")
     
     # By Error Type
     lines.append("\n3. FAILURE GROUPING BY ERROR TYPE")
