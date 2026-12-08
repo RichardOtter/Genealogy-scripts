@@ -1,0 +1,29 @@
+======================================================================
+RMDate TEST RESULTS ANALYSIS
+======================================================================
+
+1. SUMMARY STATISTICS
+----------------------------------------------------------------------
+Total Test Cases: 301
+Passing: 301 (100.0%)
+Failing: 0
+Errors: 0
+Test Methods: 6
+Status: OK
+
+2. BREAKDOWN BY TEST CLASS
+----------------------------------------------------------------------
+PASS TestDateRoundTrips                        75/ 75 pass (100.0%)    0 fail    0 error
+PASS TestEnglishDateFromRMDate                 75/ 75 pass (100.0%)    0 fail    0 error
+PASS TestRMDateFromSortDate                    75/ 75 pass (100.0%)    0 fail    0 error
+PASS TestSortDateFromRMDate                    75/ 75 pass (100.0%)    0 fail    0 error
+PASS TestSystemDates                            1/  1 pass (100.0%)    0 fail    0 error
+
+3. FAILURE GROUPING BY ERROR TYPE
+----------------------------------------------------------------------
+No errors or failures
+
+4. TEST CASE ANALYSIS BY DATE TYPE
+----------------------------------------------------------------------
+Date Type                                 Pass  Fail Error  Pass Rate
+----------------------------------------------------------------------
