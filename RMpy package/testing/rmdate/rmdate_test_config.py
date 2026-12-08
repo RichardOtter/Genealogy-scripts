@@ -11,7 +11,7 @@ TEST_DATA_FOLDER = Path(os.getenv(
     'RMDATE_TEST_DATA_FOLDER',
     r"C:\Users\rotter\dev\Genealogy\Test Data\RMDate and SortDate test data"
 ))
-TEST_DATA_FILENAME = "TEST DATA Dates -format_v12 -dump -reduced -v003 -RW.rmtree"
+TEST_DATA_FILENAME = "TEST DATA RMDates -format_v12 -FROM dumpID2026-12-08-1316  -v004 -RW.rmtree"
 TEST_DATABASE_PATH = TEST_DATA_FOLDER / TEST_DATA_FILENAME
 
 # Logging and reporting

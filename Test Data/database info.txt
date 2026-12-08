@@ -51,7 +51,7 @@ To restore RM database from a dump.sql file:
 Determine the new rmtree file name first.
 
 \bin\SQLite\sqlite3
-.open "TestData-RMpython -v11 -FULL.rmtree"
+.open "TestData-RMpython -v12 -FULL.rmtree"
 .load "/Users/rotter/Genealogy/GeneDB/SW/SQLite extensions/unifuzz64.dll"
 .read "TestData-RMpython -v11 -FULL.sql"
 .exit
