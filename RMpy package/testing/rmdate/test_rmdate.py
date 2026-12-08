@@ -74,34 +74,6 @@ def _load_test_data_from_db() -> list[DateTestCase]:
     return test_data
 
 
-def _order_test_data(test_data: list[DateTestCase]) -> list[DateTestCase]:
-    """Order test data according to predefined sequence."""
-    # Validate test case ordering
-    seen = set()
-    duplicates = []
-    for tc_id in config.TEST_CASE_ORDER:
-        if tc_id in seen:
-            duplicates.append(tc_id)
-        seen.add(tc_id)
-
-    if duplicates:
-        logger.warning(f"Duplicates in TEST_CASE_ORDER: {duplicates}")
-
-    unassigned = [tc.event_id for tc in test_data if tc.event_id not in seen]
-    if unassigned:
-        logger.warning(f"Test cases not in ordering: {unassigned}")
-
-    # Reorder test data
-    ordered = []
-    for tc_id in config.TEST_CASE_ORDER:
-        for td in test_data:
-            if td.event_id == tc_id:
-                ordered.append(td)
-                break
-
-    return ordered
-
-
 def _parse_description(text: str, field_index: int) -> str:
     """
     Parse test description field.
@@ -120,7 +92,6 @@ class TestRMDateFromSortDate(unittest.TestCase):
     def setUpClass(cls):
         """Load and prepare test data once for all tests in class."""
         cls.test_data = _load_test_data_from_db()
-        # cls.test_data = _order_test_data(cls.test_data)
         cls.test_data = [
             tc for tc in cls.test_data
             if tc.date_type not in config.SKIP_DATE_TYPES
@@ -160,7 +131,6 @@ class TestEnglishDateFromRMDate(unittest.TestCase):
     def setUpClass(cls):
         """Load and prepare test data once for all tests in class."""
         cls.test_data = _load_test_data_from_db()
-        # cls.test_data = _order_test_data(cls.test_data)
         cls.test_data = [
             tc for tc in cls.test_data
             if tc.date_type not in config.SKIP_DATE_TYPES
@@ -187,7 +157,6 @@ class TestSortDateFromRMDate(unittest.TestCase):
     def setUpClass(cls):
         """Load and prepare test data once for all tests in class."""
         cls.test_data = _load_test_data_from_db()
-        # cls.test_data = _order_test_data(cls.test_data)
         cls.test_data = [
             tc for tc in cls.test_data
             if tc.date_type not in config.SKIP_DATE_TYPES
@@ -213,7 +182,6 @@ class TestDateRoundTrips(unittest.TestCase):
     def setUpClass(cls):
         """Load and prepare test data once for all tests in class."""
         cls.test_data = _load_test_data_from_db()
-        # cls.test_data = _order_test_data(cls.test_data)
         cls.test_data = [
             tc for tc in cls.test_data
             if tc.date_type not in config.SKIP_DATE_TYPES

@@ -20,6 +20,9 @@ python -m unittest test_rmdate -v > test_results.txt 2>&1
 
 # Or run the script directly
 python test_rmdate.py
+
+# Run the suite and save its results and analysis in REPORT_FOLDER
+python run_rmdate_tests.py
 ```
 
 ### Run Specific Test Classes
@@ -54,9 +57,16 @@ Test configuration is centralized in `rmdate_test_config.py`:
 
 - **TEST_DATA_FOLDER**: Path to test database directory (can be overridden via `RMDATE_TEST_DATA_FOLDER` environment variable)
 - **TEST_DATABASE_PATH**: Full path to RM database file
+- **REPORT_FOLDER**: Directory for the runner's results and analysis files
 - **SKIP_DATE_TYPES**: Date types to skip during testing
-- **TEST_CASE_ORDER**: Predefined test case execution order
+- **SKIP_EVENT_IDS**: Event IDs to skip during testing
 - **LOG_LEVEL**: Logging verbosity (INFO, DEBUG, etc.)
+
+### Quarter-date coverage
+
+`Quar_1` and `Quar_2` test data is included. `R`-type RMDate values format as March, June, September, or December Quarter and map to the first month of that quarter in SortDate. SortDate does not retain the RMDate type or confidence codes, so reverse-conversion tests check SortDate equivalence for those values.
+
+`C_Quaker` fixture rows are also included. Current coverage is limited to the fixture date forms: numbered days and months, pre-1752 month numbering (including year rollover), post-1752 numbering, ranges, and slash double dates. A month without a year cannot be sorted because the calendar convention is ambiguous. As with quarter dates, reverse conversion cannot recover the Quaker type or double-date marker from SortDate alone.
 
 ### Setting Custom Test Data Path
 
@@ -164,5 +174,5 @@ pytest test_rmdate.py -v
 
 - Each test class loads test data once in `setUpClass()` for efficiency
 - Tests skip date types in `SKIP_DATE_TYPES` configuration
-- Test order follows the `TEST_CASE_ORDER` sequence for consistency
+- Test cases follow the database query order
 - Error messages include event_id and date_type for easy debugging

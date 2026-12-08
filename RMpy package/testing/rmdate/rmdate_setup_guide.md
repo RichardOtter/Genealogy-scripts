@@ -190,7 +190,6 @@ Key settings:
 - `TEST_DATA_FOLDER`: Path to test database directory
 - `TEST_DATABASE_PATH`: Full path to .rmtree file
 - `SKIP_DATE_TYPES`: Date types to exclude from testing
-- `TEST_CASE_ORDER`: Predefined test sequence (92 test cases)
 - `LOG_LEVEL`: Logging verbosity (INFO, DEBUG, etc.)
 
 ## 🎓 For CI/CD Integration

@@ -2,7 +2,7 @@
 """
 Launcher script to run RMDate test suite.
 Can be run directly or imported as a module.
-Saves results to rmdate_test_results.txt in the testing folder.
+Saves results and analysis in the configured report folder.
 Includes analysis of test results (summary statistics, failure grouping, test case analysis).
 """
 
@@ -55,38 +55,26 @@ def _get_test_case_counts_per_class() -> dict:
     test_dir = Path(__file__).resolve().parent
     sys.path.insert(0, str(test_dir))
     
-    try:
-        # Import the test module to use its data loading functions
-        import test_rmdate
-        
-        # Load test data using the same process as the test classes
-        test_data = test_rmdate._load_test_data_from_db()
-        test_data = test_rmdate._order_test_data(test_data)
-        test_data_filtered = [
-            tc for tc in test_data
-            if tc.date_type not in config.SKIP_DATE_TYPES
-            and tc.event_id not in config.SKIP_EVENT_IDS
-        ]
-        
-        num_test_cases = len(test_data_filtered)
-        
-        # All test classes use the same filtered test data for subtests
-        # (TestSystemDates is the only one without subtests)
-        counts = {
-            'TestEnglishDateFromRMDate': num_test_cases,
-            'TestRMDateFromSortDate': num_test_cases,
-            'TestSortDateFromRMDate': num_test_cases,
-            'TestDateRoundTrips': num_test_cases,
-            'TestSystemDates': 1  # One test for today's date
-        }
-        
-        return counts
-    except Exception as e:
-        # If we can't load, return empty dict
-        return {}
+    import test_rmdate
+
+    test_data = test_rmdate._load_test_data_from_db()
+    test_data_filtered = [
+        tc for tc in test_data
+        if tc.date_type not in config.SKIP_DATE_TYPES
+        and tc.event_id not in config.SKIP_EVENT_IDS
+    ]
+
+    num_test_cases = len(test_data_filtered)
+    return {
+        'TestEnglishDateFromRMDate': num_test_cases,
+        'TestRMDateFromSortDate': num_test_cases,
+        'TestSortDateFromRMDate': num_test_cases,
+        'TestDateRoundTrips': num_test_cases,
+        'TestSystemDates': 1
+    }
 
 def run_tests():
-    """Run the RMDate test suite and save results to rmdate_test_results.txt."""
+    """Run the RMDate test suite and save results in the configured report folder."""
     # Script is in the testing folder, so test_dir is the same as script's directory
     test_dir = Path(__file__).resolve().parent
     sys.path.insert(0, str(test_dir))
@@ -104,8 +92,8 @@ def run_tests():
         print(f"Warning: Could not load test case counts: {e}")
         test_case_counts = {}
     
-    # Save results to rmdate_test_results.txt in the testing folder
-    results_file = test_dir / "rmdate_test_results.txt"
+    config.REPORT_FOLDER.mkdir(parents=True, exist_ok=True)
+    results_file = config.REPORT_FOLDER / "rmdate_test_results.txt"
     
     with open(results_file, "w", encoding="utf-8") as f:
         result = subprocess.run(
@@ -124,7 +112,7 @@ def run_tests():
     print_analysis(analysis)
     
     # Save analysis to separate file
-    analysis_file = test_dir / "rmdate_test_analysis.txt"
+    analysis_file = config.REPORT_FOLDER / "rmdate_test_analysis.txt"
     with open(analysis_file, "w", encoding="utf-8") as f:
         f.write(format_analysis(analysis))
     print(f"Analysis saved to: {analysis_file}")
