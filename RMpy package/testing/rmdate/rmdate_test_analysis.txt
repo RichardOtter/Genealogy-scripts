@@ -12,10 +12,10 @@ Status: FAILED
 
 2. BREAKDOWN BY TEST CLASS
 ----------------------------------------------------------------------
-FAIL TestDateRoundTrips                         0 pass    0 fail   58 error  (  0.0%)
-PASS TestEnglishDateFromRMDate                  1 pass    0 fail    0 error  (100.0%)
-PASS TestRMDateFromSortDate                     1 pass    0 fail    0 error  (100.0%)
-PASS TestSortDateFromRMDate                     1 pass    0 fail    0 error  (100.0%)
+FAIL TestDateRoundTrips                         0/ 58 pass (  0.0%)    0 fail   58 error
+PASS TestEnglishDateFromRMDate                  1/  1 pass (100.0%)    0 fail    0 error
+PASS TestRMDateFromSortDate                     1/  1 pass (100.0%)    0 fail    0 error
+PASS TestSortDateFromRMDate                     1/  1 pass (100.0%)    0 fail    0 error
 
 3. FAILURE GROUPING BY ERROR TYPE
 ----------------------------------------------------------------------
@@ -34,3 +34,64 @@ Std_2_Mod                                    0     0     5       0.0%
 Std_2_Mod_RevTL                              0     0     4       0.0%
 Std_2_Mod_p                                  0     0     1       0.0%
 Std_2_Dash                                   0     0    15       0.0%
+
+5. FAILURES AND ERRORS WITH SORTDATE POSITION
+----------------------------------------------------------------------
+ERROR   Event  51 [Pos   2] | TestDateRoundTrips             | Std_1 BC             | NotImplementedError
+ERROR   Event  49 [Pos   3] | TestDateRoundTrips             | Std_1 BC             | NotImplementedError
+ERROR   Event  50 [Pos   4] | TestDateRoundTrips             | Std_1 BC             | NotImplementedError
+ERROR   Event  72 [Pos   5] | TestDateRoundTrips             | Std_1                | NotImplementedError
+ERROR   Event  41 [Pos   6] | TestDateRoundTrips             | Std_1                | NotImplementedError
+ERROR   Event  42 [Pos   7] | TestDateRoundTrips             | Std_1                | NotImplementedError
+ERROR   Event  84 [Pos   8] | TestDateRoundTrips             | Std_1                | NotImplementedError
+ERROR   Event  35 [Pos  23] | TestDateRoundTrips             | Std_2_Dash           | NotImplementedError
+ERROR   Event  36 [Pos  24] | TestDateRoundTrips             | Std_2_Dash           | NotImplementedError
+ERROR   Event  37 [Pos  25] | TestDateRoundTrips             | Std_2_Dash           | NotImplementedError
+ERROR   Event  91 [Pos  26] | TestDateRoundTrips             | Std_2_Dash           | NotImplementedError
+ERROR   Event  75 [Pos  27] | TestDateRoundTrips             | Std_2_Dash           | NotImplementedError
+ERROR   Event  28 [Pos  28] | TestDateRoundTrips             | Std_1                | NotImplementedError
+ERROR   Event  69 [Pos  29] | TestDateRoundTrips             | Std_2_Mod_p          | NotImplementedError
+ERROR   Event  26 [Pos  30] | TestDateRoundTrips             | Std_1                | NotImplementedError
+ERROR   Event  27 [Pos  31] | TestDateRoundTrips             | Std_1                | NotImplementedError
+ERROR   Event  14 [Pos  34] | TestDateRoundTrips             | Std_2_Mod            | NotImplementedError
+ERROR   Event  15 [Pos  35] | TestDateRoundTrips             | Std_2_Mod            | NotImplementedError
+ERROR   Event  16 [Pos  39] | TestDateRoundTrips             | Std_2_Mod            | NotImplementedError
+ERROR   Event  17 [Pos  40] | TestDateRoundTrips             | Std_2_Mod            | NotImplementedError
+ERROR   Event  11 [Pos  42] | TestDateRoundTrips             | Std_1_Mod            | NotImplementedError
+ERROR   Event   3 [Pos  43] | TestDateRoundTrips             | Std_1_Mod            | NotImplementedError
+ERROR   Event   4 [Pos  44] | TestDateRoundTrips             | Std_1_Mod            | NotImplementedError
+ERROR   Event   5 [Pos  45] | TestDateRoundTrips             | Std_1_Mod            | NotImplementedError
+ERROR   Event  71 [Pos  49] | TestDateRoundTrips             | Std_1                | NotImplementedError
+ERROR   Event   6 [Pos  59] | TestDateRoundTrips             | Std_1_Mod            | NotImplementedError
+ERROR   Event   7 [Pos  61] | TestDateRoundTrips             | Std_1_Mod            | NotImplementedError
+ERROR   Event   8 [Pos  62] | TestDateRoundTrips             | Std_1_Mod            | NotImplementedError
+ERROR   Event 111 [Pos  63] | TestDateRoundTrips             | Std_1_Mod            | NotImplementedError
+ERROR   Event 112 [Pos  64] | TestDateRoundTrips             | Std_2_Mod_RevTL      | NotImplementedError
+ERROR   Event 113 [Pos  65] | TestDateRoundTrips             | Std_2_Mod_RevTL      | NotImplementedError
+ERROR   Event 114 [Pos  66] | TestDateRoundTrips             | Std_2_Mod_RevTL      | NotImplementedError
+ERROR   Event 110 [Pos  67] | TestDateRoundTrips             | Std_2_Mod_RevTL      | NotImplementedError
+ERROR   Event  74 [Pos  68] | TestDateRoundTrips             | Std_1_LY             | NotImplementedError
+ERROR   Event  78 [Pos  74] | TestDateRoundTrips             | Std_2_Mod            | NotImplementedError
+ERROR   Event  58 [Pos  75] | TestDateRoundTrips             | Std_2_Dash           | NotImplementedError
+ERROR   Event  57 [Pos  76] | TestDateRoundTrips             | Std_2_Dash           | NotImplementedError
+ERROR   Event  56 [Pos  77] | TestDateRoundTrips             | Std_2_Dash           | NotImplementedError
+ERROR   Event  60 [Pos  78] | TestDateRoundTrips             | Std_1_Mod_p          | NotImplementedError
+ERROR   Event 109 [Pos  80] | TestDateRoundTrips             | Std_2_Dash           | NotImplementedError
+ERROR   Event  59 [Pos  82] | TestDateRoundTrips             | Std_1_Mod_p          | NotImplementedError
+ERROR   Event  88 [Pos  84] | TestDateRoundTrips             | Std_1_Mod_p          | NotImplementedError
+ERROR   Event  82 [Pos  85] | TestDateRoundTrips             | Std_1_LY             | NotImplementedError
+ERROR   Event  67 [Pos  87] | TestDateRoundTrips             | Std_1                | NotImplementedError
+ERROR   Event  92 [Pos  88] | TestDateRoundTrips             | Std_1                | NotImplementedError
+ERROR   Event 107 [Pos  90] | TestDateRoundTrips             | Std_2_Dash           | NotImplementedError
+ERROR   Event  30 [Pos  91] | TestDateRoundTrips             | Std_1                | NotImplementedError
+ERROR   Event  32 [Pos  94] | TestDateRoundTrips             | Std_2_Dash           | NotImplementedError
+ERROR   Event  54 [Pos  95] | TestDateRoundTrips             | Std_2_Dash           | NotImplementedError
+ERROR   Event  29 [Pos  96] | TestDateRoundTrips             | Std_1                | NotImplementedError
+ERROR   Event 106 [Pos  97] | TestDateRoundTrips             | Std_1_Mod            | NotImplementedError
+ERROR   Event  55 [Pos  98] | TestDateRoundTrips             | Std_2_Dash           | NotImplementedError
+ERROR   Event  53 [Pos 100] | TestDateRoundTrips             | Std_2_Dash           | NotImplementedError
+ERROR   Event  44 [Pos 101] | TestDateRoundTrips             | Std_1_Mod_p          | NotImplementedError
+ERROR   Event 108 [Pos 102] | TestDateRoundTrips             | Std_2_Dash           | NotImplementedError
+ERROR   Event  87 [Pos 103] | TestDateRoundTrips             | Std_1_Mod_p          | NotImplementedError
+ERROR   Event  89 [Pos 104] | TestDateRoundTrips             | Std_1_Mod_p          | NotImplementedError
+ERROR   Event  18 [Pos 105] | TestDateRoundTrips             | Std_1                | NotImplementedError

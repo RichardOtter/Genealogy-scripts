@@ -260,7 +260,7 @@ def print_analysis(analysis):
         total_tests = counts["pass"] + counts["fail"] + counts["error"]
         pass_rate = (counts["pass"] / total_tests * 100) if total_tests > 0 else 0
         status = "✅ PASS" if counts["fail"] == 0 and counts["error"] == 0 else "❌ FAIL"
-        print(f"{status} {test_class:40} {counts['pass']:3} pass  {counts['fail']:3} fail  {counts['error']:3} error  ({pass_rate:5.1f}%)")
+        print(f"{status} {test_class:40} {counts['pass']:3}/{total_tests:3} pass ({pass_rate:5.1f}%)  {counts['fail']:3} fail  {counts['error']:3} error")
     
     # By Error Type
     print("\n3. FAILURE GROUPING BY ERROR TYPE")
@@ -324,7 +324,7 @@ def format_analysis(analysis):
         total_tests = counts["pass"] + counts["fail"] + counts["error"]
         pass_rate = (counts["pass"] / total_tests * 100) if total_tests > 0 else 0
         status = "PASS" if counts["fail"] == 0 and counts["error"] == 0 else "FAIL"
-        lines.append(f"{status:4} {test_class:40} {counts['pass']:3} pass  {counts['fail']:3} fail  {counts['error']:3} error  ({pass_rate:5.1f}%)")
+        lines.append(f"{status:4} {test_class:40} {counts['pass']:3}/{total_tests:3} pass ({pass_rate:5.1f}%)  {counts['fail']:3} fail  {counts['error']:3} error")
     
     # By Error Type
     lines.append("\n3. FAILURE GROUPING BY ERROR TYPE")
