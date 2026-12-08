@@ -365,7 +365,7 @@ indexes tool.
 REUSE_LIB_APPENDIX_REGEXP_DLL
 APPENDIX  regexp.dll SQLite extension, source and information
 
-It has been downloaded from-
+The regexp.dll file included in this distribution has been downloaded from-
 https://github.com/nalgeon/sqlean/releases/tag/0.29.0
 
 Documentation is at-

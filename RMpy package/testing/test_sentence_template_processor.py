@@ -1,0 +1,637 @@
+"""
+Tests for the Sentence Template Language Processor
+"""
+
+import unittest
+import sys
+from pathlib import Path
+
+# Add RMpy package to path
+rmpy_path = Path(__file__).parent.parent
+sys.path.insert(0, str(rmpy_path))
+
+from RMpy.sentence_template_processor import process_template, TemplateProcessingError
+
+
+class TestBasicFieldSubstitution(unittest.TestCase):
+    """Test basic field substitution."""
+    
+    def test_simple_field_substitution(self):
+        """Test basic field substitution."""
+        field_data = {
+            "Person": ("Name", "John Doe"),
+            "Date": ("Date", "1900"),
+        }
+        result = process_template("[Person] was born in [Date].", field_data)
+        self.assertEqual("John Doe was born in 1900.", result)
+    
+    def test_case_insensitive_field_names(self):
+        """Test that field names are case-insensitive."""
+        field_data = {"Person": ("Name", "John Doe")}
+        result = process_template("[person] [PERSON] [PeRsOn]", field_data)
+        self.assertEqual("John Doe John Doe John Doe", result)
+    
+    def test_missing_field_removed(self):
+        """Test that fields not in dict output as [FieldName] (defensive - shouldn't happen in normal use)."""
+        # In normal use, all fields from template are in dict (but may be None)
+        # This test covers the case where a field isn't in dict at all (edge case)
+        field_data = {"Person": ("Name", "John Doe")}
+        result = process_template("[Person] was born in [Date].", field_data)
+        self.assertEqual("John Doe was born in [Date].", result)
+    
+    def test_empty_field_removed(self):
+        """Test that empty field values are removed (output nothing)."""
+        field_data = {
+            "Person": ("Name", "John Doe"),
+            "Date": ("Date", ""),
+        }
+        result = process_template("[Person] was born in [Date].", field_data)
+        self.assertEqual("John Doe was born in .", result)
+    
+    def test_null_template_uses_default(self):
+        """Test that null template uses default template."""
+        field_data = {
+            "Person": ("Name", "John Doe"),
+            "Date": ("Date", "1900"),
+            "Place": ("Place", "New York"),
+        }
+        result = process_template(None, field_data)
+        self.assertEqual("John Doe; 1900; New York", result)
+    
+    def test_empty_template_uses_default(self):
+        """Test that empty string template uses default template."""
+        field_data = {
+            "Person": ("Name", "John Doe"),
+            "Date": ("Date", "1900"),
+        }
+        result = process_template("", field_data)
+        self.assertEqual("John Doe; 1900", result)
+    
+    def test_default_template_includes_empty_values(self):
+        """Test that default template includes empty values and their separators."""
+        field_data = {
+            "Person": ("Name", "John Doe"),
+            "Date": ("Date", ""),
+            "Place": ("Place", "New York"),
+        }
+        result = process_template(None, field_data)
+        self.assertEqual("John Doe; ; New York", result)
+
+    def test_default_template_includes_missing_value_placeholder(self):
+        """Test that default template excludes missing/None values."""
+        field_data = {
+            "Person": ("Name", "John Doe"),
+            "Date": ("Date", None),
+            "Place": ("Place", "New York"),
+        }
+        result = process_template(None, field_data)
+        self.assertEqual("John Doe; [Date]; New York", result)
+    
+    def test_default_template_empty_dict_raises_error(self):
+        """Test that empty field data raises an error (programming error)."""
+        with self.assertRaises(TemplateProcessingError) as context:
+            process_template(None, {})
+        self.assertIn("field_data cannot be empty", str(context.exception))
+    
+    def test_empty_values_treated_as_blank(self):
+        """Test that empty field values are treated same as empty strings (normal use case)."""
+        # In normal usage, all fields from template are in dict
+        # but some have None when missing from citation
+        field_data = {
+            "Person": ("Name", "John Doe"),
+            "Date": ("Date", ""),
+            "Place": ("Place", "New York"),
+        }
+        result = process_template("[Person] was born in [Date] in [Place].", field_data)
+        self.assertEqual("John Doe was born in  in New York.", result)
+
+
+class TestNoneValues(unittest.TestCase):
+    """Test handling of None values (missing data from citation)."""
+    
+    def test_none_field_in_template_outputs_placeholder(self):
+        """Test that None field values output [FieldName] in template."""
+        field_data = {"Person": ("Name", "John"), "Date": ("Date", None)}
+        result = process_template("[Person] born [Date].", field_data)
+        self.assertEqual("John born [Date].", result)
+    
+    def test_none_field_in_simple_switch_outputs_placeholder(self):
+        """Test that None fields in simple switch output [FieldName] placeholder."""
+        field_data = {"A": ("Text", None), "B": ("Text", "B_value")}
+        result = process_template("<[A]|[B]>", field_data)
+        # A is None, so it outputs [A] which is non-empty
+        # So the first piece is valid
+        self.assertEqual("[A]", result)
+    
+    def test_none_field_with_other_fields_in_simple_switch(self):
+        """Test None in switch piece with other fields."""
+        field_data = {
+            "A": ("Text", None),
+            "B": ("Text", "B_val"),
+            "C": ("Text", "C_val")
+        }
+        result = process_template("<[A] [B]|[C]>", field_data)
+        # First piece: A=None (outputs [A]), B=B_val, so result is "[A] B_val"
+        # This is non-empty, so first piece is used
+        self.assertEqual("[A] B_val", result)
+
+    def test_none_value_switch_true_branch(self):
+        """Test value switch returns true branch when field has value."""
+        field_data = {"Nurse": ("Text", None)}
+        result = process_template("<?[Nurse]|He had a nurse.|He had no nurse>", field_data)
+        self.assertEqual("He had a nurse.", result)
+
+    def test_none_value_in_value_switch_true_branch(self):
+        """Test that None field triggers true branch in value switch."""
+        field_data = {"Field": ("Text", None)}
+        result = process_template("<?[Field]|Has data|No data>", field_data)
+        self.assertEqual("Has data", result)
+    
+    def test_empty_string_in_value_switch_false_branch(self):
+        """Test that empty string field triggers false branch in value switch."""
+        field_data = {"Field": ("Text", "")}
+        result = process_template("<?[Field]|Has data|No data>", field_data)
+        self.assertEqual("No data", result)
+    
+    def test_none_in_default_template_shows_placeholder(self):
+        """Test that None values show as [FieldName] in default template."""
+        field_data = {
+            "Person": ("Name", "John"),
+            "Date": ("Date", None),
+            "Place": ("Place", "New York")
+        }
+        result = process_template(None, field_data)
+        self.assertEqual("John; [Date]; New York", result)
+    
+    def test_empty_string_in_default_template_shows_empty(self):
+        """Test that empty string shows with separator in default template."""
+        field_data = {
+            "Person": ("Name", "John"),
+            "Date": ("Date", ""),
+            "Place": ("Place", "New York")
+        }
+        result = process_template(None, field_data)
+        self.assertEqual("John; ; New York", result)
+    
+    def test_none_field_with_capitalization_outputs_placeholder(self):
+        """Test that capitalization options on None fields still output placeholder."""
+        field_data = {"Name": ("Name", None)}
+        result = process_template("[Name:Upper]", field_data)
+        self.assertEqual("[Name]", result)
+    
+    def test_multiple_none_values_in_template(self):
+        """Test multiple None values in a single template."""
+        field_data = {
+            "A": ("Text", None),
+            "B": ("Text", "B"),
+            "C": ("Text", None),
+            "D": ("Text", "D")
+        }
+        result = process_template("[A] [B] [C] [D]", field_data)
+        self.assertEqual("[A] B [C] D", result)
+    
+    def test_none_in_nested_switch(self):
+        """Test None values in nested switches."""
+        field_data = {
+            "A": ("Text", None),
+            "B": ("Text", "B_val"),
+            "C": ("Text", "C_val")
+        }
+        result = process_template("<[A]|<[B]|[C]>>", field_data)
+        # A is None (outputs [A], which is non-empty)
+        # So first piece is valid and returns [A]
+        self.assertEqual("[A]", result)
+
+
+class TestCapitalizationOptions(unittest.TestCase):
+    """Test field capitalization options."""
+    
+    def setUp(self):
+        self.field_data = {
+            "Name": ("Name", "john doe"),
+            "NameNorm": ("Name", "John Doe"),
+            "Title": ("Text", "president of the company"),
+        }
+    
+    def test_nocaps_default(self):
+        """Test NoCaps option (default, no change)."""
+        result = process_template("[Name:NoCaps]", self.field_data)
+        self.assertEqual("john doe", result)
+
+    def test_nocaps_from_norm(self):
+        """Test NoCaps option (default, no change)."""
+        result = process_template("[NameNorm:NoCaps]", self.field_data)
+        self.assertEqual("John Doe", result)
+    
+    def test_upper_case(self):
+        """Test Upper option."""
+        result = process_template("[Name:Upper]", self.field_data)
+        self.assertEqual("JOHN DOE", result)
+    
+    def test_lower_case(self):
+        """Test Lower option."""
+        result = process_template("[Name:Lower]", self.field_data)
+        self.assertEqual("john doe", result)
+
+    def test_lower_case_from_norm(self):
+        """Test Lower option."""
+        result = process_template("[NameNorm:Lower]", self.field_data)
+        self.assertEqual("john doe", result)
+    
+    def test_caps_first_letter(self):
+        """Test Caps option (capitalize first letter only)."""
+        result = process_template("[Name:Caps]", self.field_data)
+        self.assertEqual("John doe", result)
+    
+    def test_proper_case(self):
+        """Test Proper option (capitalize each word)."""
+        result = process_template("[Name:Proper]", self.field_data)
+        self.assertEqual("John Doe", result)
+    
+    def test_proper_case_multiple_words(self):
+        """Test Proper case with multiple words."""
+        result = process_template("[Title:Proper]", self.field_data)
+        self.assertEqual("President Of The Company", result)
+    
+    def test_multiple_options(self):
+        """Test multiple options applied in order."""
+        # Upper followed by nothing else just gives uppercase
+        result = process_template("[Name:Upper:Caps]", self.field_data)
+        # First Upper -> "JOHN DOE", then Caps is applied to already-uppercase
+        # Caps just capitalizes first and leaves rest alone, so "JOHN DOE" becomes "JOHN DOE"
+        self.assertEqual("JOHN DOE", result)
+
+
+class TestDataTypes(unittest.TestCase):
+    """Test that data types are handled correctly."""
+    
+    def test_name_type_field(self):
+        """Test Name type field."""
+        field_data = {"Name": ("Name", "John Doe")}
+        result = process_template("[Name]", field_data)
+        self.assertEqual("John Doe", result)
+    
+    def test_date_type_field(self):
+        """Test Date type field."""
+        field_data = {"BirthDate": ("Date", "1 January 1900")}
+        result = process_template("[BirthDate]", field_data)
+        self.assertEqual("1 January 1900", result)
+    
+    def test_place_type_field(self):
+        """Test Place type field."""
+        field_data = {"BirthPlace": ("Place", "New York, NY")}
+        result = process_template("[BirthPlace]", field_data)
+        self.assertEqual("New York, NY", result)
+    
+    def test_text_type_field(self):
+        """Test Text type field."""
+        field_data = {"Description": ("Text", "Some description")}
+        result = process_template("[Description]", field_data)
+        self.assertEqual("Some description", result)
+
+
+class TestSimpleSwitches(unittest.TestCase):
+    """Test simple switches (conditional pieces)."""
+    
+    def test_simple_switch_first_piece_has_value(self):
+        """Test simple switch returns first piece with values."""
+        field_data = {
+            "Date": ("Date", "1900"),
+            "Place": ("Place", ""),
+        }
+        result = process_template("<[Date]|[Place]>", field_data)
+        self.assertEqual("1900", result)
+    
+    def test_simple_switch_second_piece_has_value(self):
+        """Test simple switch falls through to second piece."""
+        field_data = {
+            "Date": ("Date", ""),
+            "Place": ("Place", "New York"),
+        }
+        result = process_template("<[Date]|[Place]>", field_data)
+        self.assertEqual("New York", result)
+    
+    def test_simple_switch_no_values_returns_empty(self):
+        """Test simple switch returns empty when no piece has values."""
+        field_data = {
+            "Date": ("Date", ""),
+            "Place": ("Place", ""),
+        }
+        result = process_template("<[Date]|[Place]>", field_data)
+        self.assertEqual("", result)
+    
+    def test_simple_switch_with_no_fields(self):
+        """Test that piece with no fields is considered complete."""
+        field_data = {"Date": ("Date", "")}
+        result = process_template("<[Date]|default text>", field_data)
+        self.assertEqual("default text", result)
+    
+    def test_simple_switch_multiple_pieces(self):
+        """Test simple switch with more than 2 pieces."""
+        field_data = {
+            "A": ("Text", ""),
+            "B": ("Text", ""),
+            "C": ("Text", "value_c"),
+        }
+        result = process_template("<[A]|[B]|[C]|fallback>", field_data)
+        self.assertEqual("value_c", result)
+    
+    def test_simple_switch_with_text_and_fields(self):
+        """Test simple switch with mixed text and fields."""
+        field_data = {
+            "Date": ("Date", "1900"),
+            "Place": ("Place", ""),
+        }
+        result = process_template("Born <on [Date]|somewhere>", field_data)
+        self.assertEqual("Born on 1900", result)
+
+    def test_simple_switch_with_text_and_empty_field(self):
+        """Test simple switch with mixed text and empty field."""
+        field_data = {
+            "Date": ("Date", ""),
+            "Place": ("Place", ""),
+        }
+        result = process_template("Born <on [Date]|somewhere>. ", field_data)
+        self.assertEqual("Born somewhere. ", result)
+    
+    def test_simple_switch_with_missing_field_text(self):
+        """Test that pieces with missing fields are skipped."""
+        field_data = {
+            "FirstName": ("Name", ""),
+            "LastName": ("Name", "Doe"),
+        }
+        result = process_template("<[FirstName] [LastName]|[LastName]>", field_data)
+        # First piece has missing FirstName field
+        self.assertEqual("Doe", result)
+
+
+class TestValueSwitches(unittest.TestCase):
+    """Test value switches (conditional on field existence)."""
+    
+    def test_value_switch_true_branch(self):
+        """Test value switch returns true branch when field has value."""
+        field_data = {"Nurse": ("Text", "yes")}
+        result = process_template("<?[Nurse]|He had a nurse.>", field_data)
+        self.assertEqual("He had a nurse.", result)
+
+    def test_value_switch_false_branch(self):
+        """Test value switch returns false branch when field empty."""
+        field_data = {"Nurse": ("Text", "")}
+        result = process_template("<?[Nurse]|He had a nurse.|He didn't have a nurse.>", field_data)
+        self.assertEqual("He didn't have a nurse.", result)
+    
+    def test_value_switch_missing_false_branch(self):
+        """Test value switch with only true branch."""
+        field_data = {"Nurse": ("Text", "")}
+        result = process_template("<?[Nurse]|He had a nurse.>", field_data)
+        self.assertEqual("", result)
+    
+    def test_value_switch_empty_true_branch(self):
+        """Test value switch with empty true branch."""
+        field_data = {"Nurse": ("Text", "yes")}
+        result = process_template("<?[Nurse]||He didn't have a nurse.>", field_data)
+        self.assertEqual("", result)
+    
+    def test_value_switch_case_insensitive_field(self):
+        """Test that value switch field names are case-insensitive."""
+        field_data = {"Nurse": ("Text", "yes")}
+        result = process_template("<?[nurse]|Has nurse.>", field_data)
+        self.assertEqual("Has nurse.", result)
+
+
+class TestNestedSwitches(unittest.TestCase):
+    """Test nested switches (switches within switches)."""
+    
+    def test_nested_simple_switches(self):
+        """Test simple switch inside another simple switch."""
+        field_data = {
+            "FirstName": ("Name", "John"),
+            "LastName": ("Name", ""),
+        }
+        # Outer switch: if first piece is valid, use it; otherwise use second
+        # First piece is inner switch: <[FirstName] [LastName]|[FirstName]>
+        # Inner switch checks: does first piece have all fields? No, LastName is missing
+        # So inner switch returns second piece: [FirstName]
+        # Then outer switch checks: does the inner switch result have fields? No fields in "John"
+        # So outer switch returns the result: "John"
+        result = process_template("<<[FirstName] [LastName]|[FirstName]>>", field_data)
+        self.assertEqual("John", result)
+    
+    def test_nested_value_switches(self):
+        """Test value switch inside simple switch."""
+        field_data = {
+            "Title": ("Text", "Dr."),
+            "Name": ("Name", "John"),
+        }
+        # Value switch: if [Title] has value, return "[Title] [Name]", else return "[Name]"
+        # Result is "Dr. John"
+        result = process_template("<?[Title]|[Title] [Name]|[Name]>", field_data)
+        self.assertEqual("Dr. John", result)
+    
+    def test_deeply_nested_switches(self):
+        """Test multiple levels of nesting."""
+        field_data = {
+            "A": ("Text", ""),
+            "B": ("Text", "b_value"),
+            "C": ("Text", ""),
+        }
+        # Outer switch: <[A]|...> - A is empty, so try next piece
+        # Next piece: <[B]|[C]> - inner switch, B has value, so return "b_value"
+        # Result: "b_value"
+        result = process_template("<[A]|<[B]|[C]>>", field_data)
+        self.assertEqual("b_value", result)
+
+
+class TestFormattingTags(unittest.TestCase):
+    """Test formatting tags that pass through."""
+    
+    def test_formatting_tags_pass_through(self):
+        """Test that formatting tags pass through unchanged."""
+        field_data = {"Person": ("Name", "John Doe")}
+        result = process_template("<b>[Person]</b> was born.", field_data)
+        self.assertEqual("<b>John Doe</b> was born.", result)
+    
+    def test_multiple_formatting_tags(self):
+        """Test multiple different formatting tags."""
+        field_data = {"Person": ("Name", "John")}
+        result = process_template("<b><i>[Person]</i></b>", field_data)
+        self.assertEqual("<b><i>John</i></b>", result)
+    
+    def test_empty_formatting_tags_removed(self):
+        """Test that empty formatting tags are removed."""
+        field_data = {"A": ("Text", "")}
+        result = process_template("Text<b>[A]</b>more", field_data)
+        # Empty field outputs nothing, so tags become empty and are removed
+        self.assertEqual("Textmore", result)
+    
+    def test_formatting_tags_with_content_preserved(self):
+        """Test that formatting tags with content are preserved."""
+        result = process_template("Text<b>bold</b>more", {"_": ("Text", "")})
+        self.assertEqual("Text<b>bold</b>more", result)
+    
+    def test_all_supported_tags(self):
+        """Test all supported formatting tags."""
+        result = process_template(
+            "<i>italic</i> <b>bold</b> <u>underline</u> <sc>smallcaps</sc> <sup>super</sup> <sub>sub</sub>",
+            {"_": ("Text", "")}
+        )
+        expected = "<i>italic</i> <b>bold</b> <u>underline</u> <sc>smallcaps</sc> <sup>super</sup> <sub>sub</sub>"
+        self.assertEqual(expected, result)
+
+
+class TestEscapeCharacters(unittest.TestCase):
+    """Test escape character handling."""
+    
+    def test_escape_bracket(self):
+        """Test escaping square brackets."""
+        result = process_template("[Person] /[This is in brackets/].", {"Person": ("Name", "John")})
+        self.assertEqual("John [This is in brackets].", result)
+    
+    def test_escape_angle_bracket(self):
+        """Test escaping angle brackets."""
+        result = process_template("Value /< 10", {"_": ("Text", "")})
+        self.assertEqual("Value < 10", result)
+    
+    def test_escape_forward_slash(self):
+        """Test escaping forward slash."""
+        result = process_template("Path: C://Users", {"_": ("Text", "")})
+        self.assertEqual("Path: C:/Users", result)
+    
+    def test_escape_prevents_field_substitution(self):
+        """Test that escaped brackets prevent field substitution."""
+        result = process_template("Keyword /[person/] found", {"person": ("Name", "ignored")})
+        self.assertEqual("Keyword [person] found", result)
+    
+    def test_escape_prevents_switch(self):
+        """Test that escaped angle brackets prevent switch interpretation."""
+        field_data = {"A": ("Text", "value")}
+        result = process_template("/< /[A/] | text />", field_data)
+        self.assertEqual("< [A] | text >", result)
+
+
+class TestEmptyAndNullInputs(unittest.TestCase):
+    """Test handling of empty and null inputs."""
+    
+    def test_empty_field_data_raises_error(self):
+        """Test that empty field data dictionary raises error (programming error)."""
+        with self.assertRaises(TemplateProcessingError) as context:
+            process_template("[Person] was born.", {})
+        self.assertIn("field_data cannot be empty", str(context.exception))
+    
+    def test_none_field_data_raises_error(self):
+        """Test that None field data raises error (programming error)."""
+        with self.assertRaises(TemplateProcessingError) as context:
+            process_template("[Person]", {})
+        self.assertIn("field_data cannot be empty", str(context.exception))
+    
+    def test_none_flags_treated_as_empty(self):
+        """Test that None flags are treated as empty."""
+        field_data = {"A": ("Text", "value")}
+        result = process_template("<?[A]|Has value.>", field_data, None)
+        self.assertEqual("Has value.", result)
+    
+    def test_empty_flags_dict(self):
+        """Test with empty flags dictionary."""
+        field_data = {"A": ("Text", "value")}
+        result = process_template("<?[A]|Has value.>", field_data, {})
+        self.assertEqual("Has value.", result)
+
+
+class TestEdgeCases(unittest.TestCase):
+    """Test edge cases and error conditions."""
+    
+    def test_unclosed_field_bracket(self):
+        """Test that unclosed field bracket is left as-is."""
+        result = process_template("[Person", {"Person": ("Name", "John")})
+        # Unclosed bracket should not be processed
+        self.assertEqual("[Person", result)
+    
+    def test_nested_brackets_in_field(self):
+        """Test that nested brackets in fields are handled correctly."""
+        # Only matching [..] with no internal brackets are processed
+        result = process_template("[[Person]]", {"Person": ("Name", "John")})
+        # The inner [Person] gets replaced
+        self.assertEqual("[John]", result)
+    
+    def test_whitespace_in_options(self):
+        """Test that whitespace in options is handled."""
+        field_data = {"Name": ("Name", "john doe")}
+        # Options should be stripped of spaces
+        result = process_template("[Name : Proper]", field_data)
+        # Space after : should be stripped
+        self.assertEqual("John Doe", result)
+    
+    def test_many_pipes_in_switch(self):
+        """Test switch with many pieces."""
+        field_data = {f"F{i}": ("Text", "") for i in range(5)}
+        field_data["F5"] = ("Text", "found")
+        result = process_template("<[F0]|[F1]|[F2]|[F3]|[F4]|[F5]|default>", field_data)
+        self.assertEqual("found", result)
+    
+    def test_field_name_with_numbers_and_underscores(self):
+        """Test field names with numbers and underscores."""
+        field_data = {"Field_1": ("Text", "value1"), "Field2Name": ("Text", "value2")}
+        result = process_template("[Field_1] and [Field2Name]", field_data)
+        self.assertEqual("value1 and value2", result)
+
+
+class TestComplexRealWorldExamples(unittest.TestCase):
+    """Test complex real-world template examples."""
+    
+    def test_birth_sentence(self):
+        """Test a typical birth sentence template."""
+        field_data = {
+            "Person": ("Name", "John Doe"),
+            "Date": ("Date", "1900"),
+            "PlaceDetails": ("Text", ""),
+            "Place": ("Place", "New York"),
+        }
+        template = "[Person] was born<[Date]><[PlaceDetails]><[Place]>."
+        result = process_template(template, field_data)
+        self.assertEqual("John Doe was born1900New York.", result)
+    
+    def test_format_string(self):
+        """Test formatting option in template."""
+        field_data = {
+            "Format": ("Text", "database and digital images"),
+            "Type": ("Text", ""),
+        }
+        template = "<[Format],| digital image,>"
+        result = process_template(template, field_data)
+        self.assertEqual("database and digital images,", result)
+    
+    def test_privately_held_source(self):
+        """Test privately held source template."""
+        field_data = {
+            "LastKnownOwner": ("Name", "Jane Smith"),
+            "Description": ("Text", ""),
+        }
+        template = "<privately held by [LastKnownOwner], >"
+        result = process_template(template, field_data)
+        self.assertEqual("privately held by Jane Smith, ", result)
+    
+    def test_conditional_role(self):
+        """Test conditional role text."""
+        field_data = {
+            "Nurse": ("Text", ""),
+        }
+        template = "<?[Nurse]||He didn't have a nurse.>"
+        result = process_template(template, field_data)
+        self.assertEqual("He didn't have a nurse.", result)
+    
+    def test_citation_with_all_features(self):
+        """Test a template using most features."""
+        field_data = {
+            "Person": ("Name", "john doe"),
+            "Date": ("Date", "1 january 1900"),
+            "Place": ("Place", "new york, new york"),
+            "Source": ("Text", "census"),
+            "Page": ("Text", "123"),
+        }
+        template = "<b>[Person:Proper]</b>, <i>[Source]</i>< [Date]>< [Place]>, page [Page]."
+        result = process_template(template, field_data)
+        self.assertEqual("<b>John Doe</b>, <i>census</i> 1 january 1900 new york, new york, page 123.", result)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,148 @@
+Template language for Source/Citation
+
+Write a Python function that takes in a character string ('template') and a dictionary of name value pairs ('field-data') and a dictionary of flag name value pairs ('flags') and outputs a character string using a set of rules to combine the two inputs.
+
+The field-data value will be a 2 tuple of data type, data value. Data type can be Name, Date, Place, Text.
+
+The flags dictionary contains the name of the flag and the value as a char sting.
+If Flags is None or 0 length, then any flag lookup will return as boolean False. Same if the Flag name is not found in Flags.
+
+If template is null or 0 length, then use what is called the Default template, to be defined.
+
+Fields
+Fields are pieces of a template that are replaced with Value data from the input dictionary. They are written using square brackets with the name of the field inside. Field names are not case sensitive.
+
+Field Options
+You can set options for every field that control both what is written and how it is written. You type the options within the field's square brackets. You can add as many options as necessary to a field, each option separated by a colon, but no extra spaces. For example:
+
+[Witness(4):Surname:Caps]
+
+[Person:Given:Surname]
+
+[PublishDate:Year]
+
+[Place:Reverse:Proper]
+
+Option  Field Type  Description
+:NoCaps   Any    Default. Makes no changes in capitalization.
+:Upper    Any    Changes to upper case, e.g. "JOHN DOE"
+:Lower    Any    Changes to lower case, e.g. "john doe"
+:Caps     Any    Capitalizes the first letter and makes no changes to subsequent letters, e.g. "John doe"
+:Proper   Any    Forces "proper" capitalization, e.g. "John Doe"
+
+
+Formatting codes
+Formatting codes shall be passed through to the output sting unchanged
+However, if there are no characters between start and end codes, then the pair shall
+not be output.
+
+<i> ... </i>
+<b> ... </b>
+<u> ... </u>
+<sc> ... </sc>
+<sup> ... </sup>
+<sub> ... </sub>
+
+
+Switches
+A switch allows you to write different information, depending on the information that is available. Switches are contained inside of a less-than and greater-than sign (< >). Inside of the switch are any number of pieces, separated by a "|". For example:
+
+<First Piece|Second Piece|Third Piece|Fourth Piece>
+
+You can set the kind of switch by using a special character after the first less-than sign. 
+There are five special switch characters, 
+? for the Value switch, 
+% for the Gender switch, 
+@ for the Living switch, 
+# for the Plural switch, and 
+! for the Private switch. 
+
+For example:
+<%actor|actress>
+
+In a switch that depends on information about a person or a group of people, such as value switches, gender switches, living switches, and plural switches, you can specify which person or group of people the switch applies to by writing the field names of the people either immediately after the special character (living, plural) or enclosed in square brackets ([value], [gender]) and then followed by the special character again.
+
+<#Doctors#doctor|doctors>
+
+
+Two of the switches, Gender (%) and Living (@), will refer directly to the focus subject if a field name is not entered. For example:
+
+<@He is living|He is not living>.
+
+
+Private Switches
+The Private switch (!) is used in source templates to privatize things such as a street address data that you want to record, but not make public. The trigger that activates the Private switch is the value of the flag named Private in the Flags dictionary.
+
+
+
+
+Simple Switches
+A simple switch requires no special character and can have any number of pieces.
+
+<First Piece|Second Piece|Third Piece|Fourth Piece>
+
+RootsMagic will look at each piece, beginning with the first. If the piece has a field with a value, or has no fields, it is written and all the remaining pieces are skipped. For example, lets look at the basic birth sentence with conditional brackets added:
+
+[Person] was born< [Date]>< [PlaceDetails]>< [Place]>.
+
+The angle brackets < > indicate that if there is no value entered, neither the field nor the space before it will be shown. This applies to the [date], [placedetails] and [place] fields.
+
+In the following source templates examples:
+
+<privately held by [LastKnownOwner], >
+
+would only write something if "[LastKnownOwner]" has a value, or in this example:
+
+<[Format],|digital image,>
+
+would write "database and digital images," if that's what you entered into the [Format] field, or it would write "digital image," if you didn't enter anything into the [Format] field.
+
+
+Value Switches
+A value switch is similar to a simple switch except that it allows you to check for a value without actually writing that value. It is indicated by a "?".
+
+<?[Expression]| Show this if True.>
+
+<?[Expression]| Show this if True. | Show this if False.>
+
+<?[Expression]|| Show this if False.>
+
+For example:
+
+<?[Nurse]|He had a nurse.>
+
+<?[Nurse]|He had a nurse.|He didn't have a nurse.>
+
+<?[Nurse]||He didn't have a nurse.>
+
+would check to see if the role of [Nurse] had a value. If it did, it would write "He had a nurse." If it did not have a value, it would write "He didn't have a nurse."
+
+
+Note that what comes after the "?" is different from the gender and living switches. The gender and living switches need the role of a person or group of people followed by their special character. The value switch takes any expression including fields in brackets and other switches.
+
+Private Switches
+A private switch is used for fact sentence templates and source templates. For sources, this allows you to write different text depending on whether you have or have not checked the "Hide private data in the endnotes, footnotes, and bibliography" option in the Sources, Options tab, telling RootsMagic whether to display the private or the not private information for this switch. It is of the form:
+<! NotPrivate | Private >
+
+For example:
+<!<[Address]>|(The address is private.)>.
+
+If the checkbox is checked, "(The address is private.)" would print. If the checkbox was unchecked, the address data that was entered in the [Address] field would print, if one was entered, otherwise nothing would print.
+
+
+Switches Within Switches
+RootsMagic allows you to put switches within other switches, also known as nesting. This allows you to create very powerful and flexible sentence templates.
+
+ Escape Characters
+If you ever want to write an actual <, >, /, [, or ] in your sentence, you must precede it by a "/". This tells RootsMagic that to print the following character and to not treat it as a switch or a field. For example:
+[Person] /[This is in brackets/]. would print:
+
+John Doe [This is in brackets].
+
+and [person] is a /[person/] would print
+
+John Doe is a [person].
+
+thus allowing the keyword "person" to be enclosed within square brackets without being interpreted as a field.
+
+Tip: To include a field value within square brackets, such as [John Doe], you can enclose the field within a switch with the square brackets outside the switch, i.e. [<[person]>].
