@@ -123,10 +123,10 @@ Test RMDate derived from SortDate matches DB RMDate. ... ok
 test_sortdate_from_rmdate_conversion (test_rmdate.TestSortDateFromRMDate.test_sortdate_from_rmdate_conversion)
 Test SortDate derived from RMDate matches DB SortDate. ... ok
 test_today_date_formats (test_rmdate.TestSystemDates.test_today_date_formats)
-Verify today's date can be converted to all supported formats. ... 2026-12-08 09:00:52,952 - test_rmdate - INFO - 
-2026-12-08 09:00:52,952 - test_rmdate - INFO - Today: 2026-12-08
-2026-12-08 09:00:52,952 - test_rmdate - INFO - RMDate: D.+20261208..+00000000..
-2026-12-08 09:00:52,952 - test_rmdate - INFO - SortDate: 6770462767535095820
+Verify today's date can be converted to all supported formats. ... 2026-12-08 09:04:00,874 - test_rmdate - INFO - 
+2026-12-08 09:04:00,874 - test_rmdate - INFO - Today: 2026-12-08
+2026-12-08 09:04:00,874 - test_rmdate - INFO - RMDate: D.+20261208..+00000000..
+2026-12-08 09:04:00,874 - test_rmdate - INFO - SortDate: 6770462767535095820
 ok
 
 ======================================================================
@@ -768,6 +768,6 @@ Traceback (most recent call last):
 NotImplementedError: English to RMDate conversion not yet implemented
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.045s
+Ran 5 tests in 0.029s
 
 FAILED (errors=58)

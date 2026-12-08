@@ -239,17 +239,27 @@ def print_analysis(analysis):
     print("\n1. SUMMARY STATISTICS")
     print("-" * 70)
     summary = analysis["summary"]
-    total = summary.get("total_tests", 0)
-    passed = summary.get("passed", 0)
-    failed = summary.get("failures", 0)
-    errors = summary.get("errors", 0)
     
-    if total > 0:
-        pass_rate = (passed / total * 100) if total > 0 else 0
-        print(f"Total Tests: {total}")
-        print(f"Passed: {passed} ({pass_rate:.1f}%)")
-        print(f"Failed: {failed}")
-        print(f"Errors: {errors}")
+    # Calculate total test cases by summing from test class breakdown
+    total_test_cases = 0
+    total_pass_cases = 0
+    total_fail_cases = 0
+    total_error_cases = 0
+    for counts in analysis["by_test_class"].values():
+        total_pass_cases += counts["pass"]
+        total_fail_cases += counts["fail"]
+        total_error_cases += counts["error"]
+        total_test_cases += counts["pass"] + counts["fail"] + counts["error"]
+    
+    total = summary.get("total_tests", 0)
+    
+    if total_test_cases > 0:
+        pass_rate = (total_pass_cases / total_test_cases * 100)
+        print(f"Total Test Cases: {total_test_cases}")
+        print(f"Passing: {total_pass_cases} ({pass_rate:.1f}%)")
+        print(f"Failing: {total_fail_cases}")
+        print(f"Errors: {total_error_cases}")
+        print(f"Test Methods: {total}")
         print(f"Status: {summary.get('status', 'Unknown')}")
     
     # By Test Class
@@ -303,17 +313,27 @@ def format_analysis(analysis):
     lines.append("\n1. SUMMARY STATISTICS")
     lines.append("-" * 70)
     summary = analysis["summary"]
-    total = summary.get("total_tests", 0)
-    passed = summary.get("passed", 0)
-    failed = summary.get("failures", 0)
-    errors = summary.get("errors", 0)
     
-    if total > 0:
-        pass_rate = (passed / total * 100) if total > 0 else 0
-        lines.append(f"Total Tests: {total}")
-        lines.append(f"Passed: {passed} ({pass_rate:.1f}%)")
-        lines.append(f"Failed: {failed}")
-        lines.append(f"Errors: {errors}")
+    # Calculate total test cases by summing from test class breakdown
+    total_test_cases = 0
+    total_pass_cases = 0
+    total_fail_cases = 0
+    total_error_cases = 0
+    for counts in analysis["by_test_class"].values():
+        total_pass_cases += counts["pass"]
+        total_fail_cases += counts["fail"]
+        total_error_cases += counts["error"]
+        total_test_cases += counts["pass"] + counts["fail"] + counts["error"]
+    
+    total = summary.get("total_tests", 0)
+    
+    if total_test_cases > 0:
+        pass_rate = (total_pass_cases / total_test_cases * 100)
+        lines.append(f"Total Test Cases: {total_test_cases}")
+        lines.append(f"Passing: {total_pass_cases} ({pass_rate:.1f}%)")
+        lines.append(f"Failing: {total_fail_cases}")
+        lines.append(f"Errors: {total_error_cases}")
+        lines.append(f"Test Methods: {total}")
         lines.append(f"Status: {summary.get('status', 'Unknown')}")
     
     # By Test Class

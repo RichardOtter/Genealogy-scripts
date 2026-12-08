@@ -4,10 +4,11 @@ RMDate TEST RESULTS ANALYSIS
 
 1. SUMMARY STATISTICS
 ----------------------------------------------------------------------
-Total Tests: 5
-Passed: 3 (60.0%)
-Failed: 0
+Total Test Cases: 61
+Passing: 3 (4.9%)
+Failing: 0
 Errors: 58
+Test Methods: 5
 Status: FAILED
 
 2. BREAKDOWN BY TEST CLASS
