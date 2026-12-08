@@ -732,4 +732,46 @@ def NumToMonthStr(MonthNum : int, style : Format)-> str:
     )
     return Months[MonthNum][index]
 
+
+# ===================================================DIV60==
+def RMDate_str_TO_English_str(rmdate: str) -> str:
+    """Convert RMDate string to English string using LONG format.
+    
+    This is a wrapper around RMDate_str_TO_en_str that uses Format.LONG
+    as the default format for user-readable output.
+    
+    Args:
+        rmdate: RMDate string in internal RM format (e.g., 'D.+20250216..+00000000..')
+    
+    Returns:
+        English human-readable date string (e.g., '10 Jan 1959')
+        
+    Raises:
+        Exception: If rmdate format is invalid or unsupported
+    """
+    return RMDate_str_TO_en_str(rmdate, Format.LONG)
+
+
+def en_str_TO_RMDate_str(english: str) -> str:
+    """Convert English date string back to RMDate format.
+    
+    Parses an English human-readable date string and converts it back to
+    the internal RMDate format used by RootsMagic.
+    
+    Args:
+        english: English human-readable date string
+        
+    Returns:
+        RMDate string in internal RM format
+        
+    Raises:
+        Exception: If the date string cannot be parsed
+        
+    Note:
+        This is a placeholder implementation. Full implementation requires
+        parsing English date format, handling date modifiers (Abt, Cal, etc.),
+        and reconstructing the internal RMDate structure.
+    """
+    raise NotImplementedError("English to RMDate conversion not yet implemented")
+
 # ===================================================DIV60==
