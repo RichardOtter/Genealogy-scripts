@@ -47,8 +47,8 @@ python -u -m unittest test_rmdate.TestSystemDates -v > test_results.txt 2>&1
 ### Run Specific Test Methods
 
 ```bash
-# Run a single test method
-python -u -m unittest test_rmdate.TestRMDateFromSortDate.test_rmdate_from_sortdate_conversion -v > test_results.txt 2>&1
+# Run one conversion for event 18
+python -u -m unittest test_rmdate.TestRMDateFromSortDate.test_event_18 -v
 ```
 
 ## Configuration
@@ -89,26 +89,22 @@ python test_rmdate.py
 ### TestRMDateFromSortDate
 Validates that RMDate derived from SortDate matches the value stored in the database.
 
-**Method**: `test_rmdate_from_sortdate_conversion()`
+Each included event has a `test_event_<event_id>` method.
 
 ### TestEnglishDateFromRMDate
 Validates that English-readable dates derived from RMDate match the GUI display format.
 
-**Method**: `test_english_date_from_rmdate()`
+Each included event has a `test_event_<event_id>` method.
 
 ### TestSortDateFromRMDate
 Validates that SortDate derived from RMDate matches the value stored in the database.
 
-**Method**: `test_sortdate_from_rmdate_conversion()`
+Each included event has a `test_event_<event_id>` method.
 
 ### TestDateRoundTrips
-Validates round-trip conversions to ensure data integrity:
-- SortDate → RMDate → SortDate
-- RMDate → English → RMDate
-
-**Methods**:
-- `test_sortdate_to_rmdate_to_sortdate_roundtrip()`
-- `test_rmdate_to_english_to_rmdate_roundtrip()`
+Validates RMDate → English → RMDate for each included event, using
+`test_event_<event_id>` methods. SortDate reverse conversion is checked by
+`TestRMDateFromSortDate`.
 
 ### TestSystemDates
 Validates that the current system date can be converted to all supported formats.
@@ -117,11 +113,14 @@ Validates that the current system date can be converted to all supported formats
 
 ## Understanding Test Results
 
-### Subtests
-Each test uses parametrized subtests to test all data cases. If a subtest fails, the event_id and date_type are shown:
+### Individual date tests
+Each included event is a separate test in each conversion class. Its method name
+contains the event ID, and the runner's failure report also shows the date type:
+failure positions are zero-based in the SortDate ordering of all database rows,
+including rows skipped by the tests.
 
 ```
-test_rmdate_from_sortdate_conversion (...) (event_id=42, date_type='Std_1')
+test_event_42 (test_rmdate.TestRMDateFromSortDate.test_event_42) ... FAIL
 FAIL: Event 42: RMDate mismatch. Expected '1959/01/10', got '1959/01/11'
 ```
 
@@ -134,7 +133,7 @@ Tests produce logging output for debugging:
 
 1. **Framework**: Migrated from custom harness to Python's standard `unittest`
 2. **Configuration**: Extracted to separate `rmdate_test_config.py` file
-3. **Parameterization**: Uses subtests instead of repetitive if/try blocks
+3. **Parameterization**: Generates an individual test for each date and conversion
 4. **Organization**: Tests grouped by logical functionality
 5. **Logging**: Uses Python's logging module instead of file writes
 6. **Assertions**: Clear `self.assertEqual()` with descriptive error messages
@@ -172,7 +171,6 @@ pytest test_rmdate.py -v
 
 ## Development Notes
 
-- Each test class loads test data once in `setUpClass()` for efficiency
+- Test data is loaded once per process and shared by the tests and runner
 - Tests skip date types in `SKIP_DATE_TYPES` configuration
-- Test cases follow the database query order
-- Error messages include event_id and date_type for easy debugging
+- Individual test names include the event ID; runner reports include the date type

@@ -45,7 +45,7 @@ You should see output like:
 TestRMDateFromSortDate ... ok
 TestEnglishDateFromRMDate ... ok
 ...
-Ran 6 tests
+Ran 302 tests
 ```
 
 ## 🔧 Configuration
@@ -122,19 +122,17 @@ python test_rmdate.py
 
 ### Success Indicator
 ```
-Ran 6 tests in 0.116s
+Ran 302 tests in 0.116s
 OK
 ```
 
 ### With Verbose Flag
 ```
-test_rmdate_from_sortdate_conversion (...) (event_id=18, date_type='Std_1')
-Test RMDate derived from SortDate matches DB RMDate. ... ok
+test_event_18 (test_rmdate.TestRMDateFromSortDate.test_event_18) ... ok
 ```
 
-The `(event_id=18, date_type='Std_1')` shows which test case failed:
-- `event_id`: Database event ID
-- `date_type`: Type of date standard (Std_1, Std_2_Mod, etc.)
+The method name identifies the database event. The runner's failure report also
+includes the date type (Std_1, Std_2_Mod, etc.).
 
 ## 🐛 Troubleshooting
 
