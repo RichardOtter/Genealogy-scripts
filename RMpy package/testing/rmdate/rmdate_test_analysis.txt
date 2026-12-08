@@ -5,33 +5,32 @@ RMDate TEST RESULTS ANALYSIS
 1. SUMMARY STATISTICS
 ----------------------------------------------------------------------
 Total Tests: 5
-Passed: 2 (40.0%)
-Failed: 4
+Passed: 3 (60.0%)
+Failed: 0
 Errors: 58
 Status: FAILED
 
 2. BREAKDOWN BY TEST CLASS
 ----------------------------------------------------------------------
 FAIL TestDateRoundTrips                         0 pass    0 fail   58 error  (  0.0%)
-FAIL TestEnglishDateFromRMDate                  0 pass    4 fail    0 error  (  0.0%)
+PASS TestEnglishDateFromRMDate                  1 pass    0 fail    0 error  (100.0%)
 PASS TestRMDateFromSortDate                     1 pass    0 fail    0 error  (100.0%)
 PASS TestSortDateFromRMDate                     1 pass    0 fail    0 error  (100.0%)
 
 3. FAILURE GROUPING BY ERROR TYPE
 ----------------------------------------------------------------------
 NotImplementedError                       58 occurrences
-AssertionError                             4 occurrences
 
 4. TEST CASE ANALYSIS BY DATE TYPE
 ----------------------------------------------------------------------
 Date Type                                 Pass  Fail Error  Pass Rate
 ----------------------------------------------------------------------
-Std_1                                        0     1    13       0.0%
+Std_1                                        0     0    13       0.0%
 Std_1 BC                                     0     0     3       0.0%
 Std_1_LY                                     0     0     2       0.0%
 Std_1_Mod                                    0     0     9       0.0%
-Std_1_Mod_p                                  0     2     6       0.0%
+Std_1_Mod_p                                  0     0     6       0.0%
 Std_2_Mod                                    0     0     5       0.0%
 Std_2_Mod_RevTL                              0     0     4       0.0%
 Std_2_Mod_p                                  0     0     1       0.0%
-Std_2_Dash                                   0     1    15       0.0%
+Std_2_Dash                                   0     0    15       0.0%

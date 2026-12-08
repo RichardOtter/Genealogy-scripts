@@ -197,7 +197,8 @@ def RMDate_str_TO_en_str(RMDate : str, form)-> str:
             "Malformed date: conflict between struct code & second date empty")
 
     month_trsp_1 = ''  # month's trailing space
-    if year_1 != '' and day_1 != '' and month_1_i == 0:
+    # Show ??? for missing month if day is present, regardless of year presence
+    if day_1 != '' and month_1_i == 0:
         month_1_i = 13
     if day_1 != '':
         day_1 = day_1 + ' '
@@ -214,7 +215,8 @@ def RMDate_str_TO_en_str(RMDate : str, form)-> str:
     if single_date:
         fDate = fDate_1
     else:
-        if year_2 != '' and day_2 != '' and month_2_i == 0:
+        # Show ??? for missing month if day is present, regardless of year presence
+        if day_2 != '' and month_2_i == 0:
             month_2_i = 13
         if day_2 != '':
             day_2 = day_2 + ' '
