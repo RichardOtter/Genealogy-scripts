@@ -1,5 +1,5 @@
 """
-Tests for the Sentence Template Language Processor
+Tests for the Name Template Language Processor
 Organized by feature progression
 """
 

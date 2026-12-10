@@ -1,19 +1,19 @@
-# Sentence Template Language - Implementation Complete
+# Name Template Language - Implementation Complete
 
 ## Overview
 A complete Python implementation of the genealogy citation template language processor, supporting field substitution, formatting tags, switches (simple and value-based), escape characters, and nested structures.
 
 ## Files Created
-- **RMpy/sentence_template_processor.py**: Core implementation (350+ lines)
+- **RMpy/name_template_processor.py**: Core implementation (350+ lines)
   - Located in `RMpy package/RMpy/` directory for use across projects
-  - `process_template()` function - main entry point
-  - `TemplateProcessor` class with full template processing logic
+  - `process_name_template()` function - main entry point
+  - `NameTemplateProcessor` class with full template processing logic
   - Comprehensive documentation and docstrings
 
-- **test_sentence_template_processor.py**: Test suite (350+ lines)
+- **test_name_template_processor.py**: Test suite (350+ lines)
   - 74 unit tests covering all language features
   - 100% pass rate
-  - Imports from `RMpy.sentence_template_processor`
+  - Imports from `RMpy.name_template_processor`
 
 ## Implemented Features
 
@@ -153,7 +153,7 @@ Result: "John; [Date]; New York"
 ## Usage Example
 
 ```python
-from sentence_template_processor import process_template
+from RMpy.name_template_processor import process_name_template
 
 # Template built from citation database schema
 template = "[Person] was born<?[BirthDate]| on [BirthDate]|>.< [BirthPlace]|>"
@@ -168,22 +168,22 @@ field_data = {
     "BirthPlace": ("Place", "New York"),
 }
 
-result = process_template(template, field_data)
+result = process_name_template(template, field_data)
 # Result: "John Doe was born. New York"
 # (BirthDate is None, so the conditional doesn't output it)
 
 # Using default template:
-result = process_template(None, field_data)
+result = process_name_template(None, field_data)
 # Result: "John Doe; [BirthDate]; New York"
 # (None values shown as placeholders)
 ```
 
 ## Integration Notes
 To integrate into CitationNameUpdater.py:
-1. Import `process_template` function
+1. Import `process_name_template` function
 2. Replace current regex-based field substitution with:
    ```python
-   result = process_template(template_string, field_values_dict)
+   result = process_name_template(template_string, field_values_dict)
    ```
 3. Ensure field values are provided as (Type, Value) tuples
 

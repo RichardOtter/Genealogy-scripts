@@ -4,9 +4,9 @@ sys.path.append(str(Path.resolve(Path(__file__).resolve().parent / '../RMpy pack
 
 import RMpy.common as RMc       # noqa #type: ignore
 import RMpy.launcher            # noqa #type: ignore
+from RMpy.name_template_processor import NameTemplateProcessor  # noqa #type: ignore
 
 import configparser
-import re
 import xml.etree.ElementTree as ET
 
 # Requirements:
@@ -34,6 +34,28 @@ import xml.etree.ElementTree as ET
 #   CITATION_NAME_UPDATER  TEMPLATE_FROM_SOURCE_TEMPLATE
 #   CITATION_NAME_UPDATER  CUSTOM_TEMPLATE
 
+"""
+logic for handling-
+ALWAYS_USE_DEFAULT_TEMPLATE
+TEMPLATE_FROM_SOURCE_TEMPLATE
+CUSTOM_TEMPLATE
+
+Default Template is a listing of all citation data fields as they are listed
+in the citation's source template, separated by a semicolon and space.
+Free Form sources always use '[Page]'as their default template.
+
+
+if ALWAYS_USE_DEFAULT_TEMPLATE = on, ignore TEMPLATE_FROM_SOURCE_TEMPLATE &
+CUSTOM_TEMPLATE settings and use the Default Template for all citations.
+
+if ALWAYS_USE_DEFAULT_TEMPLATE = off and TEMPLATE_FROM_SOURCE_TEMPLATE = on,
+ignore CUSTOM_TEMPLATE and use the template found in the citation's source
+template if it is not blank or null, otherwise use the default template.
+
+if ALWAYS_USE_DEFAULT_TEMPLATE =off and TEMPLATE_FROM_SOURCE_TEMPLATE = off
+then use the template defined in CUSTOM_TEMPLATE, If CUSTOM_TEMPLATE if blank
+or null, report an error. 
+"""
 
 # ===================================================DIV60==
 def main():
@@ -67,18 +89,26 @@ def run_update_citation_name(config, db_connection, report_file):
     always_use_default_template = RMc.get_bool_option(
         config, "CITATION_NAME_UPDATER", "ALWAYS_USE_DEFAULT_TEMPLATE")
 
+    custom_template = ""
     if always_use_default_template:
         template_from_source_template = False
-        custom_template = ""
     else:
         template_from_source_template = RMc.get_bool_option(
             config, "CITATION_NAME_UPDATER", "TEMPLATE_FROM_SOURCE_TEMPLATE")
+    if not always_use_default_template and not template_from_source_template:
         try:
             custom_template = config["CITATION_NAME_UPDATER"]["CUSTOM_TEMPLATE"]
         except (configparser.Error, KeyError) as exc:
             raise RMc.RM_Py_Exception(
                 "ERROR: [CITATION_NAME_UPDATER] CUSTOM_TEMPLATE must be specified."
             ) from exc
+        if custom_template:
+            custom_template = RMc.get_unquoted_value(
+                custom_template, preserve_unquoted=True)
+        if not custom_template or not custom_template.strip():
+            raise RMc.RM_Py_Exception(
+                "ERROR: [CITATION_NAME_UPDATER] CUSTOM_TEMPLATE must be specified "
+                "and cannot be blank.")
 
     try:
         source_template_filter = RMc.get_unquoted_value(
@@ -130,8 +160,18 @@ def run_update_citation_name(config, db_connection, report_file):
             "+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=\n"
             "\n\n")
 
+    if always_use_default_template:
+        template_description = "default template for each citation's source template"
+    elif template_from_source_template:
+        template_description = (
+            "citation name template from each source template "
+            "(default if the template is blank)")
+    else:
+        template_description = f"CUSTOM_TEMPLATE {custom_template!r}"
+
     report_file.write(
         f"+=+=+=+= Operating Mode\n{'update database' if make_changes else 'preview only'}\n"
+        f"Template: {template_description}\n"
         "\n\n"
         "+=+=+=+= Citation Filtering\n")
     remaining = count_citations()
@@ -395,32 +435,41 @@ def run_update_citation_name(config, db_connection, report_file):
         if always_use_default_template:
             template = default_template
         elif template_from_source_template:
-            template = source_template_citation_name or default_template
+            template = source_template_citation_name or ""
         else:
             template = custom_template
 
-        def substitute_field(match):
-            field_name = match.group(1)
-            field_key = field_name.casefold()
-            if field_key in definitions and field_key in citation_fields:
-                return citation_fields[field_key]
-            # Track unresolved fields: either not in definitions OR missing from citation
-            if field_key not in definitions or field_key not in citation_fields:
-                template_name = template_data[template_id][0]
-                key = (template_name, source_name, field_name, citation_id)
-                if key not in unresolved_fields:
-                    unresolved_fields[key] = {
-                        'template_name': template_name,
-                        'source_name': source_name,
-                        'field_name': field_name,
-                        'citation_ids': []
-                    }
-                if citation_id not in unresolved_fields[key]['citation_ids']:
-                    unresolved_fields[key]['citation_ids'].append(citation_id)
-            return match.group(0)
+        field_data = {
+            name: (field_type, citation_fields.get(field_key))
+            for field_key, (name, field_type) in definitions.items()
+        }
+        if not template.strip():
+            template = default_template
 
-        new_name = re.sub(r"\[([^\[\]]+)\]", substitute_field, template)
+        processor = NameTemplateProcessor(template, field_data, allow_empty_field_data=True)
+        new_name = processor.process()
+        for field_name in processor.missing_fields:
+            template_name = template_data[template_id][0]
+            key = (template_name, source_name, field_name, citation_id)
+            unresolved_fields[key] = {
+                'template_name': template_name,
+                'source_name': source_name,
+                'field_name': field_name,
+                'citation_ids': [citation_id]
+            }
         changes.append((citation_id, old_name or "", new_name, template_id, source_name))
+
+    if template_from_source_template:
+        blank_templates = [
+            (template_id, name)
+            for template_id, (name, _, _, citation_name) in sorted(template_data.items())
+            if template_id != 0 and (not citation_name or not citation_name.strip())
+        ]
+        if blank_templates:
+            report_file.write(
+                "\n+=+=+=+= Source templates with blank citation name templates:\n")
+            for template_id, name in blank_templates:
+                report_file.write(f"  {template_id}: {name}\n")
 
     report_file.write(
         "\n+=+=+=+= Citation name changes listing\n\n"

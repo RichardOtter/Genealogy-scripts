@@ -21,6 +21,7 @@ def launcher(utility_info):
 
     db_connection = None
     report_display_app = None
+    report_display_app_arg = None
     report_has_errors = False
 
     # ===========================================DIV50==
@@ -60,7 +61,7 @@ def launcher(utility_info):
                 F"\n\nERROR: The {config_file_path}"
                 F" file contains a format error and cannot be parsed.\n")
         try:
-            report_path = config['FILE_PATHS']['REPORT_FILE_PATH']
+            report_path = RMc.get_unquoted_value(config['FILE_PATHS']['REPORT_FILE_PATH'])
         except:
             raise RMc.RM_Py_Exception(
                 F"\n\nERROR: REPORT_FILE_PATH must be specified in the"
@@ -90,18 +91,17 @@ def launcher(utility_info):
     # Errors from here forward, go to Report File
     # ===========================================DIV50==
     try:
-        try:
-            report_display_app_str = config['FILE_PATHS']['REPORT_FILE_DISPLAY_APP']
-            if "\n" in report_display_app_str:
-                # multiline parameter. Second line contains argument
-                report_display_app_str_list = report_display_app_str.split(
-                    "\n")
-                report_display_app = Path(report_display_app_str_list[0])
+        report_display_app_str = config.get(
+            'FILE_PATHS', 'REPORT_FILE_DISPLAY_APP', fallback='')
+        report_display_app_str = RMc.get_unquoted_value(report_display_app_str)
+        report_display_app_str_list = report_display_app_str.split('\n', 1)
+        app_path = report_display_app_str_list[0]
+        if app_path:
+            report_display_app = Path(app_path)
+            if len(report_display_app_str_list) > 1:
                 report_display_app_arg = report_display_app_str_list[1]
-        except:
-            pass
         if report_display_app is not None and not report_display_app.exists():
-            if not (report_display_app.str).contains("code.cmd"):
+            if report_display_app.name.casefold() != "code.cmd":
                 bad_path = report_display_app
                 report_display_app = None
                 raise RMc.RM_Py_Exception(
@@ -109,7 +109,7 @@ def launcher(utility_info):
                     F" {bad_path}")
 
         try:
-            database_path = Path(config['FILE_PATHS']['DB_PATH'])
+            database_path = Path(RMc.get_unquoted_value(config['FILE_PATHS']['DB_PATH']))
         except:
             report_has_errors = True
             raise RMc.RM_Py_Exception('ERROR: DB_PATH must be specified.')
@@ -122,7 +122,7 @@ def launcher(utility_info):
         rmnocase_path = None
         if utility_info["RMNOCASE_required"]:
             try:
-                rmnocase_path = Path(config['FILE_PATHS']['RMNOCASE_PATH'])
+                rmnocase_path = Path(RMc.get_unquoted_value(config['FILE_PATHS']['RMNOCASE_PATH']))
             except:
                 report_has_errors = True
                 raise RMc.RM_Py_Exception(
@@ -134,7 +134,7 @@ def launcher(utility_info):
                     f'not found: {rmnocase_path}\n\n')
 
         if utility_info["RMNOCASE_optional"]:
-            rmnocase_path = Path(config['FILE_PATHS']['RMNOCASE_PATH'])
+            rmnocase_path = Path(RMc.get_unquoted_value(config['FILE_PATHS']['RMNOCASE_PATH']))
             if not rmnocase_path.exists():
                 report_has_errors = True
                 raise RMc.RM_Py_Exception(
@@ -144,7 +144,7 @@ def launcher(utility_info):
         regexp_path = None
         if utility_info["RegExp_required"]:
             try:
-                regexp_path = Path(config['FILE_PATHS']['REGEXP_PATH'])
+                regexp_path = Path(RMc.get_unquoted_value(config['FILE_PATHS']['REGEXP_PATH']))
             except:
                 report_has_errors = True
                 raise RMc.RM_Py_Exception(
@@ -156,7 +156,7 @@ def launcher(utility_info):
                     f' {rmnocase_path}\n\n')
 
         if utility_info["RegExp_optional"]:
-            regexp_path = Path(config['FILE_PATHS']['REGEXP_PATH'])
+            regexp_path = Path(RMc.get_unquoted_value(config['FILE_PATHS']['REGEXP_PATH']))
             if not regexp_path.exists():
                 report_has_errors = True
                 raise RMc.RM_Py_Exception(

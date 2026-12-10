@@ -335,30 +335,31 @@ REUSE_LIB_APPENDIX_RMNOCASE_DLL
 APPENDIX  RMNOCASE_surrogate.dll
 
 The RMNOCASE_PATH key in the config file specifies the path to the SQLite 
-extension dll file that provides the RMNOCASE collation used by many RM tables
+extension file that provides the RMNOCASE collation used by many RM tables
 and indexes.
 
-This software distribution file includes RMNOCASE_surrogate.dll
-The RMNOCASE_surrogate.dll was originally released at this web location:
-https://github.com/RichardOtter/RMNOCASE_surrogate/releases/latest
+This software distribution file includes RMNOCASE_surrogate.dll.
+If you need the MacOS or Linux version, download them from this URL:
 
-I recently created it with the help of Copilot AI with the goal of matching the
-functionality of RMNOCASE. No one outside of RootsMagic Inc knows exactly how
-their RMNOCASE works, but anyone can test what it does and make a matching
-function. For Unicode character sorting, there are about 150,000 characters. The
-process used to create RMNOCASE_surrogate used all of those characters.
-RMNOCASE_surrogate is not proven to be the same as RMNOCASE, but for my data any
-differences have not triggered the index mis-match problem seen with previous
-attempts to create an RMNOCASE substitute collation.
+https://github.com/RichardOtter/RMNOCASE_surrogate/releases/tag/v0.2.0
 
-Using RMNOCASE_surrogate.dll has not required reindexing in my testing. This is
-confirmed by running the Integrity check tool in RootsMagic after opening an
-updated database.
+In my hands, using RMNOCASE_surrogate.dll has not required reindexing after
+opening a database in RM after extensive updating of RMNOCASE indexed columns.
+This is confirmed by running the Integrity check tool after opening an updated
+database.
 
-A conservative approach is to recommend that when a changed file is opened in
-RootsMagic, the user should run the database tool "Integrity check". If there is
-anything listed besides "Integrity check results: ok", then run the Rebuild
-indexes tool.
+A conservative approach to using this extension is to recommend that when it is
+loaded to update RMNOCASE indexed columns, the user should run the RM
+database tool "Integrity check" when the file is opened in RootsMagic.
+If integrity check returns anything besides "ok", run the RM rebuild indexes
+tool.
+
+The Windows and Linux versions have been tested, the MacOS version has not.
+
+MD4                                 size            name
+8a9c4734a61ca0b6df1ba3af9a8970a0	446,464 bytes	RMNOCASE_surrogate.dll
+65090bd799ccda9c3d67895923977ae4	351,776 bytes	RMNOCASE_surrogate.so
+82755e52a431d9c9ce7070a6eb507b2a	707,744 bytes	RMNOCASE_surrogate.dylib
 
 
 =========================================================================DIV80==
@@ -479,6 +480,10 @@ The 3 keys, DB_PATH, REPORT_FILE_PATH, and REPORT_FILE_DISPLAY_APP are all
 in the [FILE_PATHS] section. The UPPER_CASE key is in the OPTIONS section.
 The second line is a comment.
 
+The value part, the right side of the '=' character, may be enclosed in single
+or double quotes.
+
+
 =========================================================================DIV80==
 REUSE_LIB_APPENDIX_CONFIG_STD_KEYS
 =========-
@@ -498,6 +503,7 @@ Leading an trailing white space is ignored.
 These examples show some of the ways that the path can be specified.
 DB_PATH     =  TEST.rmtree
             =  my TEST database.rmtree
+            = 'my TEST database.rmtree'
             =  my database folder\TEST.rmtree
             =  ..\..\TEST.rmtree
             =  Y:\weird drive\TEST.rmtree
@@ -536,6 +542,9 @@ There must be one or more blank lines at the end of a value separating it
 from the next key or section marker or comment.
 
 !! Comment lines are not allowed within a multi-line value. !!
+
+Either the entire value or any individual line may be quoted.
+
 
 Examples-
 

@@ -218,6 +218,9 @@ Always leave this off for the first run.
 With this set to off, no changes will be made to the database, but the report
 will show exactly what your filter selections have done.
 
+The report's Operating Mode section identifies the selected template mode,
+including the configured custom template when applicable.
+
 It will also list the default template for all source templates encountered, along with
 any Citation Name Template defined for that source template. This section of text will be 
 very helpful when writing your own templates as it gives the names of all the citation 
@@ -246,6 +249,8 @@ This is the option most likely to be routinely used.
 CUSTOM_TEMPLATE may be set to a text string.
 Probably only useful when using a pre-RM V12 database.
 This is only considered when TEMPLATE_FROM_SOURCE_TEMPLATE is off.
+When both template options are off, CUSTOM_TEMPLATE must be present and
+nonblank; otherwise the utility reports an error without changing citation names.
 Since only a single template can be specified in the config file, this
 should be used only when the filtering generates a list of citations all
 based on one source template.
@@ -323,9 +328,6 @@ TODO
 
 *  ?? what would you find useful?
 Possible additions- 
-This utility could use something similar to RM's sentance lanuage to interpret
-a citation template. 
-Could add conditionals <>
 Could take a date and change its format to ISO8??  (YYYY-MM-DD) so they would
 properly sort
 Could do a substring function, say only use the first 10 chars of a data field.

@@ -1,4 +1,3 @@
-import configparser
 import os
 import sys
 from pathlib import Path
@@ -64,20 +63,35 @@ def q_str(in_str):
 def get_bool_option(config, section_name, option_name, default=False):
 
     try:
-        return config[section_name].getboolean(option_name)
-    except (configparser.Error, KeyError, ValueError):
+        value = config[section_name][option_name]
+    except KeyError:
         return default
+    value = get_unquoted_value(value) if value is not None else ""
+    try:
+        return config.BOOLEAN_STATES[value.lower()]
+    except KeyError as exc:
+        raise RM_Py_Exception(
+            f"ERROR: [{section_name}] {option_name} must be a boolean "
+            f"(on/off, yes/no, true/false, or 1/0); got {value!r}.") from exc
 
 
 # ===================================================DIV60==
-def get_unquoted_value(value):
-    """Remove surrounding quotes if present, preserving internal spaces."""
-    value = value.strip()
-    if len(value) >= 2 and value[0] == '"' and value[-1] == '"':
-        return value[1:-1]
-    if len(value) >= 2 and value[0] == "'" and value[-1] == "'":
-        return value[1:-1]
-    return value
+def get_unquoted_value(value, *, preserve_unquoted=False):
+    """Remove matching quotes around a value or its individual lines."""
+    stripped = value.strip()
+    if "\n" in stripped:
+        first_line = stripped.split("\n", 1)[0].strip()
+        first_line_quoted = (len(first_line) >= 2 and first_line[0] in "\"'"
+                             and first_line[-1] == first_line[0])
+        if (not first_line_quoted and stripped[0] in "\"'"
+                and stripped[-1] == stripped[0]):
+            return stripped[1:-1]
+        lines = value.split("\n") if preserve_unquoted else stripped.split("\n")
+        return "\n".join(get_unquoted_value(line, preserve_unquoted=preserve_unquoted)
+                         for line in lines)
+    if len(stripped) >= 2 and stripped[0] in "\"'" and stripped[-1] == stripped[0]:
+        return stripped[1:-1]
+    return value if preserve_unquoted else stripped
 
 
 # ===================================================DIV60==

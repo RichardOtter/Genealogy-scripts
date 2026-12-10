@@ -1,30 +1,159 @@
 """
-Sentence Template Language Processor
+Name Template Language Processor
 
-A template language for genealogy citations that supports:
-- Field substitution with capitalization options
+A template language for citation and source names that supports:
+
+Standard RM language:
+- Field substitution with case-insensitive capitalization
+- Field formats- text-  :NoCaps, :Upper, :Lower, :Caps, :Proper
+- Field formats- date- :Year
 - Formatting codes (HTML-like markup)
 - Simple and value switches with conditional logic
 - Nested switches
 - Escape characters for literal output
+
+Additional features
+- Field formats- date- :Short, :ISO
+
+Date formatting uses the first date, retains uncertainty words, and omits
+structure words. Missing internal components use question marks; trailing
+missing components are omitted. ISO puts the uncertainty word after the date.
+For quarter dates, ISO uses the quarter-ending month without a day.
+Unparsable date text is left unchanged.
 """
 
 import re
+from calendar import monthrange
 from typing import Dict, Tuple, Optional
 
+from . import RMDate
 
-class TemplateProcessingError(Exception):
+
+def _format_date(value: str, option: str) -> str:
+    """Format a recognizable English or ISO date, preserving unparseable text."""
+    confidence = RMDate.RMdate_confidence()
+    confidence_words = {
+        confidence.get_str(code, style).strip()
+        for code in RMDate.ConfidenceCode
+        for style in (RMDate.Format.SHORT, RMDate.Format.LONG)
+    } - {""}
+    structure = RMDate.RMdate_structure()
+    structure_words = {
+        structure.get_str_1(code, style).strip()
+        for code in RMDate.StructCode
+        for style in (RMDate.Format.SHORT, RMDate.Format.LONG)
+    } - {""}
+    text = value.strip()
+    uncertainty = ""
+    for words, keep in ((confidence_words, True), (structure_words, False),
+                        (confidence_words, True)):
+        first, separator, rest = text.partition(" ")
+        if separator and first.casefold() in words:
+            if keep:
+                uncertainty = first + " "
+            text = rest.lstrip()
+
+    text = re.split(r'\s+(?:and|or|to)\s+|\s*[\u2013\u2014]\s*|\s+-\s+|'
+                    r'(?<=\d)-(?=\d{4}(?:\b|$))',
+                    text, maxsplit=1, flags=re.IGNORECASE)[0].strip()
+    date_text, separator, last = text.rpartition(" ")
+    if not uncertainty and separator and last.casefold() in confidence_words:
+        uncertainty = last + " "
+        text = date_text.rstrip()
+    bc = bool(re.search(r'\s+BC$', text, flags=re.IGNORECASE))
+    if bc:
+        text = text[:-3].strip()
+
+    months = {
+        RMDate.NumToMonthStr(number, style).casefold(): number
+        for number in range(1, 13)
+        for style in (RMDate.Format.SHORT, RMDate.Format.LONG)
+    }
+    months["sept"] = 9
+    year = month = day = None
+    numeric = re.fullmatch(
+        r'(\d{1,4}|\?{4})(?:-(\d{2}|\?{2})(?:-(\d{2}|\?{2}))?)?', text)
+    quarter = re.fullmatch(
+        r'([A-Za-z]+)\s+(?:quarter|qtr)(?:\s+(\d{1,4}|\?{4}))?',
+        text, flags=re.IGNORECASE)
+    english = re.fullmatch(
+        r'(?:(\d{1,2})\s+)?([A-Za-z]+|\?{3})(?:\s+(\d{1,4}|\?{4}))?',
+        text)
+    american = re.fullmatch(
+        r'([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{1,4})', text)
+
+    if quarter:
+        if option == "short":
+            return value
+        month_text, year_text = quarter.groups()
+        month = months.get(month_text.casefold())
+        if month not in (3, 6, 9, 12):
+            return value
+        year = int(year_text) if year_text and year_text.isdecimal() else None
+    elif numeric:
+        year_text, month_text, day_text = numeric.groups()
+        year = int(year_text) if year_text.isdecimal() else None
+        month = int(month_text) if month_text and month_text.isdecimal() else None
+        day = int(day_text) if day_text and day_text.isdecimal() else None
+    elif american:
+        month_text, day_text, year_text = american.groups()
+        month = months.get(month_text.casefold())
+        if month is None:
+            return value
+        day, year = int(day_text), int(year_text)
+    elif english:
+        day_text, month_text, year_text = english.groups()
+        month = months.get(month_text.casefold())
+        if month is None and month_text != '???':
+            return value
+        day = int(day_text) if day_text else None
+        year = int(year_text) if year_text and year_text.isdecimal() else None
+    else:
+        return value
+
+    if ((year is None and month is None and day is None)
+            or (year is not None and not 1 <= year <= 9999)
+            or (month is not None and not 1 <= month <= 12)
+            or (day is not None and not 1 <= day <= 31)
+            or (day is not None and month is not None
+                and day > monthrange(year or 2000, month)[1])):
+        return value
+
+    suffix = " BC" if bc else ""
+    if option == "year":
+        return uncertainty + (f"{year:04d}" if year is not None else "????") + suffix
+    if option == "iso":
+        parts = [f"{year:04d}" if year is not None else "????"]
+        if month is not None or day is not None:
+            parts.append(f"{month:02d}" if month is not None else "??")
+        if day is not None:
+            parts.append(f"{day:02d}")
+        return "-".join(parts) + suffix + (" " + uncertainty.strip() if uncertainty else "")
+
+    parts = []
+    if day is not None:
+        parts.append(str(day))
+    if month is not None:
+        parts.append(RMDate.NumToMonthStr(month, RMDate.Format.SHORT))
+    elif day is not None:
+        parts.append("???")
+    if year is not None:
+        parts.append(str(year))
+    return uncertainty + " ".join(parts) + suffix
+
+
+class NameTemplateProcessingError(Exception):
     """Raised when template processing fails."""
     pass
 
 
-class TemplateProcessor:
+class NameTemplateProcessor:
     """
     Processes genealogy citation templates.
     """
     
-    def __init__(self, template: Optional[str], field_data: Dict[str, Tuple[str, str]], 
-                 flags: Optional[Dict[str, str]] = None):
+    def __init__(self, template: Optional[str], field_data: Dict[str, Tuple[str, Optional[str]]],
+                 flags: Optional[Dict[str, str]] = None, *, allow_empty_field_data: bool = False):
         """
         Initialize the template processor.
         
@@ -32,12 +161,13 @@ class TemplateProcessor:
             template: The template string (None or empty uses default template)
             field_data: Dict mapping field names to (data_type, value) tuples
             flags: Dict mapping flag names to values (None treated as empty)
+            allow_empty_field_data: Allow templates whose schema has no fields.
             
         Raises:
-            TemplateProcessingError: If field_data is empty (must contain schema fields)
+            NameTemplateProcessingError: If field_data is empty and not explicitly allowed.
         """
-        if not field_data:
-            raise TemplateProcessingError(
+        if not field_data and not allow_empty_field_data:
+            raise NameTemplateProcessingError(
                 "field_data cannot be empty. It must contain all fields from the template schema, "
                 "even if some values are None (missing from citation)."
             )
@@ -45,6 +175,7 @@ class TemplateProcessor:
         self.template = template if template else None
         self.field_data = field_data
         self.flags = flags or {}
+        self.missing_fields = set()
         
         # Normalize field names to lowercase for case-insensitive lookup
         self.field_data_normalized = {
@@ -54,13 +185,21 @@ class TemplateProcessor:
     
     def process(self) -> str:
         """
-        Process the template and return the result.
+        Process the template and return the result. missing_fields contains field
+        names whose missing values were substituted during the latest call.
         """
+        self.missing_fields.clear()
         if not self.template:
             return self._get_default_template()
         
         result = self._process_template(self.template)
         return result
+
+    def has_field_references(self) -> bool:
+        """Return whether the template contains an unescaped field reference."""
+        text = self._protect_formatting_tags(self.template or "")
+        text = self._protect_escapes(text)
+        return bool(re.search(r'\[([^\[\]]+)\]', text))
     
     def _get_default_template(self) -> str:
         """Generate the default template from field data."""
@@ -71,6 +210,7 @@ class TemplateProcessor:
                 values.append(value)
             elif value is None:
                 # None value: use placeholder [FieldName]
+                self.missing_fields.add(name)
                 values.append(f"[{name}]")
             else:
                 # Empty string: use empty string (preserves separator)
@@ -367,6 +507,7 @@ class TemplateProcessor:
             # Check if field exists in data
             if not self._field_exists(field_name):
                 # Missing field - output [FieldName]
+                self.missing_fields.add(field_name)
                 return f"[{field_spec}]"
             
             # Field exists, process it (may be empty)
@@ -396,6 +537,7 @@ class TemplateProcessor:
         
         # If field value is None, return placeholder
         if is_none:
+            self.missing_fields.add(field_name)
             return f"[{field_name}]"
         
         # If field value is empty string, return empty string (not None)
@@ -403,9 +545,12 @@ class TemplateProcessor:
             return ""
         
         # Apply options
+        field_type, _ = self.field_data_normalized[field_name.casefold()]
         for option in options:
             option_lower = option.casefold()
-            if option_lower == "nocaps":
+            if option_lower in ("short", "iso", "year") and field_type.casefold() == "date":
+                value = _format_date(value, option_lower)
+            elif option_lower == "nocaps":
                 pass  # Default
             elif option_lower == "upper":
                 value = value.upper()
@@ -446,8 +591,8 @@ class TemplateProcessor:
         return text
 
 
-def process_template(template: Optional[str], 
-                    field_data: Dict[str, Tuple[str, str]], 
+def process_name_template(template: Optional[str], 
+                    field_data: Dict[str, Tuple[str, Optional[str]]],
                     flags: Optional[Dict[str, str]] = None) -> str:
     """
     Process a genealogy citation template.
@@ -462,7 +607,7 @@ def process_template(template: Optional[str],
         Processed template string
     """
     try:
-        processor = TemplateProcessor(template, field_data, flags)
+        processor = NameTemplateProcessor(template, field_data, flags)
         return processor.process()
     except Exception as exc:
-        raise TemplateProcessingError(f"Template processing error: {exc}") from exc
+        raise NameTemplateProcessingError(f"Template processing error: {exc}") from exc

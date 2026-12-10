@@ -3,8 +3,9 @@ Check alignment of test names and docstrings
 """
 import re
 import sys
+from pathlib import Path
 
-test_file = "test_sentence_template_processor.py"
+test_file = Path(__file__).resolve().parent / "test_name_template_processor.py"
 
 with open(test_file, 'r') as f:
     content = f.read()

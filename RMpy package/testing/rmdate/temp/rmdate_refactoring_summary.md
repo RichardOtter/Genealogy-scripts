@@ -205,14 +205,14 @@ python -m unittest test_rmdate -v > results.txt 2>&1
 | Assertions | Manual comparisons | unittest.assertEqual |
 | Exception handling | Broad catches | Specific/stack traces |
 | CI/CD integration | None | Full support |
-| Consistency | Different style | Matches test_sentence_template_processor.py |
+| Consistency | Different style | Matches test_name_template_processor.py |
 | Maintainability | Low | High |
 | Debuggability | File inspection | Standard logging + subtests |
 
 ## Naming Consistency
 
 Now aligns with the naming convention used for other test files in RMpy:
-- `test_sentence_template_processor.py` (existing)
+- `test_name_template_processor.py` (existing)
 - `test_rmdate.py` (newly refactored)
 
 Both now follow PEP 8 test file naming: `test_<module_name>.py`

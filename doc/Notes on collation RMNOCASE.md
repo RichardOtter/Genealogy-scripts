@@ -26,9 +26,8 @@ RMNOCASE is the name of a custom collation used by the RM schema to do Unicode c
 
 Collations specified in the table declaration are the default collations for any index created using that column and are also the default collations used for the operators =, <, >, <=, >=, !=, IS, and IS NOT.
 
-
 RMNOCASE is designed to sort upper and lower case names together (not tested by me) like SQLite's builtin NOCASE collation.
-NOCASE does this for the 26 letters of the latin alphabet (ASCII), but not for accented characters or characters with diacritical marks found, for example, in many European languages.
+NOCASE does this for the 26 letters of the Latin alphabet (ASCII), but not for accented characters or characters with diacritical marks found, for example, in many European languages.
 
 RMNOCASE is not part of SQLite. It's a piece of software created by RM Inc. that functions as a SQLite extension. That software is proprietary and its specification has not be made public.
 
@@ -38,17 +37,7 @@ Various substitute RMNOCASE collations have been created.  See below.
 
 While operating on a database with RootsMagic alone, there is no problem. The authentic RMNOCASE collation is always used.
 
-When working on a RootsMagic database externally, there can be issues if precautions are not take. This is because the authentic RMNOCASE collation function is not available outside the RM app and a substitute RMNOCASE must be used instead, especially if data is updated.
-
-If names contain only the 26 Latin characters, it would seem that there should not be a problem because the fake and authentic RMNOCASE should produce the same results. NOT TESTED
-
-Indexes contain data that can be easily reconstructed by the SQLite command "reindex". 
-
-When a database is created in RM, it has a several indexes created with the authentic RMNOCASE.
-
-TODO
-
- and one operates on the data indexed using the substitute RMNOCASE and an index using RMNOCASE collation is used, bad things may happen, especially if an index is updated.
+When working on a RootsMagic database externally, there can be issues if precautions are not take. This is because the authentic RMNOCASE collation function is not available outside the RM app and a substitute RMNOCASE must be used instead, especially if data indexed by RMNOCASE is updated.
 
 ## Workarounds
 
@@ -71,11 +60,8 @@ This can be easily done by dumping the database, change RMNOCASE => NOCASE in th
 No problems seems after brief testing in RM.
 
 Another idea-\
-Reverse engineer the real RMNOCASE collation and write an extension that implements it exactly.
-
-This has been started, MANY characters now compare the same as in the real RMNOCASE.
-https://github.com/RichardOtter/RMNOCASE_surrogate/
-
+Reverse engineer the real RMNOCASE collation and write an extension that sorts data exactly the same.
+DONE
 
 Another idea-\
 Determine whether the RMNOCASE code used inside RM can\\could be extracted from the RootsMagic.exe file and then used as an extension by external apps. It is probably loaded at runtime as a dll so it make be extracted to a temp folder.
@@ -84,16 +70,21 @@ Determine whether the RMNOCASE code used inside RM can\\could be extracted from 
 
 A key point is that the substitute RMNOCASE collations and the proprietary code found inside RootsMagic do not necessarily function identically.
 
-The RMNOCASE implemented by RM INC on Windows and MacOS versions of TM 10 and 11 did not even function identically. see below
+The RMNOCASE implemented by RM INC on Windows and MacOS versions of RM v10 and v11 did not even function identically.
 
 ### RMNOCASE_surrogate.dll
 
-A new attempt, November 2026, to create a substitute for RootsMagic's RMNOCASE as a loadable SQLite extension
+A new project, December 2026, to create a substitute for RootsMagic's RMNOCASE as a loadable SQLite extension
 is located in GitHub.com in the repo-
 https://github.com/RichardOtter/RMNOCASE_surrogate
 
+It is the result of reverse engineering RM's RMNOCASE. All Unicode 17 characters compare the same as in the real RMNOCASE using this extension.
+
+ It hasn't be proven to behave exactly the same for all complex writing scripts (Arabic, private characters), but none of my data has created an inconsistent index after updating using this extension.
 
 ### unifuzz64.dll
+
+This extension provides a collation names RMNOCASE, but its sort order is different than RM's. My database usually needs reindexing after updating RMNOCASE collated columns.
 
 direct download:\
 https://sqlitetoolsforrootsmagic.com/wp-content/uploads/2018/05/unifuzz64.dll
@@ -116,12 +107,12 @@ The SQLiteToolsforRootsMagic website has been around for many years and is run b
 
   Operating on a database opened in RootsMagic and an external tool simultaneously.
 
-Every time you plan to add, remove, or modify data in a column sorted by RMNOCASE, you must run the command to reindex first.
+Every time you plan to add, remove, or modify data in a column sorted by RMNOCASE, you must run the command to reindex first./
 
-reindex RMNOCASE
+reindex RMNOCASE/
 
-Then all of your modification will work fine. But then, when you open your file in RM, the very first thing to do is the RM Rebuild indexes tool. After that, you'll be ok
-I always confirm by running check file integrity after the build index.
+Then all of your modification will work fine. But then, when you open your file in RM, the very first thing to do is the RM Rebuild indexes tool. After that, the database will be in a consistent state.
+Running check file integrity after the build index command confirms this.
 
 
 When opening RootsMagic after having had the database reindexed using a fake RMNOCASE-
@@ -132,12 +123,6 @@ Perhaps meta data is saved to ConfigTable ?
 Perhaps Web Hints will be searched for ?
 
 Are those problems- or ignorable with regard to the RMNOCASE issue?
-
-## An interesting issue
-
-The RMNOCASE collation function used within the RM app for Windows and MacOS seems to use an OS native call because the collations on Win and MacOS are not identical. This can be seen when moving a RM file between platforms; integrity check shows errors until a reindex is done.
-
-Note that even an empty database created on MacOS will fail integrity check when done on a Windows OS machine due to missing entries in the idxSourceTemplateName index. It is not clear which characters sort differently on Win and MacOS.
 
 ## References
 
