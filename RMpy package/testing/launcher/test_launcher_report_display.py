@@ -28,6 +28,87 @@ class BooleanOptionTests(unittest.TestCase):
             config, 'OPTIONS', 'MISSING', default=True))
 
 
+class ReportFileTimeTests(unittest.TestCase):
+    def test_report_path_and_viewer_follow_timestamp_option(self):
+        for value, name, expected_name in (
+            (None, 'report.txt', 'report.txt'),
+            ('off', 'report.txt', 'report.txt'),
+            ('"on"', 'report.txt', 'report_2026-12-10_080719.txt'),
+            ('on', 'report', 'report_2026-12-10_080719'),
+            ('on', 'report.data.txt', 'report.data_2026-12-10_080719.txt'),
+        ):
+            with self.subTest(value=value, name=name), tempfile.TemporaryDirectory() as temp_dir:
+                directory = Path(temp_dir)
+                report_path = directory / name
+                report_path.write_text('old report', encoding='utf-8')
+                expected_path = directory / expected_name
+                app = directory / 'notepad.exe'
+                app.touch()
+                database = directory / 'database.sqlite'
+                sqlite3.connect(database).close()
+                config = configparser.ConfigParser(interpolation=None)
+                config['FILE_PATHS'] = {
+                    'DB_PATH': str(database),
+                    'REPORT_FILE_PATH': f'"{report_path}"',
+                    'REPORT_FILE_DISPLAY_APP': str(app),
+                }
+                if value is not None:
+                    config['FILE_PATHS']['REPORT_FILENAME_TIMESTAMP'] = value
+                config_path = directory / 'config.ini'
+                with config_path.open('w', encoding='utf-8') as config_file:
+                    config.write(config_file)
+                utility_info = {
+                    'script_path': directory,
+                    'config_file_name': str(config_path),
+                    'utility_name': 'Test',
+                    'utility_version': '1',
+                    'run_features_function': lambda config, db, report: report.write('new report'),
+                    'allow_db_changes': False,
+                    'RMNOCASE_required': False,
+                    'RMNOCASE_optional': False,
+                    'RegExp_required': False,
+                    'RegExp_optional': False,
+                }
+                original_directory = os.getcwd()
+                try:
+                    with patch.object(sys, 'argv', ['test']), \
+                            patch.object(launcher.subprocess, 'Popen') as popen, \
+                            patch.object(launcher.RMc, 'time_stamp_now',
+                                         return_value='2026-12-10_080719') as timestamp:
+                        self.assertEqual(0, launcher.launcher(utility_info))
+                    self.assertIn('new report', expected_path.read_text(encoding='utf-8'))
+                    popen.assert_called_once_with([app, str(expected_path)])
+                    if value and 'on' in value:
+                        self.assertEqual('old report', report_path.read_text(encoding='utf-8'))
+                        timestamp.assert_any_call('file')
+                    else:
+                        self.assertNotIn(unittest.mock.call('file'), timestamp.call_args_list)
+                finally:
+                    os.chdir(original_directory)
+
+    def test_invalid_option_reports_error_before_creating_report(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            directory = Path(temp_dir)
+            report_path = directory / 'report.txt'
+            config_path = directory / 'config.ini'
+            config_path.write_text(
+                f'[FILE_PATHS]\nREPORT_FILE_PATH = {report_path}\n'
+                'REPORT_FILENAME_TIMESTAMP = sometimes\n', encoding='utf-8')
+            original_directory = os.getcwd()
+            try:
+                with patch.object(sys, 'argv', ['test']), \
+                        patch.object(launcher.RMc, 'pause_with_message') as pause:
+                    result = launcher.launcher({
+                        'script_path': directory,
+                        'config_file_name': str(config_path),
+                    })
+                self.assertEqual(1, result)
+                self.assertIn('REPORT_FILENAME_TIMESTAMP', str(pause.call_args.args[0]))
+                self.assertFalse(report_path.exists())
+            finally:
+                os.chdir(original_directory)
+
+
 class ReportDisplayTests(unittest.TestCase):
     def run_launcher(self, app_name, quoting=None, extensions=False, multiline=True):
         with tempfile.TemporaryDirectory() as temp_dir:

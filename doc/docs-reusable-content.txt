@@ -464,21 +464,21 @@ the human user read and understand the file. They are ignored by the utility
 software. Comments may appear almost anywhere in the config file, except within
 a multi-line value.
 
-For an example, here is a section containing 3 key-values used by all of the
+For an example, here is a section containing standard file settings used by the
 RM utilities:
 
 [FILE_PATHS]
 # this is the test database
 DB_PATH         = TEST.rmtree
 REPORT_FILE_PATH  = ..\Report_utilName.txt
+REPORT_FILENAME_TIMESTAMP  = off
 REPORT_FILE_DISPLAY_APP  = C:\Windows\system32\Notepad.exe
 
 [OPTIONS]
 UPPER_CASE = on
 
-The 3 keys, DB_PATH, REPORT_FILE_PATH, and REPORT_FILE_DISPLAY_APP are all
-in the [FILE_PATHS] section. The UPPER_CASE key is in the OPTIONS section.
-The second line is a comment.
+The file settings are in the [FILE_PATHS] section. The UPPER_CASE key is in
+the OPTIONS section. The second line is a comment.
 
 The value part, the right side of the '=' character, may be enclosed in single
 or double quotes.
@@ -487,8 +487,8 @@ or double quotes.
 =========================================================================DIV80==
 REUSE_LIB_APPENDIX_CONFIG_STD_KEYS
 =========-
-Keys used by all of the utilities.
-DB_PATH, REPORT_FILE_PATH, REPORT_FILE_DISPLAY_APP
+Standard file settings:
+DB_PATH, REPORT_FILE_PATH, REPORT_FILENAME_TIMESTAMP, REPORT_FILE_DISPLAY_APP
 
 See "APPENDIX  Config file: location, contents and editing" for more general
 editing information.
@@ -512,9 +512,15 @@ REPORT_FILE_PATH
 
 The name and path to the report file generated for each run.
 This path must be writeable.
-An existing file will be overwritten.
+An existing file at the resulting path will be overwritten.
 
 Same rules and examples as for DB_PATH, above.
+
+REPORT_FILENAME_TIMESTAMP = off
+
+Set to on to append a timestamp before the report file extension, for example
+Report_utilName_2026-12-10_080719.txt. If off or omitted, the report file path
+is used unchanged. Runs within the same second can overwrite the same file.
 
 
 REPORT_FILE_DISPLAY_APP  = C:\Windows\System32\notepad.exe

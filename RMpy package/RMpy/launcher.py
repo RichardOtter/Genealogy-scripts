@@ -66,6 +66,11 @@ def launcher(utility_info):
             raise RMc.RM_Py_Exception(
                 F"\n\nERROR: REPORT_FILE_PATH must be specified in the"
                 F" {config_file_path}\n\n")
+        if RMc.get_bool_option(config, 'FILE_PATHS', 'REPORT_FILENAME_TIMESTAMP'):
+            report_file_path = Path(report_path)
+            report_path = str(report_file_path.with_name(
+                f"{report_file_path.stem}_{RMc.time_stamp_now('file')}"
+                f"{report_file_path.suffix}"))
         try:
             # Use UTF-8 encoding for the report file. Test for write-ability
             open(report_path,  mode='w', encoding='utf-8')
