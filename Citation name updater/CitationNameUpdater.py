@@ -405,7 +405,7 @@ def run_update_citation_name(config, db_connection, report_file):
                 f"Found {regular_count} source template(s) (and 1 free form type)\n")
         else:
             report_file.write(f"Found {len(template_data)} source template(s)\n")
-    for template_id in sorted(template_data.keys()):
+    for template_id in sorted(template_data, key=lambda tid: (template_data[tid][0].casefold(), tid)):
         template_name, _, default_template, citation_name_template = template_data[template_id]
         if template_id == 0:
             citation_name_display = "(not applicable)"
@@ -462,7 +462,8 @@ def run_update_citation_name(config, db_connection, report_file):
     if template_from_source_template:
         blank_templates = [
             (template_id, name)
-            for template_id, (name, _, _, citation_name) in sorted(template_data.items())
+            for template_id, (name, _, _, citation_name) in sorted(
+                template_data.items(), key=lambda item: (item[1][0].casefold(), item[0]))
             if template_id != 0 and (not citation_name or not citation_name.strip())
         ]
         if blank_templates:
@@ -521,27 +522,28 @@ def run_update_citation_name(config, db_connection, report_file):
             "UNRESOLVED DATA FIELDS (Cannot be substituted in citation names)\n\n"
             )
 
-        # Group by template, then by source, then collect unique fields
+        # Group by template, then by source, then field -> citation IDs
         by_template = {}
         for unresolved in unresolved_fields.values():
             template_name = unresolved['template_name']
             source_name = unresolved['source_name']
             field_name = unresolved['field_name']
             
-            if template_name not in by_template:
-                by_template[template_name] = {}
-            if source_name not in by_template[template_name]:
-                by_template[template_name][source_name] = set()
-            by_template[template_name][source_name].add(field_name)
+            by_template.setdefault(template_name, {}).setdefault(
+                source_name, {}).setdefault(field_name, set()).update(
+                    unresolved['citation_ids'])
 
         for template_name in sorted(by_template.keys()):
             report_file.write(f"Source Template: {template_name}\n")
             for source_name in sorted(by_template[template_name].keys()):
-                field_names = sorted(by_template[template_name][source_name])
-                field_list = ", ".join(f"[{name}]" for name in field_names)
+                fields = by_template[template_name][source_name]
                 report_file.write(
-                    f"  Source: {source_name} - {len(field_names)} unresolved field(s)\n"
-                    f"    {field_list}\n")
+                    f"  Source: {source_name} - {len(fields)} unresolved field(s)\n")
+                for field_name in sorted(fields):
+                    citation_ids = ", ".join(str(cid) for cid in sorted(fields[field_name]))
+                    report_file.write(
+                        f"    [{field_name}] in {len(fields[field_name])} citation(s): "
+                        f"{citation_ids}\n")
             report_file.write("\n")
     else:
         report_file.write(

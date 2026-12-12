@@ -328,7 +328,8 @@ class DefaultCitationNameTests(unittest.TestCase):
             'JOHN DOE fallback [Missing] [Unknown:lower] [literal] no date',
             self.connection.execute('SELECT CitationName FROM CitationTable').fetchone()[0])
         summary = report.split('UNRESOLVED DATA FIELDS')[1]
-        self.assertIn('[Missing], [Unknown]', summary)
+        self.assertIn('[Missing] in 1 citation(s): 1', summary)
+        self.assertIn('[Unknown] in 1 citation(s): 1', summary)
         self.assertNotIn('[Page]', summary)
         self.assertNotIn('[Date]', summary)
         self.assertNotIn('[literal]', summary)
