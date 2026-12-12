@@ -29,6 +29,17 @@ Option  Field Type  Description
 :Lower    Any    Changes to lower case, e.g. "john doe"
 :Caps     Any    Capitalizes the first letter and makes no changes to subsequent letters, e.g. "John doe"
 :Proper   Any    Forces "proper" capitalization, e.g. "John Doe"
+:Reverse  Name   Swaps "John Doe" to "Doe, John", or "Doe, John" to "John Doe"
+
+Surnames with several words
+In a Name field value, a surname made of several words may be marked by enclosing it
+in slashes, e.g. "Johann /von Otter/". The slashes are never output; [Person] gives
+"Johann von Otter". With :Reverse, the marked text is kept together as the surname:
+"Johann /von Otter/" becomes "von Otter, Johann".
+Without slashes, :Reverse treats the last word as the surname, so "Johann von Otter"
+becomes "Otter, Johann von". If the name already has a comma (surname first), the text
+before the comma is the surname, so "von Otter, Johann" becomes "Johann von Otter"
+and no slashes are needed.
 
 
 Formatting codes

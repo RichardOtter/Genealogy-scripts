@@ -372,6 +372,32 @@ class TestCapitalizationOptions(unittest.TestCase):
         result = process_name_template("[Title:Proper]", self.field_data)
         self.assertEqual("President Of The Company", result)
     
+    def test_reverse_name(self):
+        """Test Reverse option swaps name order and only applies to Name fields."""
+        field_data = {
+            "Given": ("Name", "John Q. Doe"),
+            "Sur": ("Name", "Doe, John Q."),
+            "Single": ("Name", "Cher"),
+            "Title": ("Text", "Doe, John"),
+        }
+        self.assertEqual("Doe, John Q.", process_name_template("[Given:Reverse]", field_data))
+        self.assertEqual("John Q. Doe", process_name_template("[Sur:Reverse]", field_data))
+        self.assertEqual("Cher", process_name_template("[Single:Reverse]", field_data))
+        self.assertEqual("Doe, John", process_name_template("[Title:Reverse]", field_data))
+        self.assertEqual("DOE, JOHN Q.", process_name_template("[Given:Reverse:Upper]", field_data))
+
+    def test_marked_surname(self):
+        """A /multi word/ surname is output without slashes and kept whole by Reverse."""
+        field_data = {
+            "Marked": ("Name", "Johann /von Otter/"),
+            "Comma": ("Name", "/von Otter/, Johann"),
+            "Text": ("Text", "a /b/ c"),
+        }
+        self.assertEqual("Johann von Otter", process_name_template("[Marked]", field_data))
+        self.assertEqual("von Otter, Johann", process_name_template("[Marked:Reverse]", field_data))
+        self.assertEqual("Johann von Otter", process_name_template("[Comma:Reverse]", field_data))
+        self.assertEqual("a /b/ c", process_name_template("[Text]", field_data))
+
     def test_multiple_options(self):
         """Test multiple options applied in order."""
         # Upper followed by nothing else just gives uppercase

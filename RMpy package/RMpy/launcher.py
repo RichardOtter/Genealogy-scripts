@@ -73,7 +73,8 @@ def launcher(utility_info):
                 f"{report_file_path.suffix}"))
         try:
             # Use UTF-8 encoding for the report file. Test for write-ability
-            open(report_path,  mode='w', encoding='utf-8')
+            with open(report_path, mode='w', encoding='utf-8'):
+                pass
         except:
             raise RMc.RM_Py_Exception(
                 F"\n\nERROR: Cannot create the report file as specified:\n"

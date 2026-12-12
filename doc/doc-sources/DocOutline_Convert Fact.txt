@@ -53,6 +53,8 @@ ROLE
 The [SOURCE_FILTER] section contains the keys that specify
 which facts are to be changed.
 
+Leave these blank for now.
+
 DESC
 DATE
 
@@ -96,6 +98,7 @@ ROLE              = Spouse
 
 Note that the value can have embedded spaces.
 Space characters between the = and the value are ignored.
+The values can be enclosed in quotes, if desired.
 
 ===========-
 Fact Type name lists
@@ -163,21 +166,21 @@ FACTTYPE_NEW
 ===========-
 Limiting which Facts are changed
 
-There may be situations in which only a subset of facts should be changed to a
-new fact type. One can limit the facts by fields that describe them- 
-the Description and the Date-
+There may be special situations in which only a subset of facts should be
+changed to a new fact type. One can limit the facts by fields that describe
+them- the Description and the Date-
 
 Some examples-
 
 [SOURCE_FILTER]
 DESC              = New York
-DATE              = 1930
+DATE              = "1930"
 
 if you want to convert only facts whose descriptions start with the
 words "New York", then enter-
 
 [SOURCE_FILTER]
-DESC              = New York%
+DESC              = "New York%"
 DATE              =
 
 notice the trailing percent sign.
@@ -206,10 +209,40 @@ leave these fields blank-
 DESC              = 
 DATE              = 
 
+SOURCE_FILTER values may be quoted, if desired or necessary, as shown in some of
+the above examples.
+
 ===========-
 Complications handled by this utility
 
-The first complication comes with converting a Family fact to a Individual fact.
+Background: Every witness is assigned a role in RM when the fact is shared. Each
+fact type has its own set of roles. Many of the roles may have the same name,
+for instance "Witness" however they are still distinct and the sentence assigned
+to each of the roles in different fact types is probably different.
+
+*** FACTTYPE_NEW must have the witness role that is specified in the config file.
+
+Since a family type fact is "connected to 2 people", when converted to an
+individual fact, it will be connected to one person. The second person is
+converted to a witness of the fact. The ROLE parameter in the config file says
+what role that second person will assume.
+
+*** Facts of FACTTYPE_CURRENT have witnesses to be transferred.
+
+For example, if the original fact type, say "Census (fam)" has facts shared to
+witnesses using a role named "Daughter", and that fact type is to be converted
+to "Census", then the fact of type census will also need to have a role names
+"Daughter". That will allow all former Daughter witnesses to be transferred to
+the new facts maintaining the same/similar role. You may need to adjust the
+sentences templates. If the FACTTYPE_NEW dows not have all of the required
+roles, the report file will lists them.
+
+All of the roles that exist for the FACTTYPE_CURRENT don't need to be recreated
+fot the FACTTYPE_NEW, only the ones that are in use. The ConvertFact report will
+tell you which ones.
+
+
+*** Converting a Family fact to a Individual fact 
 
 A family fact is linked to a father-mother couple. If the father is know, then
 the new Individual fact will be linked to the father. If the mother is also
@@ -217,25 +250,8 @@ known, the mother will be added as a witness to the new Individual fact.
 Her role is specified in the config file as "ROLE =".
 
 If the father is not known then the new Individual fact will be linked to the
-mother. There is no new witness added, so the ROLE config file item is ignored.
-
-
-The second complication arises when the facts of FACTTYPE_CURRENT have witnesses.
-
-Background: Every witness is assigned a role in RM when the fact is shared.
-Each fact type has its own set of roles. Many of the roles have the same name,
-for instance "Witness" however they are still separate and the sentence assigned
-to each of the roles are probably different.
-
-If the original fact type, say Census (fam) had a role named "Spouse", and that
-fact type is to be converted to "Census", then the fact of type census will
-have the former witness transferred to it maintaining the former role, in this
-case "Spouse". If "Census" does not have already have a role named Spouse,
-the utility will complain and request that you create such a role for "Census"
-before the conversion can be completed.
-
-You don't have to recreate all of the roles that exist for the FACTTYPE_CURRENT,
-only the ones that are in use. The ConvertFact report will tell you which ones.
+mother. There is no new witness added, so the ROLE config file item is ignored
+for that particular fact conversion. 
 
 
 =========================================================================DIV80==

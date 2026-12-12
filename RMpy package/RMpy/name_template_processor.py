@@ -14,6 +14,13 @@ Standard RM language:
 
 Additional features
 - Field formats- date- :Short, :ISO
+- Field formats- name- :Reverse
+
+:Reverse turns "Given Surname" into "Surname, Given" and "Surname, Given"
+into "Given Surname". With no comma, the last word is the surname.
+
+In Name fields, a surname of several words may be marked as /surname1 surname2/.
+The slashes are never output, and :Reverse treats the marked text as the surname.
 
 Date formatting uses the first date, retains uncertainty words, and omits
 structure words. Missing internal components use question marks; trailing
@@ -27,6 +34,31 @@ from calendar import monthrange
 from typing import Dict, Tuple, Optional
 
 from . import RMDate
+
+
+_SURNAME_MARK_RE = re.compile(r"/([^/]*)/")
+
+
+def _strip_surname_marks(value: str) -> str:
+    return _SURNAME_MARK_RE.sub(r"\1", value)
+
+
+def _reverse_name(value: str) -> str:
+    """Swap name order. A surname marked as /surname1 surname2/ may contain
+    spaces; without a mark the last word is the surname."""
+    if "," in value:
+        surname, given = (part.strip() for part in value.split(",", 1))
+        return _strip_surname_marks(f"{given} {surname}".strip())
+    marked = _SURNAME_MARK_RE.search(value)
+    if marked:
+        surname = marked.group(1).strip()
+        given = (value[:marked.start()] + " " + value[marked.end():]).strip()
+        given = " ".join(given.split())
+        return f"{surname}, {given}" if given else surname
+    words = value.split()
+    if len(words) < 2:
+        return value
+    return f"{words[-1]}, {' '.join(words[:-1])}"
 
 
 def _format_date(value: str, option: str) -> str:
@@ -546,10 +578,13 @@ class NameTemplateProcessor:
         
         # Apply options
         field_type, _ = self.field_data_normalized[field_name.casefold()]
+        is_name = field_type.casefold() == "name"
         for option in options:
             option_lower = option.casefold()
             if option_lower in ("short", "iso", "year") and field_type.casefold() == "date":
                 value = _format_date(value, option_lower)
+            elif option_lower == "reverse" and is_name:
+                value = _reverse_name(value)
             elif option_lower == "nocaps":
                 pass  # Default
             elif option_lower == "upper":
@@ -563,6 +598,8 @@ class NameTemplateProcessor:
                 # Proper case
                 value = self._proper_case(value)
         
+        if is_name:
+            value = _strip_surname_marks(value)
         return value
     
     def _proper_case(self, text: str) -> str:
