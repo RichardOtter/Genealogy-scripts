@@ -1,6 +1,6 @@
 █_VARIABLES:
-UTILITY_NAME = Modify Citation List
-SCRIPT_NAME = ModifyCitationList.py
+UTILITY_NAME = Citation List Modifier
+SCRIPT_NAME = CitationListModifier.py
 DATABASE_VERSIONS = 8 and later
 RMNOCASE_REQUIRED = no
 REGEXP_OPTIONAL = no

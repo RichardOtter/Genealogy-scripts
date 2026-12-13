@@ -602,6 +602,26 @@ KEY_NAME =
   # item2
   item3
 
+
+=========================================================================DIV80==
+REUSE_LIB_APPENDIX_SENTENCE_TEMPLATE_LANGUAGE
+Appendix: Supported elements of the RM Sentence Template Language
+
+Standard RM language: (as in RM Help)
+- Field substitution with case-insensitive capitalization
+- Field formats- text-  :NoCaps, :Upper, :Lower, :Caps, :Proper
+- Field formats- date- :Year
+- Field formats- name- :Reverse
+- Multi-word surnames may be enclosed with / /. Output does not include //.
+- Simple and value switches with conditional logic
+- Nested switches
+- Escape characters for literal output
+- Formatting codes (HTML-like markup) passed thru to output
+
+Additional features: (only in this app)
+- Field formats- date- :Short, :ISO
+
+
 =========================================================================DIV80==
 REUSE_LIB_APPENDIX_CONFIG_MULTILINE_SQL
 =========-

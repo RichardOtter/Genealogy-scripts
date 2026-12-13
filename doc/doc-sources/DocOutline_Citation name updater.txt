@@ -125,6 +125,20 @@ Consider whether to use the TEST.rmtree database as your new research database.
 Notes
 
 ===========-
+CAUTION
+
+Some citation names may have been manually created as custom text; perhaps not
+even derived from the field data. This may be a common mistake done by novice RM
+users of older versions. (The author is guilty of this kind of error in data
+entry from long ago!) This practice goes against correct use of RootsMagic, but
+it may have happened.
+
+These citation names containing genealogical data not contained in the data
+fields will be overwritten if selected by the filters. So start by updating the
+citation names for a source that you have inspected to be sure no genealogical
+data will be lost when the citation names are programmatically updated.
+
+===========-
 The utility can operate in a Preview mode in which the database is not altered.
 Running the utility in this mode allows one to work on the filter options to
 determine the correct set of citation names to update.
@@ -133,8 +147,23 @@ It also displays, in the report, the default citation name template for each
 SourceTemplate under consideration. This default template lists all citation
 data fields and is of assistance when writing your own template.
 
+A list of template that do not have Citation name templates is also included.
+
+===========-
+Citation and Source name templates specified in in RM v12 Source Templates and
+in this app's CUSTOM_TEMPLATE parameter use a subset of RM's full Sentence
+Template Language, part of which is described in the RM Help system.
+
+For the features supported by this app,
+see below: Appendix: Supported elements of the RM Sentence Template Language
+
+
 ===========-
 How to configure the parameters-
+
+With MAKE_CHANGES = off, you can experiment with these settings without changing
+the database. Be sure you are getting the results you want before setting
+MAKE_CHANGES = on. (Of course you are using a copy of your real database...)
 
 [FILTER]
 SOURCE_TEMPLATE =
@@ -144,7 +173,7 @@ USE_REGEXP = off
 
 
 SOURCE_TEMPLATE
- Filter 1 lets you filter on the source template name.
+Filter 1 lets you filter on the source template name.
 
 If left blank (the default), no filtering is performed based on source 
 templates. Citations created from any source template will pass through to the
@@ -221,16 +250,16 @@ will show exactly what your filter selections have done.
 The report's Operating Mode section identifies the selected template mode,
 including the configured custom template when applicable.
 
-It will also list the default template for all source templates encountered, along with
-any Citation Name Template defined for that source template. This section of text will be 
-very helpful when writing your own templates as it gives the names of all the citation 
-data fields.
+It will also list the default template for all source templates encountered,
+along with any Citation Name Template defined for that source template. This
+section of text will be very helpful when writing your own templates as it gives
+the names of all the citation data fields.
 
 ALWAYS_USE_DEFAULT_TEMPLATE  on / off
-If on, then the default template derived from the citations name's source template
-is used to update the citations selected by the FILTER section parameters.
-It overrides the next two parameters, TEMPLATE_FROM_SOURCE_TEMPLATE and
-CUSTOM_TEMPLATE.
+If on, then the default template derived from the citations name's source
+template is used to update the citations selected by the FILTER section
+parameters. It overrides the next two parameters, TEMPLATE_FROM_SOURCE_TEMPLATE
+and CUSTOM_TEMPLATE.
 The default template was used in RM v11 and earlier. It is also used in RM v12
 when the citation name template in the source template is blank.
 
@@ -255,11 +284,6 @@ Since only a single template can be specified in the config file, this
 should be used only when the filtering generates a list of citations all
 based on one source template.
 
-===========-
-Caution
-Some citation names may have been previously created as custom text; perhaps
-not even derived from the field data. They will be overwritten if their
-citations have been selected by the filters.
 
 ===========-
 A list of data field names that could not be found (if any) will be printed at
@@ -315,6 +339,8 @@ Just mention that you are using "sqlean regexp".
 █_INCLUDE: REUSE_LIB_APPENDIX_PYTHON
 =========================================================================DIV80==
 █_INCLUDE: REUSE_LIB_APPENDIX_TROUBLE
+=========================================================================DIV80==
+█_INCLUDE: REUSE_LIB_APPENDIX_SENTENCE_TEMPLATE_LANGUAGE
 =========================================================================DIV80==
 █_INCLUDE: REUSE_LIB_APPENDIX_CONFIG_DETAILS
 █_INCLUDE: REUSE_LIB_APPENDIX_CONFIG_STD_KEYS
