@@ -64,15 +64,15 @@ COPY_DEFINITIONS = [
     },
     {
         "source": SOURCE_FOLDER / "Group from SQL" / "GroupFromSQL.py",
-        "name": "3 GroupFromSQL.py",
+        "name": "3  GroupFromSQL.py",
     },
     {
         "source": SOURCE_FOLDER / "Color from group" / "ColorFromGroup.py",
-        "name": "4 ColorFromGroup.py",
+        "name": "4  ColorFromGroup.py",
     },
     {
         "source": SOURCE_FOLDER / "Run SQL" / "RunSQL.py",
-        "name": "5 RunSQL.py",
+        "name": "5  RunSQL.py",
     },
     {
         "source": SOURCE_FOLDER / "Modify citation list" / "ModifyCitationList.py",

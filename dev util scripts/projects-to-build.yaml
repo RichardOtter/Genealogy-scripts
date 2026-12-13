@@ -11,19 +11,19 @@ SuiteName: RM_Utilities_Suite
 ProjectRootDirPath: C:\Users\rotter\dev\Genealogy\repo Genealogy-scripts
 
 ProjectList:
+ - Test external files
  - Change source for citation
  - Change source template
+ - Citation list modifier
+ - Citation name updater
  - Color from group
  - Convert fact
  - Group from SQL
  - List citations for personID
  - Lump sources
- - Modify citation list
- - Run SQL
- - Test external files
  - External Files Info
  - Mini report
  - Merge duplicate family records
- - Citation name updater
+ - Run SQL
 
 

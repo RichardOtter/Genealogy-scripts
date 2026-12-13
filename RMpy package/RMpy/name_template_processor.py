@@ -11,10 +11,10 @@ Standard RM language:
 - Simple and value switches with conditional logic
 - Nested switches
 - Escape characters for literal output
+- Field formats- name- :Reverse
 
 Additional features
 - Field formats- date- :Short, :ISO
-- Field formats- name- :Reverse
 
 :Reverse turns "Given Surname" into "Surname, Given" and "Surname, Given"
 into "Given Surname". With no comma, the last word is the surname.
