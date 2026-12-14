@@ -87,7 +87,7 @@ output.
 
 The default name of the configuration file (called, hereinafter, the
 "config file") is "RM-Python-config.ini". For now, it should be located in the
-same folder as the MainScriptFile.py file and the RMpy folder.
+same folder as the ConvertFact.py file and the RMpy folder.
 
 How it works
 Convert Fact is started by the user, a terminal window is displayed,
@@ -168,7 +168,7 @@ report file name and its location.
 
 The next key: REPORT_FILE_PATH tells the utility where to create the report
 file. The setting as it is in the sample says create a file with a name starting
-withe "REPORT_" in the current (working) folder.
+with "REPORT_" in the current (working) folder.
 
 The next key: REPORT_FILE_DISPLAY_APP names the app that will be automatically
 called to display the report file.
@@ -184,6 +184,8 @@ ROLE
 
 The [SOURCE_FILTER] section contains the keys that specify
 which facts are to be changed.
+
+Leave these blank for now.
 
 DESC
 DATE
@@ -228,6 +230,7 @@ ROLE              = Spouse
 
 Note that the value can have embedded spaces.
 Space characters between the = and the value are ignored.
+The values can be enclosed in quotes, if desired.
 
 ===========-
 Fact Type name lists
@@ -295,21 +298,21 @@ FACTTYPE_NEW
 ===========-
 Limiting which Facts are changed
 
-There may be situations in which only a subset of facts should be changed to a
-new fact type. One can limit the facts by fields that describe them- 
-the Description and the Date-
+There may be special situations in which only a subset of facts should be
+changed to a new fact type. One can limit the facts by fields that describe
+them- the Description and the Date-
 
 Some examples-
 
 [SOURCE_FILTER]
 DESC              = New York
-DATE              = 1930
+DATE              = "1930"
 
 if you want to convert only facts whose descriptions start with the
 words "New York", then enter-
 
 [SOURCE_FILTER]
-DESC              = New York%
+DESC              = "New York%"
 DATE              =
 
 notice the trailing percent sign.
@@ -338,10 +341,40 @@ leave these fields blank-
 DESC              = 
 DATE              = 
 
+SOURCE_FILTER values may be quoted, if desired or necessary, as shown in some of
+the above examples.
+
 ===========-
 Complications handled by this utility
 
-The first complication comes with converting a Family fact to a Individual fact.
+Background: Every witness is assigned a role in RM when the fact is shared. Each
+fact type has its own set of roles. Many of the roles may have the same name,
+for instance "Witness" however they are still distinct and the sentence assigned
+to each of the roles in different fact types is probably different.
+
+*** FACTTYPE_NEW must have the witness role that is specified in the config file.
+
+Since a family type fact is "connected to 2 people", when converted to an
+individual fact, it will be connected to one person. The second person is
+converted to a witness of the fact. The ROLE parameter in the config file says
+what role that second person will assume.
+
+*** Facts of FACTTYPE_CURRENT have witnesses to be transferred.
+
+For example, if the original fact type, say "Census (fam)" has facts shared to
+witnesses using a role named "Daughter", and that fact type is to be converted
+to "Census", then the fact of type census will also need to have a role names
+"Daughter". That will allow all former Daughter witnesses to be transferred to
+the new facts maintaining the same/similar role. You may need to adjust the
+sentences templates. If the FACTTYPE_NEW dows not have all of the required
+roles, the report file will lists them.
+
+All of the roles that exist for the FACTTYPE_CURRENT don't need to be recreated
+fot the FACTTYPE_NEW, only the ones that are in use. The ConvertFact report will
+tell you which ones.
+
+
+*** Converting a Family fact to a Individual fact 
 
 A family fact is linked to a father-mother couple. If the father is know, then
 the new Individual fact will be linked to the father. If the mother is also
@@ -349,25 +382,8 @@ known, the mother will be added as a witness to the new Individual fact.
 Her role is specified in the config file as "ROLE =".
 
 If the father is not known then the new Individual fact will be linked to the
-mother. There is no new witness added, so the ROLE config file item is ignored.
-
-
-The second complication arises when the facts of FACTTYPE_CURRENT have witnesses.
-
-Background: Every witness is assigned a role in RM when the fact is shared.
-Each fact type has its own set of roles. Many of the roles have the same name,
-for instance "Witness" however they are still separate and the sentence assigned
-to each of the roles are probably different.
-
-If the original fact type, say Census (fam) had a role named "Spouse", and that
-fact type is to be converted to "Census", then the fact of type census will
-have the former witness transferred to it maintaining the former role, in this
-case "Spouse". If "Census" does not have already have a role named Spouse,
-the utility will complain and request that you create such a role for "Census"
-before the conversion can be completed.
-
-You don't have to recreate all of the roles that exist for the FACTTYPE_CURRENT,
-only the ones that are in use. The ConvertFact report will tell you which ones.
+mother. There is no new witness added, so the ROLE config file item is ignored
+for that particular fact conversion. 
 
 
 =========================================================================DIV80==
@@ -401,7 +417,7 @@ Installation using winget.
 
 1. Open a command line terminal.
    A quick method is to right click the Windows menu icon in the file manager
-   task bar and select the Terminal command; not the "Terminal (Admin)" command.
+   Task Bar and select the Terminal command; not the "Terminal (Admin)" command.
 
 2. Type (copy and paste) the following command in the window and hit Enter:
 
@@ -450,7 +466,7 @@ APPENDIX  Troubleshooting
 =========-
 No Report File displayed
 
-If the terminal windows displays the message: RM-Python-config.ini file contains
+If the terminal window displays the message: RM-Python-config.ini file contains
 a format error, see the section below.
 
 If no report file is generated, look at the terminal window for error messages
@@ -525,7 +541,7 @@ Sections, Keys, Values and Comments.
 
 A name in square brackets is a section name that identifies the start
 of a section. A section continues until a new section starts. The order of
-sections is a config file is not important, but all of the sample config files
+sections in a config file is not important, but all of the sample config files
 start with the [FILE_PATHS] section.
 
 A section contains one or more key-value pairs and comment lines. Every key
@@ -541,54 +557,67 @@ the human user read and understand the file. They are ignored by the utility
 software. Comments may appear almost anywhere in the config file, except within
 a multi-line value.
 
-For an example, here is a section containing 3 key-values used by all of the
+For an example, here is a section containing standard file settings used by the
 RM utilities:
 
 [FILE_PATHS]
 # this is the test database
 DB_PATH         = TEST.rmtree
 REPORT_FILE_PATH  = ..\Report_utilName.txt
+REPORT_FILENAME_TIMESTAMP  = off
 REPORT_FILE_DISPLAY_APP  = C:\Windows\system32\Notepad.exe
 
 [OPTIONS]
 UPPER_CASE = on
 
-The 3 keys, DB_PATH, REPORT_FILE_PATH, and REPORT_FILE_DISPLAY_APP are all
-in the [FILE_PATHS] section. The UPPER_CASE key is in the OPTIONS section.
-The second line is a comment.
+The file settings are in the [FILE_PATHS] section. The UPPER_CASE key is in
+the OPTIONS section. The second line is a comment.
+
+The value part, the right side of the '=' character, may be enclosed in single
+or double quotes.
+
 
 =========-
-Keys used by all of the utilities.
-DB_PATH, REPORT_FILE_PATH, REPORT_FILE_DISPLAY_APP
+Standard file settings:
+DB_PATH, REPORT_FILE_PATH, REPORT_FILENAME_TIMESTAMP, REPORT_FILE_DISPLAY_APP
 
 See "APPENDIX  Config file: location, contents and editing" for more general
 editing information.
 
 These keys all appear in the [FILE_PATHS] section of the config file.
 
-DB_PATH     =  TEST.rmtree
-DB_PATH     =  my TEST database.rmtree
-DB_PATH     =  my database folder\TEST.rmtree
-DB_PATH     =  ..\..\TEST.rmtree
-DB_PATH     =  Y:\weird drive\TEST.rmtree
-
+DB_PATH
 Specifies the file path to the RM database to be analyzed.
 The path may be an absolute or relative path.
 Leading an trailing white space is ignored.
 
-REPORT_FILE_PATH         = Report.txt
-REPORT_FILE_PATH         = ..\Report.txt
+These examples show some of the ways that the path can be specified.
+DB_PATH     =  TEST.rmtree
+            =  my TEST database.rmtree
+            = 'my TEST database.rmtree'
+            =  my database folder\TEST.rmtree
+            =  ..\..\TEST.rmtree
+            =  Y:\weird drive\TEST.rmtree
+
+REPORT_FILE_PATH
 
 The name and path to the report file generated for each run.
 This path must be writeable.
-An existing file will be overwritten.
-The path may be absolute or relative path.
-Leading an trailing white space is ignored
+An existing file at the resulting path will be overwritten.
+
+Same rules and examples as for DB_PATH, above.
+
+REPORT_FILENAME_TIMESTAMP = off
+
+Set to on to append a timestamp before the report file extension, for example
+Report_utilName_2026-12-10_080719.txt. If off or omitted, the report file path
+is used unchanged. Runs within the same second can overwrite the same file.
+
 
 REPORT_FILE_DISPLAY_APP  = C:\Windows\System32\notepad.exe
 
 The application used to display the report at the end of the run.
-If this key is not given (say, the line is commented out), then the report is
+If this key is not listed (say, the line is commented out), then the report is
 generated but not automatically displayed.
 
 Text Encoding
@@ -638,7 +667,7 @@ https://github.com/RichardOtter/Genealogy-scripts
 
 
 ================================================================================
-Suite Version: 1.2.0 BETA
-Utility Version: 1.2.0 BETA
-Built: 2026-12-01 08:41:58
+Suite Version: 1.2.0
+Utility Version: 1.2.0
+Built: 2026-12-14 15:14:19
 ================================================================================

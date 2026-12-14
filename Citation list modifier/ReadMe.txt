@@ -1,6 +1,6 @@
 =========================================================================DIV80==
 Modifies a citation list
-ModifyCitationList.py
+CitationListModifier.py
 
 (formerly: CitationSortOrder.py)
 
@@ -72,10 +72,10 @@ modified to work on a Macintosh with Python version 3.n installed.
 General Overview
 
 This program is what is called a "command line utility". It is in the form of a
-single text file with a "py" file name extension ("ModifyCitationList.py")
+single text file with a "py" file name extension ("CitationListModifier.py")
 along with the package "RMpy" which is a folder included in the 
 distribution zip file.
-The ModifyCitationList.py file relies on code in the RMpy folder.
+The CitationListModifier.py file relies on code in the RMpy folder.
 These utilities are not installed in the traditional Windows sense, they are
 simply copied to the computer.
 
@@ -85,13 +85,13 @@ output.
 
 The default name of the configuration file (called, hereinafter, the
 "config file") is "RM-Python-config.ini". For now, it should be located in the
-same folder as the ModifyCitationList.py file and the RMpy folder.
+same folder as the CitationListModifier.py file and the RMpy folder.
 While the database name and location is specified in the config file, the actual
 instructions for which citations and sources to modify are entered at a series
 of prompts in the black terminal window.
 
 
-Modify Citation List is started by the user, a terminal window is displayed.
+Citation List Modifier is started by the user, a terminal window is displayed.
 The terminal window displays prompts to the user to input parameters, the
 requested database modification is made and the app prompts the user for more
 modifications. When the user is done, the user enters a command to exit the
@@ -111,7 +111,7 @@ To install and use the utility for the first time:
 *  Edit the config file in the working folder to tell the utility what to
    do and how to do it.
 
-*  Double click the ModifyCitationList.py file to run the utility.
+*  Double click the CitationListModifier.py file to run the utility.
 
 *  A terminal window with a black background and white text will appear.
 
@@ -143,7 +143,7 @@ not be affected by OneDrive.
 
 ==========-
 Copy these items from the downloaded zip file to the working folder-
-     (file)     ModifyCitationList.py
+     (file)     CitationListModifier.py
      (file)     RM-Python-config.ini
 
 ==========-
@@ -194,7 +194,7 @@ Open the TEST.rmtree in RootsMagic and find the citation list that is to be
 modified. Having the database open in RM for reference will aid the next steps.
 
 =========-
-Double click the "ModifyCitationList.py" file in the working folder to start
+Double click the "CitationListModifier.py" file in the working folder to start
 the utility.
 
 =========-
@@ -295,23 +295,23 @@ APPENDIX  Config file: location, contents and editing
 Name and folder location
 The utility requires a configuration file. A file named "RM-Python-config.ini"
 will be recognized as the utility's configuration file when placed in the same
-directory as the ModifyCitationList.py file. Each utility is distributed with
+directory as the CitationListModifier.py file. Each utility is distributed with
 a sample config file to get you started.
 
 Alternatively, the configuration file name and location can be specified
 on the command-line as an argument to the script. This argument overrides
 the default configuration file name and location.
 
-For example, if the script "ModifyCitationList.py" is executed from a terminal
+For example, if the script "CitationListModifier.py" is executed from a terminal
 window which has the folder "C:\Users\me\TestFolder" as its 'current directory',
 it will use the configuration file "C:\Users\me\TestFolder\RM-Python-config.ini"
 if it exists. If the utility is run with an explicit argument, such as:
-ModifyCitationList.py "C:\Users\me\Documents\RM-Python-config.ini" then the
+CitationListModifier.py "C:\Users\me\Documents\RM-Python-config.ini" then the
 specified ini configuration file will be used instead.
 
 Note also that the file name is not restricted to the default.
 For instance, running the utility from a terminal window as:
-ModifyCitationList.py config_mine.ini
+CitationListModifier.py config_mine.ini
 will instruct the utility to use config_mine.ini in the current directory
 as its configuration file.
 
@@ -554,7 +554,7 @@ https://github.com/RichardOtter/Genealogy-scripts
 
 
 ================================================================================
-Suite Version: 1.2.0 BETA
-Utility Version: 1.1.0 BETA
-Built: 2026-12-12 15:31:09
+Suite Version: 1.2.0
+Utility Version: 1.1.0
+Built: 2026-12-14 15:14:19
 ================================================================================

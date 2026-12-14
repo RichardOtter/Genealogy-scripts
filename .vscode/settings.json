@@ -31,12 +31,12 @@
     "Group from SQL/ReadMe.txt": true,
     "List citations for personID/ReadMe.txt": true,
     "Lump sources/ReadMe.txt": true,
-    "Modify citation list/ReadMe.txt": true,
     "Run SQL/ReadMe.txt": true,
     "Test external files/ReadMe.txt": true,
     "External Files Info/ReadMe.txt": true,
     "Mini report/ReadMe.txt": true,
     "Merge duplicate family records/ReadMe.txt": true,
-    "Citation name updater/ReadMe.txt": true
+    "Citation name updater/ReadMe.txt": true,
+    "Citation list modifier/ReadMe.txt": true
   }
 }

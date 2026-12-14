@@ -94,7 +94,7 @@ output.
 
 The default name of the configuration file (called, hereinafter, the
 "config file") is "RM-Python-config.ini". For now, it should be located in the
-same folder as the MainScriptFile.py file and the RMpy folder.
+same folder as the ChangeSrcForCitation.py file and the RMpy folder.
 
 Change Source for Citation is started by the user, a terminal window is displayed.
 The terminal window displays prompts to the user to input parameters, the
@@ -177,7 +177,7 @@ report file name and its location.
 
 The next key: REPORT_FILE_PATH tells the utility where to create the report
 file. The setting as it is in the sample says create a file with a name starting
-withe "REPORT_" in the current (working) folder.
+with "REPORT_" in the current (working) folder.
 
 The next key: REPORT_FILE_DISPLAY_APP names the app that will be automatically
 called to display the report file.
@@ -284,7 +284,7 @@ Installation using winget.
 
 1. Open a command line terminal.
    A quick method is to right click the Windows menu icon in the file manager
-   task bar and select the Terminal command; not the "Terminal (Admin)" command.
+   Task Bar and select the Terminal command; not the "Terminal (Admin)" command.
 
 2. Type (copy and paste) the following command in the window and hit Enter:
 
@@ -333,7 +333,7 @@ APPENDIX  Troubleshooting
 =========-
 No Report File displayed
 
-If the terminal windows displays the message: RM-Python-config.ini file contains
+If the terminal window displays the message: RM-Python-config.ini file contains
 a format error, see the section below.
 
 If no report file is generated, look at the terminal window for error messages
@@ -408,7 +408,7 @@ Sections, Keys, Values and Comments.
 
 A name in square brackets is a section name that identifies the start
 of a section. A section continues until a new section starts. The order of
-sections is a config file is not important, but all of the sample config files
+sections in a config file is not important, but all of the sample config files
 start with the [FILE_PATHS] section.
 
 A section contains one or more key-value pairs and comment lines. Every key
@@ -424,54 +424,67 @@ the human user read and understand the file. They are ignored by the utility
 software. Comments may appear almost anywhere in the config file, except within
 a multi-line value.
 
-For an example, here is a section containing 3 key-values used by all of the
+For an example, here is a section containing standard file settings used by the
 RM utilities:
 
 [FILE_PATHS]
 # this is the test database
 DB_PATH         = TEST.rmtree
 REPORT_FILE_PATH  = ..\Report_utilName.txt
+REPORT_FILENAME_TIMESTAMP  = off
 REPORT_FILE_DISPLAY_APP  = C:\Windows\system32\Notepad.exe
 
 [OPTIONS]
 UPPER_CASE = on
 
-The 3 keys, DB_PATH, REPORT_FILE_PATH, and REPORT_FILE_DISPLAY_APP are all
-in the [FILE_PATHS] section. The UPPER_CASE key is in the OPTIONS section.
-The second line is a comment.
+The file settings are in the [FILE_PATHS] section. The UPPER_CASE key is in
+the OPTIONS section. The second line is a comment.
+
+The value part, the right side of the '=' character, may be enclosed in single
+or double quotes.
+
 
 =========-
-Keys used by all of the utilities.
-DB_PATH, REPORT_FILE_PATH, REPORT_FILE_DISPLAY_APP
+Standard file settings:
+DB_PATH, REPORT_FILE_PATH, REPORT_FILENAME_TIMESTAMP, REPORT_FILE_DISPLAY_APP
 
 See "APPENDIX  Config file: location, contents and editing" for more general
 editing information.
 
 These keys all appear in the [FILE_PATHS] section of the config file.
 
-DB_PATH     =  TEST.rmtree
-DB_PATH     =  my TEST database.rmtree
-DB_PATH     =  my database folder\TEST.rmtree
-DB_PATH     =  ..\..\TEST.rmtree
-DB_PATH     =  Y:\weird drive\TEST.rmtree
-
+DB_PATH
 Specifies the file path to the RM database to be analyzed.
 The path may be an absolute or relative path.
 Leading an trailing white space is ignored.
 
-REPORT_FILE_PATH         = Report.txt
-REPORT_FILE_PATH         = ..\Report.txt
+These examples show some of the ways that the path can be specified.
+DB_PATH     =  TEST.rmtree
+            =  my TEST database.rmtree
+            = 'my TEST database.rmtree'
+            =  my database folder\TEST.rmtree
+            =  ..\..\TEST.rmtree
+            =  Y:\weird drive\TEST.rmtree
+
+REPORT_FILE_PATH
 
 The name and path to the report file generated for each run.
 This path must be writeable.
-An existing file will be overwritten.
-The path may be absolute or relative path.
-Leading an trailing white space is ignored
+An existing file at the resulting path will be overwritten.
+
+Same rules and examples as for DB_PATH, above.
+
+REPORT_FILENAME_TIMESTAMP = off
+
+Set to on to append a timestamp before the report file extension, for example
+Report_utilName_2026-12-10_080719.txt. If off or omitted, the report file path
+is used unchanged. Runs within the same second can overwrite the same file.
+
 
 REPORT_FILE_DISPLAY_APP  = C:\Windows\System32\notepad.exe
 
 The application used to display the report at the end of the run.
-If this key is not given (say, the line is commented out), then the report is
+If this key is not listed (say, the line is commented out), then the report is
 generated but not automatically displayed.
 
 Text Encoding
@@ -521,7 +534,7 @@ https://github.com/RichardOtter/Genealogy-scripts
 
 
 ================================================================================
-Suite Version: 1.2.0 BETA
-Utility Version: 1.1.0 BETA
-Built: 2026-12-01 08:41:58
+Suite Version: 1.2.0
+Utility Version: 1.1.0
+Built: 2026-12-14 15:14:19
 ================================================================================

@@ -98,7 +98,7 @@ output.
 
 The default name of the configuration file (called, hereinafter, the
 "config file") is "RM-Python-config.ini". For now, it should be located in the
-same folder as the MainScriptFile.py file and the RMpy folder.
+same folder as the CitationNameUpdater.py file and the RMpy folder.
 
 How it works
 Citation Name Updater is started by the user, a terminal window is displayed,
@@ -181,7 +181,7 @@ report file name and its location.
 
 The next key: REPORT_FILE_PATH tells the utility where to create the report
 file. The setting as it is in the sample says create a file with a name starting
-withe "REPORT_" in the current (working) folder.
+with "REPORT_" in the current (working) folder.
 
 The next key: REPORT_FILE_DISPLAY_APP names the app that will be automatically
 called to display the report file.
@@ -194,7 +194,7 @@ the [FILE_PATHS] section are needed.
 
 More details are in "APPENDIX  Config file: location, contents and editing".
 
-The 2 dll helper files and described in the appendixes-
+The 2 SQLite helper dll files are described in the appendixes-
 APPENDIX  RMNOCASE_surrogate.dll and unifuzz64.dll
 and
 APPENDIX  regexp.dll SQLite extension, source and information
@@ -204,30 +204,167 @@ The first settings specific to the Citation Name Updater are those in the
 [FILTER] section.
 
 [FILTER]
-SOURCE_TEMPLATE = example source template name
-SOURCE_NAME =
+SOURCE_TEMPLATE =
+SOURCE_NAME = My-source-name-example
 CITATION_NAME =
 USE_REGEXP = off
 
+See the Notes section below for details.
+
 These settings determine which citation names will be updated.
+For this first run, look at your database in RM and select a source that has
+at least several citations. 
+Copy its Source Name and paste it over 'My-source-name-example' in the
+SOURCE_NAME line in the config file. Don't worry about embedded spaces.
+
+USE_REGEXP = off
+For now, leave this off.
+The setting is also explained in the Notes section below.
+
+==========-
+Next up is the CITATION_NAME_UPDATER section:
+
+[CITATION_NAME_UPDATER]
+MAKE_CHANGES = off
+ALWAYS_USE_DEFAULT_TEMPLATE = off
+TEMPLATE_FROM_SOURCE_TEMPLATE = on
+CUSTOM_TEMPLATE =
+
+Leave these settings as they are for this first run.
+See the Notes section below for details.
+
+==========-
+Save the config file but leave it open in Notepad.
+
+=========-
+Double click the "CitationNameUpdater.py" file in the working folder
+to start the utility.
+
+=========-
+A terminal window is momentarily displayed while the utility processes
+the commands.
+
+=========-
+The terminal window closes and the report file is displayed in Notepad for
+your inspection.
+
+=========-
+Check the report to see what the proposed citation name changes are.
+Rer-run the utility after making any desired config file changes.
+When satisfied, change the config setting MAKE_CHANGES to 'on' and run again.
+
+=========-
+IMPORTANT
+After a run of CitationNameUpdater in which changes have been saved to the
+database, it is important to check the file integrity of the database when
+opening the file in RootsMagic. This is very easily done. Upon first loading the
+database within RootsMagic, before doing anything else, click the Tools icon on
+the left hand tab panel, and run the "Integrity check" database tool. It's the
+third item from the top. If the result is anything besides "Integrity check
+results: ok", then run the "Rebuild indexes" database tool right above it.
+
+If Integrity check shows problems and the indexes are not rebuilt you will at
+some point get a scary "database disk image is malformed" error and RootsMagic
+will stop. Don't panic if that happens. Just close  (or kill) RM, reopen the
+same file in RM and before doing anything else, run the Rebuild indexes tool.
+This is expected behavior.
+If you get a non-ok integrity check, the author would appreciate a message
+describing the languages used in your database.
+
+=========-
+Examine the changed database in RM and confirm the desired changes have
+been accomplished.
+
+=========-
+Consider whether to use the TEST.rmtree database as your new research database.
+
+
+
+=========================================================================DIV80==
+Notes
+
+===========-
+CAUTION
+
+Some citation names may have been manually created as custom text; perhaps not
+even derived from the field data. This may be a common mistake done by novice RM
+users of older versions. (The author is guilty of this kind of error in data
+entry from long ago!) This practice goes against correct use of RootsMagic, but
+it may have happened.
+
+These citation names containing genealogical data not contained in the data
+fields will be overwritten if selected by the filters. So start by updating the
+citation names for a source that you have inspected to be sure no genealogical
+data will be lost when the citation names are programmatically updated.
+
+===========-
+The utility can operate in a Preview mode in which the database is not altered.
+Running the utility in this mode allows one to work on the filter options to
+determine the correct set of citation names to update.
+
+It also displays, in the report, the default citation name template for each
+SourceTemplate under consideration. This default template lists all citation
+data fields and is of assistance when writing your own template.
+
+A list of template that do not have Citation name templates is also included.
+
+===========-
+Citation and Source name templates specified in in RM v12 Source Templates and
+in this app's CUSTOM_TEMPLATE parameter use a subset of RM's full Sentence
+Template Language, part of which is described in the RM Help system.
+
+For the features supported by this app,
+see below: Appendix: Supported elements of the RM Sentence Template Language
+
+
+===========-
+How to configure the parameters-
+
+With MAKE_CHANGES = off, you can experiment with these settings without changing
+the database. Be sure you are getting the results you want before setting
+MAKE_CHANGES = on. (Of course you are using a copy of your real database...)
+
+[FILTER]
+SOURCE_TEMPLATE =
+SOURCE_NAME = 
+CITATION_NAME =
+USE_REGEXP = off
+
 
 SOURCE_TEMPLATE
-Filter 1: allows specification of a particular source template name.
-If you leave it blank, as it is, then there will be no selection based on
-source templates. All citations, no matter which source template was used to
-create their source will be passed to the next filter.
+Filter 1 lets you filter on the source template name.
 
-SOURCE_NAME =
+If left blank (the default), no filtering is performed based on source 
+templates. Citations created from any source template will pass through to the
+next filter.
+
+This filter performs a partial-text match. Any source template whose name
+contains the specified search text, whether in whole or in part, will be matched.
+
+SOURCE_NAME
 Filter 2: allows specification of a particular source name.
 If you leave it blank, as it is, then there will be no selection based on
 source name. All citations passed from the first filter, no matter which
 source the citation is part of will be passed to the next filter.
 
-CITATION_NAME =
+This filter performs a partial-text match. Any source whose name contains the
+specified search text, whether in whole or in part, will be matched.
+
+CITATION_NAME
 Filter 3: allows specification of a particular existing citation name.
 If you leave it blank, as it is, then there will be no selection based on
 the existing citation name and all citations passed from the second filter,
 no matter what their names, will be updated.
+
+This filter performs a partial-text match. Any citation whose name contains the
+specified search text, whether in whole or in part, will be matched.
+
+
+Start out with the filters set to limit the number of citation names to update
+to a small, manageable number, say 20. That will allow you to inspect them and
+not be overwhelmed. Later, when you become more confident, you may consider
+removing the filters and regenerating all citation names.  That will probably be
+the way the utility is most often used.
 
 An example
 Say that you have a source template which you have modified by adding a
@@ -269,16 +406,21 @@ Always leave this off for the first run.
 With this set to off, no changes will be made to the database, but the report
 will show exactly what your filter selections have done.
 
-It will also list the default template for all source templates encountered, along with
-any Citation Name Template defined for that source template. This section of text will be 
-very helpful when writing your own templates as it gives the names of all the citation 
-data fields.
+The report's Operating Mode section identifies the selected template mode,
+including the configured custom template when applicable.
+
+It will also list the default template for all source templates encountered,
+along with any Citation Name Template defined for that source template. This
+section of text will be very helpful when writing your own templates as it gives
+the names of all the citation data fields.
 
 ALWAYS_USE_DEFAULT_TEMPLATE  on / off
-If on, then the default template defined by the citations name's source template
-is used to update the citations selected by the FILTER section parameters.
-It overrides the next two parameters, TEMPLATE_FROM_SOURCE_TEMPLATE and
-CUSTOM_TEMPLATE.
+If on, then the default template derived from the citations name's source
+template is used to update the citations selected by the FILTER section
+parameters. It overrides the next two parameters, TEMPLATE_FROM_SOURCE_TEMPLATE
+and CUSTOM_TEMPLATE.
+The default template was used in RM v11 and earlier. It is also used in RM v12
+when the citation name template in the source template is blank.
 
 If ALWAYS_USE_DEFAULT_TEMPLATE is off, the the next options are considered.
 
@@ -290,94 +432,38 @@ If the source template does not have a citation name template, then the default
 template defined by the source template is used.
 "on" for this parameter overrides the next option.
 
+This is the option most likely to be routinely used.
+
 CUSTOM_TEMPLATE may be set to a text string.
 Probably only useful when using a pre-RM V12 database.
 This is only considered when TEMPLATE_FROM_SOURCE_TEMPLATE is off.
+When both template options are off, CUSTOM_TEMPLATE must be present and
+nonblank; otherwise the utility reports an error without changing citation names.
 Since only a single template can be specified in the config file, this
 should be used only when the filtering generates a list of citations all
 based on one source template.
 
-Values in config file sections [FILTER] and [CITATION_NAME_UPDATER] may be
-in quotes.
-
-==========-
-Save the config file but leave it open in Notepad.
-
-=========-
-Double click the "CitationNameUpdater.py" file in the working folder
-to start the utility.
-
-=========-
-A terminal window is momentarily displayed while the utility processes
-the commands.
-
-=========-
-The terminal window closes and the report file is displayed in Notepad for
-your inspection.
-
-=========-
-Check the report to see what the proposed citation name changes are.
-Rer-run the utility after making config file changes.
-When satisfied, change the config setting MAKE_CHANGES to on and run again.
-
-=========-
-IMPORTANT
-After a run of CitationNameUpdater in which changes have been saved to the
-database, it is important to check the file integrity of the database when
-opening the file in RootsMagic. This is very easily done. Upon first loading the
-database within RootsMagic, before doing anything else, click the Tools icon on
-the left hand tab panel, and run the "Integrity check" database tool. It's the
-third item from the top. If the result is anything besides "Integrity check
-results: ok", then run the "Rebuild indexes" database tool right above it.
-
-If Integrity check shows problems and the indexes are not rebuilt you will at
-some point get a scary "database disk image is malformed" error and RootsMagic
-will stop. Don't panic if that happens. Just close  (or kill) RM, reopen the
-same file in RM and before doing anything else, run the Rebuild indexes tool.
-This is expected behavior.
-If you get a non-ok integrity check, the author would appreciate a message
-describing the languages used in your database.
-
-=========-
-Examine the changed database in RM and confirm the desired changes have
-been accomplished.
-
-=========-
-Consider whether to use the TEST.rmtree database as your new research database.
-
-
-
-=========================================================================DIV80==
-Notes
-
-===========-
-The utility can operate in a Preview mode in which the database is not altered.
-Running the utility in this mode allows one to work on the filter options to
-determine the correct set of citation names to update.
-
-It also displays, in the report, the default citation name template for each
-SourceTemplate under consideration. This default template lists all citation
-data fields and is of assistance when writing your own template.
-
-===========-
-Start out with the filters set to limit the number of citation names to update
-to a small, manageable number. That will allow you to inspect them and not be
-overwhelmed.
-Later, when you become more confident, you may consider removing the filters and
-regenerating all citation names.
 
 ===========-
 A list of data field names that could not be found (if any) will be printed at
 the end of the report. Be sure to check it.
+These citations will also be a problem when RM generates a footnote. Use the 
+utility ChangeSourceTemplate to repair those citations (by creating a
+corrected copy of the existing template and then moving the sources and
+citations to the new template)
 
 ===========-
-USE_REGEXP = on
+USE_REGEXP = off
 
 SQLite does not provide regular expression matching by default. To be able
 to use regular expression matching, one must load an extension dll.
 
-This requires that the REGEXP_PATH be set to a SQLite extension library that
-implements RegExp matching.
+You will probably not need to create filers that require regular expressions,
+but the ability exists
+
+Use of regular expressions in the filtering parameters requires that the 
+USE_REGEXP be set to on and REGEXP_PATH be set to a SQLite extension library
+that implements RegExp matching
 
 This utility has been tested with the free sqlean regexp extension distributed
 with this software.
@@ -422,7 +508,7 @@ Installation using winget.
 
 1. Open a command line terminal.
    A quick method is to right click the Windows menu icon in the file manager
-   task bar and select the Terminal command; not the "Terminal (Admin)" command.
+   Task Bar and select the Terminal command; not the "Terminal (Admin)" command.
 
 2. Type (copy and paste) the following command in the window and hit Enter:
 
@@ -471,7 +557,7 @@ APPENDIX  Troubleshooting
 =========-
 No Report File displayed
 
-If the terminal windows displays the message: RM-Python-config.ini file contains
+If the terminal window displays the message: RM-Python-config.ini file contains
 a format error, see the section below.
 
 If no report file is generated, look at the terminal window for error messages
@@ -495,6 +581,24 @@ Examine the file visually and check to see that it follows the rules mentioned
 above. If all else fails, start over with the supplied config file and make
 sure that it works, Then make your edits one by one to identify the problem.
 You may want to look at- https://en.wikipedia.org/wiki/INI_file
+
+=========================================================================DIV80==
+Appendix: Supported elements of the RM Sentence Template Language
+
+Standard RM language: (as in RM Help)
+- Field substitution with case-insensitive capitalization
+- Field formats- text-  :NoCaps, :Upper, :Lower, :Caps, :Proper
+- Field formats- date- :Year
+- Field formats- name- :Reverse
+- Multi-word surnames may be enclosed with / /. Output does not include //.
+- Simple and value switches with conditional logic
+- Nested switches
+- Escape characters for literal output
+- Formatting codes (HTML-like markup) passed thru to output
+
+Additional features: (only in this app)
+- Field formats- date- :Short, :ISO
+
 
 =========================================================================DIV80==
 APPENDIX  Config file: location, contents and editing
@@ -546,7 +650,7 @@ Sections, Keys, Values and Comments.
 
 A name in square brackets is a section name that identifies the start
 of a section. A section continues until a new section starts. The order of
-sections is a config file is not important, but all of the sample config files
+sections in a config file is not important, but all of the sample config files
 start with the [FILE_PATHS] section.
 
 A section contains one or more key-value pairs and comment lines. Every key
@@ -562,54 +666,67 @@ the human user read and understand the file. They are ignored by the utility
 software. Comments may appear almost anywhere in the config file, except within
 a multi-line value.
 
-For an example, here is a section containing 3 key-values used by all of the
+For an example, here is a section containing standard file settings used by the
 RM utilities:
 
 [FILE_PATHS]
 # this is the test database
 DB_PATH         = TEST.rmtree
 REPORT_FILE_PATH  = ..\Report_utilName.txt
+REPORT_FILENAME_TIMESTAMP  = off
 REPORT_FILE_DISPLAY_APP  = C:\Windows\system32\Notepad.exe
 
 [OPTIONS]
 UPPER_CASE = on
 
-The 3 keys, DB_PATH, REPORT_FILE_PATH, and REPORT_FILE_DISPLAY_APP are all
-in the [FILE_PATHS] section. The UPPER_CASE key is in the OPTIONS section.
-The second line is a comment.
+The file settings are in the [FILE_PATHS] section. The UPPER_CASE key is in
+the OPTIONS section. The second line is a comment.
+
+The value part, the right side of the '=' character, may be enclosed in single
+or double quotes.
+
 
 =========-
-Keys used by all of the utilities.
-DB_PATH, REPORT_FILE_PATH, REPORT_FILE_DISPLAY_APP
+Standard file settings:
+DB_PATH, REPORT_FILE_PATH, REPORT_FILENAME_TIMESTAMP, REPORT_FILE_DISPLAY_APP
 
 See "APPENDIX  Config file: location, contents and editing" for more general
 editing information.
 
 These keys all appear in the [FILE_PATHS] section of the config file.
 
-DB_PATH     =  TEST.rmtree
-DB_PATH     =  my TEST database.rmtree
-DB_PATH     =  my database folder\TEST.rmtree
-DB_PATH     =  ..\..\TEST.rmtree
-DB_PATH     =  Y:\weird drive\TEST.rmtree
-
+DB_PATH
 Specifies the file path to the RM database to be analyzed.
 The path may be an absolute or relative path.
 Leading an trailing white space is ignored.
 
-REPORT_FILE_PATH         = Report.txt
-REPORT_FILE_PATH         = ..\Report.txt
+These examples show some of the ways that the path can be specified.
+DB_PATH     =  TEST.rmtree
+            =  my TEST database.rmtree
+            = 'my TEST database.rmtree'
+            =  my database folder\TEST.rmtree
+            =  ..\..\TEST.rmtree
+            =  Y:\weird drive\TEST.rmtree
+
+REPORT_FILE_PATH
 
 The name and path to the report file generated for each run.
 This path must be writeable.
-An existing file will be overwritten.
-The path may be absolute or relative path.
-Leading an trailing white space is ignored
+An existing file at the resulting path will be overwritten.
+
+Same rules and examples as for DB_PATH, above.
+
+REPORT_FILENAME_TIMESTAMP = off
+
+Set to on to append a timestamp before the report file extension, for example
+Report_utilName_2026-12-10_080719.txt. If off or omitted, the report file path
+is used unchanged. Runs within the same second can overwrite the same file.
+
 
 REPORT_FILE_DISPLAY_APP  = C:\Windows\System32\notepad.exe
 
 The application used to display the report at the end of the run.
-If this key is not given (say, the line is commented out), then the report is
+If this key is not listed (say, the line is commented out), then the report is
 generated but not automatically displayed.
 
 Text Encoding
@@ -621,107 +738,40 @@ Text encoding can be found in the file format option in the "Save file" dialog
 box in NotePad.
 
 =========================================================================DIV80==
-APPENDIX  RMNOCASE_surrogate.dll and unifuzz64.dll
+APPENDIX  RMNOCASE_surrogate.dll
 
-The path to the dll file in the config file is given by the RMNOCASE key.
+The RMNOCASE_PATH key in the config file specifies the path to the SQLite 
+extension file that provides the RMNOCASE collation used by many RM tables
+and indexes.
 
-=======================DIV30==
-There are two recommended sources for the dll that can provide the needed
-RMNOCASE SQLite collation.
+This software distribution file includes RMNOCASE_surrogate.dll.
+If you need the MacOS or Linux version, download them from this URL:
 
-https://github.com/RichardOtter/RMNOCASE_surrogate/releases/latest
-and
-https://sqlitetoolsforrootsmagic.com/wp-content/uploads/2018/05/unifuzz64.dll
+https://github.com/RichardOtter/RMNOCASE_surrogate/releases/tag/v0.2.0
 
-The dll from Github.com and included in this distribution is named
-RMNOCASE_surrogate.dll I recently created it with the help of Copilot AI with
-the goal of matching the functionality of RMNOCASE. No one outside of RootsMagic
-Inc knows exactly how their RMNOCASE works, but anyone can test what it does and
-make a matching function. For Unicode character sorting, there are about 150,000
-characters. The process used to create RMNOCASE_surrogate used about 100,000
-different characters.  These were not random, but selected as most probable in
-name type data (Egyptian hieroglyphs were not included).
+In my hands, using RMNOCASE_surrogate.dll has not required reindexing after
+opening a database in RM after extensive updating of RMNOCASE indexed columns.
+This is confirmed by running the Integrity check tool after opening an updated
+database.
 
-The other dll is named unifuzz64.dll and available at the
-SQLiteToolsforRootsMagic website. It has been used for many years, but often
-with an annoying handicap. It just asked Windows to compare the characters. That
-would be fine, but it is not what RMNOCASE does.
+A conservative approach to using this extension is to recommend that when it is
+loaded to update RMNOCASE indexed columns, the user should run the RM
+database tool "Integrity check" when the file is opened in RootsMagic.
+If integrity check returns anything besides "ok", run the RM rebuild indexes
+tool.
 
-The problem with using unifuzz64.dll is that often, when making large numbers of
-database updates to fields that have name type data, the database needs to be
-reindexed when it is first opened in RootsMagic. This is easy, but adds an extra
-step that may be forgotten. (Even if it is forgotten, I have not seen any damage
-occur. What happens is that RM pops up a frightening dialog saying that the
-database is corrupted. The solution is to close RM, reopen the same database
-file, and then immediately run the database tool "Rebuild indexes" In my
-experience, this has always fixed the problem.) This temporary corruption
-happens because the collation defined in RMNOCASE, used inside RootsMagic and
-the collation in unifuzz64.dll are not the same in ways that are often
-triggered. This probably has to do with the kind of data in your name fields. I
-have several languages in my database so maybe that is why unifuzz64 fails to
-match RMNOCASE so often in my hands.
+The Windows and Linux versions have been tested, the MacOS version has not.
 
-Using RMNOCASE_surrogate.dll however, has not required reindexing. This is
-confirmed by running the Integrity check tool after opening an updated database.
-
-Again, RMNOCASE_surrogate is not proven to be the same as RMNOCASE, but for my
-data any differences have not triggered the index mis-match problem.
-
-A conservative approach is to recommend that the RMNOCASE_PATH be set to
-RMNOCASE_surrogate.dll and when the changed file is opened in RootsMagic, the
-user should run the database tool "Integrity check". If there is anything listed
-besides "Integrity check results: ok", then run the Rebuild indexes tool and let
-me know, because I haven't seen that happen yet.
-
-Another advantage to the new RMNOCASE_surrogate.dll is that the full source code
-is available on GitHub, it can be improved, if necessary,  licensing terms are
-clear (MIT), and it is clear what it does.
-
-
-
-The RMNOCASE_surrogate.dll
-This file is in this distribution so an external source is not needed, but this
-is where it lives-
-https://github.com/RichardOtter/rmnocase-surrogate/releases/tag/ver-0.1.0
-
-MD5 hash
-2906df88c3771b68507ad68c6f93a35d	236,480 bytes	rmnocase_surrogate.dll
-
-
-=======================DIV30==
-The unifuzz64.dll
-The SQLiteToolsforRootsMagic website has been around for many years and is run
-by a trusted RM user. Many posts to public RootsMagic user forums mention use of
-unifuzz64.dll from the SQLiteToolsforRootsMagic website. The author has also
-used it for years and can vouch for its safety.
-
-direct download:
-https://sqlitetoolsforrootsmagic.com/wp-content/uploads/2018/05/unifuzz64.dll
-
-the link above is found in this context-
-https://sqlitetoolsforrootsmagic.com/rmnocase-faking-it-in-sqlite-expert-command-line-shell-et-al/
-
-MD5 hash values are used to confirm the identity and integrity of files.
-
-    MD5 hash                            File size         File name
-    06a1f485b0fae62caa80850a8c7fd7c2    256,406 bytes    unifuzz64.dll
-
-=======================DIV30==
-MD5 calculation
-In Windows, to generate the MD5 hash of a file named [file name]:
-Open a terminal window and enter:
-certutil -hashfile [file name]  MD5
-
-where [file name] is the file you wish to compute the MD5 has for.
-
-So, for example, to display the MD5 of the unifuzz file, enter-
-certutil -hashfile unifuzz64.dll  MD5
+MD4                                 size            name
+8a9c4734a61ca0b6df1ba3af9a8970a0	446,464 bytes	RMNOCASE_surrogate.dll
+65090bd799ccda9c3d67895923977ae4	351,776 bytes	RMNOCASE_surrogate.so
+82755e52a431d9c9ce7070a6eb507b2a	707,744 bytes	RMNOCASE_surrogate.dylib
 
 
 =========================================================================DIV80==
 APPENDIX  regexp.dll SQLite extension, source and information
 
-It has been downloaded from-
+The regexp.dll file included in this distribution has been downloaded from-
 https://github.com/nalgeon/sqlean/releases/tag/0.29.0
 
 Documentation is at-
@@ -735,7 +785,13 @@ MD5                               size          name
 TODO
 
 *  ?? what would you find useful?
+Possible additions- 
+Could take a date and change its format to ISO8??  (YYYY-MM-DD) so they would
+properly sort
+Could do a substring function, say only use the first 10 chars of a data field.
 
+The problem is that RM would not use this language in generating the citation
+names itself.
 
 =========================================================================DIV80==
 Feedback
@@ -854,7 +910,7 @@ SOFTWARE.
 
 
 ================================================================================
-Suite Version: 1.2.0 BETA
-Utility Version: 0.9 BETA
-Built: 2026-12-01 08:41:58
+Suite Version: 1.2.0
+Utility Version: 0.9
+Built: 2026-12-14 15:14:19
 ================================================================================
