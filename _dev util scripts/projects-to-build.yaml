@@ -23,7 +23,8 @@ ProjectList:
  - Lump sources
  - External Files Info
  - Mini report
- - Merge duplicate family records
  - Run SQL
+ - Repair fields
+ - Merge duplicate family records
 
 

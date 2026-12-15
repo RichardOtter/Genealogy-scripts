@@ -2,6 +2,7 @@
 
     "version": "0.2.0",
     "configurations": [
+
         {
             "name": "PYD: Current File, No args",
             "type": "debugpy",
@@ -46,7 +47,7 @@
         },
         {
             "name": "PYD: Build Release",
-            "cwd": "${workspaceFolder}/dev util scripts",
+            "cwd": "${workspaceFolder}/_dev util scripts",
             "type": "debugpy",
             "request": "launch",
             "program": "BuildRelease.py",
@@ -56,12 +57,23 @@
         {
             // the file copying util for use in dev enviornment
             "name": "PYD: DB_util arg=production",
-            "cwd": "${workspaceFolder}/dev util scripts",
+            "cwd": "${workspaceFolder}/_dev util scripts/local DB folder",
             "type": "debugpy",
             "request": "launch",
             "program": "DB_util.py",
             "console": "integratedTerminal",
             "args": "production",
+            "stopOnEntry": true
+        },
+        {
+            // the file copying util for use in dev enviornment
+            "name": "PYD: DB_util arg=local_test",
+            "cwd": "${workspaceFolder}/_dev util scripts/local DB folder",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "DB_util.py",
+            "console": "integratedTerminal",
+            "args": "local_test",
             "stopOnEntry": true
         },
         {

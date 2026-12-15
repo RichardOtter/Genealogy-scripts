@@ -27,6 +27,28 @@ class BooleanOptionTests(unittest.TestCase):
         self.assertTrue(launcher.RMc.get_bool_option(
             config, 'OPTIONS', 'MISSING', default=True))
 
+    def test_missing_option_returns_default_without_raising_keyerror(self):
+        config = configparser.ConfigParser(interpolation=None)
+        config['FILE_PATHS'] = {}
+        exceptions = []
+
+        def trace(frame, event, arg):
+            if (event == 'exception' and frame.f_code is launcher.RMc.get_bool_option.__code__
+                    and arg[0] is KeyError):
+                exceptions.append(arg[1])
+            return trace
+
+        previous_trace = sys.gettrace()
+        try:
+            sys.settrace(trace)
+            self.assertFalse(launcher.RMc.get_bool_option(
+                config, 'FILE_PATHS', 'REPORT_FILENAME_TIMESTAMP'))
+            self.assertTrue(launcher.RMc.get_bool_option(
+                config, 'MISSING_SECTION', 'FLAG', default=True))
+        finally:
+            sys.settrace(previous_trace)
+        self.assertEqual([], exceptions)
+
 
 class ReportFileTimeTests(unittest.TestCase):
     def test_report_path_and_viewer_follow_timestamp_option(self):

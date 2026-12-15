@@ -62,10 +62,9 @@ def q_str(in_str):
 # ===================================================DIV60==
 def get_bool_option(config, section_name, option_name, default=False):
 
-    try:
-        value = config[section_name][option_name]
-    except KeyError:
+    if not config.has_option(section_name, option_name):
         return default
+    value = config[section_name][option_name]
     value = get_unquoted_value(value) if value is not None else ""
     try:
         return config.BOOLEAN_STATES[value.lower()]
