@@ -75,8 +75,8 @@ COPY_DEFINITIONS = [
         "name": "5  RunSQL.py",
     },
     {
-        "source": SOURCE_FOLDER / "Modify citation list" / "ModifyCitationList.py",
-        "name": "99  ModifyCitationList.py",
+        "source": SOURCE_FOLDER / "Citation list modifier" / "CitationListModifier.py",
+        "name": "99  CitationListModifier.py",
     },
     {
         "source": SOURCE_FOLDER / "Change source for citation" / "ChangeSrcForCitation.py",

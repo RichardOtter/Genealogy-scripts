@@ -5,7 +5,7 @@ UtilityName:  ModifyCitationList
 Version: 1.1.0
 
 DistributionFileList:
-  - ModifyCitationList.py
+  - CitationListModifier.py
   - ReadMe.txt
   - RM-Python-config.ini
 

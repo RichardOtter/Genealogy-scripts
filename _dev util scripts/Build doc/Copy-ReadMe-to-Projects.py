@@ -28,7 +28,7 @@ def main():
     REPO_ROOT_PATH = DEV_UTIL_DIR.parent
 
     TOP_LEVEL_CONFIG_NAME = r"projects-to-build.yaml"
-    doc_folder = REPO_ROOT_PATH / "doc"
+    doc_folder = REPO_ROOT_PATH / "_doc"
     doc_built_folder = doc_folder / "docs-generated"
 
     try:

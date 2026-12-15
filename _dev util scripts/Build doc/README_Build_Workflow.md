@@ -9,9 +9,9 @@ Paths below are relative to the repository root.
 
 | Path | Purpose |
 | --- | --- |
-| `doc\doc-sources\DocOutline_{project}.txt` | Source template for each project |
-| `doc\docs-reusable-content.txt` | Shared text inserted by INCLUDE directives |
-| `doc\docs-generated\ReadMe_{project}.txt` | Generated ReadMe for review |
+| `_doc\doc-sources\DocOutline_{project}.txt` | Source template for each project |
+| `_doc\docs-reusable-content.txt` | Shared text inserted by INCLUDE directives |
+| `_doc\docs-generated\ReadMe_{project}.txt` | Generated ReadMe for review |
 | `{project}\ReadMe.txt` | Project copy of the ReadMe |
 | `dev util scripts\projects-to-build.yaml` | Project list and suite version |
 | `dev util scripts\Build doc\` | Documentation scripts |
@@ -33,8 +33,8 @@ script requires Git.
 
 Run these commands from the repository root:
 
-1. Edit the appropriate template in `doc\doc-sources`, or edit shared text in
-   `doc\docs-reusable-content.txt`.
+1. Edit the appropriate template in `_doc\doc-sources`, or edit shared text in
+   `_doc\docs-reusable-content.txt`.
 
 2. Build the staged files:
 
@@ -51,7 +51,7 @@ Run these commands from the repository root:
    versions, but omits `RELEASE`.
 
    **The build first sends every existing file directly inside
-   `doc\docs-generated` to the Recycle Bin**, then generates the configured
+   `_doc\docs-generated` to the Recycle Bin**, then generates the configured
    projects. Do not keep unrelated files there. If an error occurs, the
    staging folder may contain only part of the output; check the console and
    rebuild before copying. The build script can print an error without
@@ -112,4 +112,4 @@ already have been processed. A file absent from the Git index cannot be
 restored this way.
 
 Discarding project copies does not revert templates or shared content and
-does not undo a build in `doc\docs-generated`.
+does not undo a build in `_doc\docs-generated`.

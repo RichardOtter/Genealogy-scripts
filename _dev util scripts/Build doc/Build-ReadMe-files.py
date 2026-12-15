@@ -28,7 +28,7 @@ def main():
 
     TOP_LEVEL_CONFIG_NAME = r"projects-to-build.yaml"
     VERSION_REPLACE_TEXT = r'DOC_VERSION_NUMBER_RM_UTILS_OVERRIDE'
-    doc_folder = REPO_ROOT_PATH / "doc"
+    doc_folder = REPO_ROOT_PATH / "_doc"
 
     try:
         time_stamp = time_stamp_now("file")

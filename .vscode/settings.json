@@ -17,13 +17,15 @@
   "python.analysis.extraPaths": [
     "./RMpy package"
   ],
+  
   "cSpell.enabled": true,
   "editor.foldingStrategy": "auto",
   "python.useEnvironmentsExtension": true,
   "terminal.integrated.accessibleViewPreserveCursorPosition": true,
   "terminal.integrated.defaultProfile.windows": "Command Prompt",
+
   "files.readonlyInclude": {
-    "doc/docs-generated/**": true,
+    "_doc/docs-generated/**": true,
     "Change source for citation/ReadMe.txt": true,
     "Change source template/ReadMe.txt": true,
     "Color from group/ReadMe.txt": true,
