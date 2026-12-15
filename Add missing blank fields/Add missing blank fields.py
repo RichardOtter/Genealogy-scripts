@@ -4,20 +4,16 @@ from contextlib import closing
 from pathlib import Path
 
 
-DATABASE_PATH = Path(__file__).resolve().parent / "DB" / "TEST-One-off.rmtree"
+DATABASE_PATH = Path(__file__).resolve().parent / "TEST.rmtree"
 RMNOCASE_PATH = (
     Path(__file__).resolve().parent.parent
     / "SQLite extensions" / "RMNOCASE" / "RMNOCASE_surrogate.dll"
 )
-SOURCE_NAMES = [
-    "RR Endres, Herbert -e1993",
-    "RR Familien und Generationen Stammbuch Simonsberg",
-    "RR Felton, Halemoon S   Felton Family -e1993",
-    "RR Gesellschaft für Familienforschung in Franken ++fix",
-    "RR Saito, Ethel 2003-06-19",
-]
-#OR
-#SOURCE_NAMES = []
+# SOURCE_NAMES = [
+#     "RR Endres, Herbert -e1993"
+# ]
+# OR
+SOURCE_NAMES = []
 # to repair all sources
 
 
