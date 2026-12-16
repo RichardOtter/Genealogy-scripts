@@ -26,7 +26,7 @@ def main():
     try:
         now = datetime.now()
         time_stamp = time_stamp_now("file", now)
-        dev_util_fldr_path = REPO_ROOT_PATH / "dev util scripts"
+        dev_util_fldr_path = REPO_ROOT_PATH / "_dev util scripts"
         top_level_config_path = (dev_util_fldr_path / TOP_LEVEL_CONFIG_NAME)
 
         if (not Path(top_level_config_path).exists()):
@@ -58,7 +58,7 @@ def main():
     release_dir_path = Path(project_root_dir_path) / release_dir_name
     distribution_dir_path = release_dir_path / distribution_dir_name
 
-    top_level_readme_path = REPO_ROOT_PATH / "doc" / "_ReadMe Top Level.txt"
+    top_level_readme_path = REPO_ROOT_PATH / "_doc" / "_ReadMe Top Level.txt"
 
     if release_dir_path.exists():
         raise Exception("Release dir already exists")

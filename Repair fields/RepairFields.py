@@ -49,30 +49,31 @@ def run_repair_fields(config, db_connection, report_file):
             f"Source: {source_name} (SourceID {source_id})"
         )
         if template_id == 0:
+            source_fields = ["Footnote", "ShortFootnote", "Bibliography"]
             citation_fields = ["Page"]
         else:
             source_fields, citation_fields = process_xml(
                 template_field_names, field_defs_xml, report_file,
                 f"{context}\nXML: source template FieldDefs")
-            repaired_xml, added, extra, replacements = process_xml(
-                repair_xml_fields, source_xml, report_file,
-                f"{context}\nXML: source Fields", source_fields)
-            if added or replacements:
-                if make_changes:
-                    db_connection.execute(
-                        "UPDATE SourceTable SET Fields = ? WHERE SourceID = ?",
-                        (repaired_xml, source_id),
-                    )
-                source_count += 1
-            if added:
-                entries.append(f"  Missing source fields: {', '.join(added)}\n")
-            if replacements:
-                action = "replaced" if make_changes else "to replace"
-                entries.append(
-                    f"  Source invalid XML characters {action}: "
-                    f"{format_replacements(replacements)}\n")
-            if extra:
-                entries.append(f"  Extra source fields: {', '.join(extra)}\n")
+        repaired_xml, added, extra, replacements = process_xml(
+            repair_xml_fields, source_xml, report_file,
+            f"{context}\nXML: source Fields", source_fields)
+        if added or replacements:
+            if make_changes:
+                db_connection.execute(
+                    "UPDATE SourceTable SET Fields = ? WHERE SourceID = ?",
+                    (repaired_xml, source_id),
+                )
+            source_count += 1
+        if added:
+            entries.append(f"  Missing source fields: {', '.join(added)}\n")
+        if replacements:
+            action = "replaced" if make_changes else "to replace"
+            entries.append(
+                f"  Source invalid XML characters {action}: "
+                f"{format_replacements(replacements)}\n")
+        if extra:
+            entries.append(f"  Extra source fields: {', '.join(extra)}\n")
 
         citations = db_connection.execute(
             "SELECT CitationID, Fields FROM CitationTable WHERE SourceID = ? "

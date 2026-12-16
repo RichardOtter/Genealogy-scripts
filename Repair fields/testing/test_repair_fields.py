@@ -92,13 +92,15 @@ class RepairFieldsTests(unittest.TestCase):
         self.connection.execute("INSERT INTO SourceTable VALUES (3, 'Duplicate', 1, NULL)")
         self.connection.execute("INSERT INTO SourceTable VALUES (4, 'Free form', 0, NULL)")
         report = self.run_repair()
-        self.assertIn("Sources updated: 3", report)
+        self.assertIn("Sources updated: 4", report)
         self.assertIsNotNone(self.connection.execute(
             "SELECT Fields FROM SourceTable WHERE SourceID = 2").fetchone()[0])
         self.assertIsNotNone(self.connection.execute(
             "SELECT Fields FROM SourceTable WHERE SourceID = 3").fetchone()[0])
-        self.assertIsNone(self.connection.execute(
-            "SELECT Fields FROM SourceTable WHERE SourceID = 4").fetchone()[0])
+        xml = self.connection.execute(
+            "SELECT Fields FROM SourceTable WHERE SourceID = 4").fetchone()[0]
+        self.assertEqual(["Footnote", "ShortFootnote", "Bibliography"],
+                         [field.findtext("Name") for field in ET.fromstring(xml).findall("./Fields/Field")])
 
     def test_extra_fields_are_reported_and_preserved_in_preview_and_update(self):
         source_xml = (b"<Root><Fields>"
@@ -186,6 +188,10 @@ class RepairFieldsTests(unittest.TestCase):
 
         report = self.run_repair("off")
         self.assertIn("Source Template Name: FREE-FORM SOURCE (No Template) (TemplateID 0)", report)
+        self.assertIn("Missing source fields: Footnote, ShortFootnote, Bibliography", report)
+        self.assertIn("Extra source fields: 'FreeFormData'", report)
+        self.assertEqual(source_xml, self.connection.execute(
+            "SELECT Fields FROM SourceTable WHERE SourceID = 2").fetchone()[0])
         self.assertIn("CitationID 2 missing fields: Page", report)
         self.assertIn("CitationID 3 extra fields: 'Other'", report)
         self.assertIn("CitationID 4 missing fields: Page", report)
@@ -194,8 +200,10 @@ class RepairFieldsTests(unittest.TestCase):
 
         report = self.run_repair()
         self.assertIn("CitationID 3 extra fields: 'Other'", report)
-        self.assertEqual(source_xml, self.connection.execute(
-            "SELECT Fields FROM SourceTable WHERE SourceID = 2").fetchone()[0])
+        xml = self.connection.execute(
+            "SELECT Fields FROM SourceTable WHERE SourceID = 2").fetchone()[0]
+        self.assertEqual(["FreeFormData", "Footnote", "ShortFootnote", "Bibliography"],
+                         [field.findtext("Name") for field in ET.fromstring(xml).findall("./Fields/Field")])
         xml = self.connection.execute(
             "SELECT Fields FROM CitationTable WHERE CitationID = 2").fetchone()[0]
         self.assertEqual("Page", ET.fromstring(xml).findtext("./Fields/Field/Name"))
@@ -208,8 +216,29 @@ class RepairFieldsTests(unittest.TestCase):
             "SELECT Fields FROM CitationTable WHERE CitationID = 4").fetchone()[0]
         self.assertIsNotNone(ET.fromstring(xml).find("./Fields/Field/Value"))
         report = self.run_repair()
+        self.assertIn("Sources updated: 0", report)
         self.assertIn("Citations updated: 0", report)
+        self.assertIn("Extra source fields: 'FreeFormData'", report)
         self.assertIn("CitationID 3 extra fields: 'Other'", report)
+
+    def test_free_form_source_preserves_values_and_repairs_missing_value(self):
+        source_xml = (b"<Root><Fields>"
+                      b"<Field><Name>footnote</Name><Value>Keep</Value></Field>"
+                      b"<Field><Name>ShortFootnote</Name></Field>"
+                      b"<Field><Name>Bibliography</Name><Value>Bibliography text</Value></Field>"
+                      b"</Fields></Root>")
+        self.connection.execute(
+            "INSERT INTO SourceTable VALUES (2, 'Free form', 0, ?)", (source_xml,))
+        report = self.run_repair()
+        self.assertIn("Missing source fields: ShortFootnote", report)
+        xml = self.connection.execute(
+            "SELECT Fields FROM SourceTable WHERE SourceID = 2").fetchone()[0]
+        fields = ET.fromstring(xml).findall("./Fields/Field")
+        self.assertEqual(["footnote", "ShortFootnote", "Bibliography"],
+                         [field.findtext("Name") for field in fields])
+        self.assertEqual("Keep", fields[0].findtext("Value"))
+        self.assertIsNotNone(fields[1].find("Value"))
+        self.assertEqual("Bibliography text", fields[2].findtext("Value"))
 
     def test_free_form_uses_page_even_if_template_zero_exists(self):
         self.connection.execute(

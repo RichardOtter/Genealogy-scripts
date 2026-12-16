@@ -95,7 +95,7 @@ See the Notes section below for details.
 Save the config file but leave it open in Notepad.
 
 =========-
-Double click the "CitationNameUpdater.py" file in the working folder
+Double click the "{SCRIPT_NAME}" file in the working folder
 to start the utility.
 
 =========-

@@ -17,15 +17,12 @@
   "python.analysis.extraPaths": [
     "./RMpy package"
   ],
-  
   "cSpell.enabled": true,
   "editor.foldingStrategy": "auto",
   "python.useEnvironmentsExtension": true,
   "terminal.integrated.accessibleViewPreserveCursorPosition": true,
   "terminal.integrated.defaultProfile.windows": "Command Prompt",
-
   "files.readonlyInclude": {
-    "_doc/docs-generated/**": true,
     "Change source for citation/ReadMe.txt": true,
     "Change source template/ReadMe.txt": true,
     "Color from group/ReadMe.txt": true,
@@ -39,6 +36,7 @@
     "Mini report/ReadMe.txt": true,
     "Merge duplicate family records/ReadMe.txt": true,
     "Citation name updater/ReadMe.txt": true,
-    "Citation list modifier/ReadMe.txt": true
+    "Citation list modifier/ReadMe.txt": true,
+    "_doc/docs-generated/**": true
   }
 }

@@ -12,9 +12,9 @@ When off, each run overwrites the report at REPORT_FILE_PATH; set it to on
 to append a timestamp to the report filename.
 
 All sources with a matching template and their citations are checked.
-Free-form sources are also checked: their citations must have a Page field,
-and any other citation fields are reported. Free-form source fields are not
-checked or changed.
+Free-form sources are also checked: their source fields must include Footnote,
+ShortFootnote, and Bibliography, and their citations must have a Page field.
+Any other source or citation fields are reported.
 
 Run RepairFields.py with MAKE_CHANGES = off to preview the repairs in the
 report. Set MAKE_CHANGES = on and run it again to apply them. The utility

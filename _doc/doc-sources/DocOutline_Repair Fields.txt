@@ -1,0 +1,152 @@
+█_VARIABLES:
+UTILITY_NAME = Repair Fields
+SCRIPT_NAME = RepairFields.py
+DATABASE_VERSIONS = 7 and later
+RMNOCASE_REQUIRED = no
+REGEXP_OPTIONAL = no
+█_END_VARIABLES
+=========================================================================DIV80==
+Repairs the XML in the Fields column of Sources and Citations by 
+adding missing blank elements specified in the template
+
+{SCRIPT_NAME}
+█_INCLUDE: REUSE_LIB_INTRO
+=========================================================================DIV80==
+Purpose
+
+This utility is designed to repair source and citation data fields in a batch
+operation.
+Problems occur when sources exist for a given source template and the template
+is changed by adding a new data field. Everything looks OK but when the field is
+accessed by a footnote sentence in a source that was pre-existing, the field
+won't be defined and the footnote shows [FieldName] instead of blank. These
+pre-existing source and citations can be fixed one by one, but it s a tedious
+process if you have more than a thousand to fix.
+
+=========================================================================DIV80==
+█_INCLUDE: REUSE_LIB_BACKUPS_SMALL_CHANGES
+Use the preview mode to be clear on what is in scope to be changed.
+
+This utility only changes internal data by adding blank placeholders. No
+genealogical data can be modified or lost running this utility.
+
+=========================================================================DIV80==
+█_INCLUDE: REUSE_LIB_SW_SAFETY
+=========================================================================DIV80==
+█_INCLUDE: REUSE_LIB_COMPATIBILITY
+=========================================================================DIV80==
+█_INCLUDE: REUSE_LIB_OVERVIEW_A
+█_INCLUDE: REUSE_LIB_OVERVIEW_B_STD
+█_INCLUDE: REUSE_LIB_OVERVIEW_C
+=========================================================================DIV80==
+█_INCLUDE: REUSE_LIB_STEPS_0_SMALL_CHANGES
+█_INCLUDE: REUSE_LIB_STEPS_1
+█_INCLUDE: REUSE_LIB_STEPS_2
+█_INCLUDE: REUSE_LIB_STEPS_2_A
+
+==========-
+The first setting specific to the {UTILITY_NAME} is in the [REPAIR_FIELDS]
+section.
+
+[REPAIR_FIELDS]
+MAKE_CHANGES = off
+
+When MAKE_CHANGES = off, the app runs on a database and produces the same output
+to the report file as when MAKE_CHANGES = on except that the database is not
+altered. After you get more experience with the app, and you are using a
+database copy, then there is no reason to preview the changes. But for your first
+run, leave MAKE_CHANGES = off just to avoid worry.
+
+==========-
+Save the config file but leave it open in Notepad.
+
+=========-
+Double click the "{SCRIPT_NAME}" file in the working folder
+to start the utility.
+
+=========-
+A terminal window is momentarily displayed while the utility processes
+the commands.
+
+=========-
+The terminal window closes and the report file is displayed in Notepad for
+your inspection.
+
+=========-
+Check the report to see what the proposed repair changes are.
+When satisfied, change the config setting MAKE_CHANGES to 'on' and run again.
+
+=========-
+Examine the changed database in RM and confirm the desired changes have
+been accomplished.
+
+=========-
+Consider whether to use the TEST.rmtree database as your new research database.
+
+
+
+=========================================================================DIV80==
+Notes
+
+===========-
+The utility can operate in a Preview mode in which the database is not altered.
+
+===========-
+All sources with a matching template and their citations are checked.
+Free-form sources are also checked: their source fields must include Footnote,
+ShortFootnote, and Bibliography, and their citations must have a Page field.
+Any other source or citation fields are reported as extra.
+
+===========-
+The utility adds missing source and citation fields defined by the source
+template (or FreeForm standard) leaving existing fields intact.
+Field names are compared without regard to case. 
+
+===========-
+A list of extra data field names that are not found in the template are also 
+printed in the report. They are not removed.
+These extra fields will not cause any harm. See them names may remind you of
+some maintenance work that you may wish to do.
+
+===========-
+Report entries identify the template, source and citation by their IDs and are
+ordered by source template name, source name, and citation ID. 
+
+===========-
+Disallowed literal XML control characters in source or citation fields are
+replaced with Unicode control pictures (for example U+000C becomes U+240C, shown
+as an FF symbol). Disallowed characters without a control picture are replaced
+with labels such as [U+FFFE]. The report lists each replacement; preview does
+not change the database. 
+
+===========-
+XML formatting style- old vs. new
+
+When a missing Field or Value is added, the XML is rewritten in UTF-8
+without a byte-order mark (BOM), XML declaration, or trailing line feed.
+If only invalid characters are replaced, the original format is generally
+retained; an encoding may be changed to UTF-8 if needed for the replacement
+characters. XML requiring no repairs is left unchanged.
+
+=========================================================================DIV80==
+█_INCLUDE: REUSE_LIB_APPENDIX_PYTHON
+=========================================================================DIV80==
+█_INCLUDE: REUSE_LIB_APPENDIX_TROUBLE
+=========================================================================DIV80==
+█_INCLUDE: REUSE_LIB_APPENDIX_CONFIG_DETAILS
+█_INCLUDE: REUSE_LIB_APPENDIX_CONFIG_STD_KEYS
+█_INCLUDE: REUSE_LIB_APPENDIX_CONFIG_ENCODE
+=========================================================================DIV80==
+TODO
+
+*  ?? what would you find useful?
+
+=========================================================================DIV80==
+█_INCLUDE: REUSE_LIB_FEEDBACK
+=========================================================================DIV80==
+█_INCLUDE: REUSE_LIB_DISTRIBUTION
+
+█_INCLUDE: LICENSE_REFERENCE
+
+
+
