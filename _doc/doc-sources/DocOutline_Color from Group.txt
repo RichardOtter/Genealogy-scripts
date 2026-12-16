@@ -7,6 +7,7 @@ REGEXP_OPTIONAL = yes
 █_END_VARIABLES
 =========================================================================DIV80==
 Color code people by group membership
+
 {SCRIPT_NAME}
 █_INCLUDE: REUSE_LIB_INTRO
 =========================================================================DIV80==

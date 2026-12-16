@@ -1,11 +1,11 @@
 
-UtilityName:  MergeDuplicateFamilyRecords
+UtilityName:  Repair duplicate families
 
 # Last Release none
 Version: 0.9.0
 
 DistributionFileList:
-  - MergeDuplicateFamilyRecords.py
+  - RepairDuplicateFamilies.py
   - ReadMe.txt
   - RM-Python-config.ini
 

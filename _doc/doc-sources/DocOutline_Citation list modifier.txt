@@ -6,10 +6,10 @@ RMNOCASE_REQUIRED = no
 REGEXP_OPTIONAL = no
 █_END_VARIABLES
 =========================================================================DIV80==
-Modifies a citation list
-{SCRIPT_NAME}
+Modifies visibility and sort order in a citation list
 
-(formerly: CitationSortOrder.py)
+{SCRIPT_NAME}
+(formerly: CitationSortOrder.py & ModifyCitationList.py)
 █_INCLUDE: REUSE_LIB_INTRO
 =========================================================================DIV80==
 Purpose

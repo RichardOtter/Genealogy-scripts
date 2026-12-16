@@ -6,8 +6,8 @@ RMNOCASE_REQUIRED = no
 REGEXP_OPTIONAL = no
 █_END_VARIABLES
 =========================================================================DIV80==
-Repairs the XML in the Fields column of Sources and Citations by 
-adding missing blank elements specified in the template
+Repairs the data fields of Sources and Citations by adding missing blank
+elements specified in the template
 
 {SCRIPT_NAME}
 █_INCLUDE: REUSE_LIB_INTRO

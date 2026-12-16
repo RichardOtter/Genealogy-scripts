@@ -7,6 +7,7 @@ REGEXP_OPTIONAL = yes
 █_END_VARIABLES
 =========================================================================DIV80==
 Update Citation Names in selected citations using standard or custom templates
+
 {SCRIPT_NAME}
 █_INCLUDE: REUSE_LIB_INTRO
 =========================================================================DIV80==

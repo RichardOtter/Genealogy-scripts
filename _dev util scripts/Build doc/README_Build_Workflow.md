@@ -57,7 +57,7 @@ Run these commands from the repository root:
    rebuild before copying. The build script can print an error without
    returning a failing process exit code.
 
-3. Review the staged `ReadMe_{project}.txt` files in `doc\docs-generated`.
+3. Review the staged `ReadMe_{project}.txt` files in `_doc\docs-generated`.
    Check for unresolved directives, incorrect content, and formatting. Edit
    the source template or shared content and rebuild if changes are needed.
 
@@ -78,7 +78,7 @@ Run these commands from the repository root:
 Generated files are intended for review, not direct editing:
 
 - The build sets the Windows read-only file attribute on each generated
-  ReadMe and adds `doc/docs-generated/**` to `files.readonlyInclude` in the
+  ReadMe and adds `_doc/docs-generated/**` to `files.readonlyInclude` in the
   repository's `.vscode\settings.json`.
 - The copy preserves the file attribute and adds each configured project
   `ReadMe.txt` to the same VS Code setting. If the settings update fails, the

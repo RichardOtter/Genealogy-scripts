@@ -1,8 +1,8 @@
 
 UtilityName:  CitationListModifier
 
-# Last Release v1.0.2
-Version: 1.1.0
+# Last Release v1.1.0
+Version: 1.1.2
 
 DistributionFileList:
   - CitationListModifier.py

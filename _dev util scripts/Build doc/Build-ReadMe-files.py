@@ -215,7 +215,7 @@ def create_vscode_readonly_settings(repo_root, doc_built_folder):
 
     # Add files.readonlyInclude setting for generated docs
     # Use relative path from repo root to docs-generated folder
-    readonly_pattern = "doc/docs-generated/**"
+    readonly_pattern = f"{doc_built_folder.relative_to(repo_root).as_posix()}/**"
     if "files.readonlyInclude" not in settings:
         settings["files.readonlyInclude"] = {}
 

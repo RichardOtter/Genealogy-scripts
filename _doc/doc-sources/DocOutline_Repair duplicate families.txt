@@ -1,13 +1,16 @@
 █_VARIABLES:
-UTILITY_NAME = Merge Duplicate Family Records
-SCRIPT_NAME = MergeDuplicateFamilyRecords.py
+UTILITY_NAME = Repair duplicate families
+SCRIPT_NAME = RepairDuplicateFamilies.py
 DATABASE_VERSIONS = 8 and later
 RMNOCASE_REQUIRED = no
 REGEXP_OPTIONAL = no
 █_END_VARIABLES
 =========================================================================DIV80==
-Merge duplicate records in the FamilyTable
+Repair duplicate families created in error by merging
+
 {SCRIPT_NAME}
+
+(formerly: Merge duplicate family records.py)
 █_INCLUDE: REUSE_LIB_INTRO
 =========================================================================DIV80==
 Purpose

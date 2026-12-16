@@ -6,15 +6,16 @@ RMNOCASE_REQUIRED = no
 REGEXP_OPTIONAL = no
 █_END_VARIABLES
 =========================================================================DIV80==
-Save External Files / Media Files Information to RM Database
+Save information about external/media files into the RM database
+
 {SCRIPT_NAME}
 █_INCLUDE: REUSE_LIB_INTRO
 =========================================================================DIV80==
 Purpose
-This app retrieves information about all RootsMagic (RM) Media files and stores the
-information in the RM database file. Media files, in RM lingo, are the files
-linked to your family tree by RM but stored external to the database.
-The app creates a new table in the RM database named AuxMultimediaTable.
+This app retrieves information about all RootsMagic (RM) Media files and stores
+the information in the RM database file. Media files, in RM lingo, are the files
+linked to your family tree by RM but stored external to the database. The app
+creates a new table in the RM database named AuxMultimediaTable.
 The data currently saved are each file's-
 Size
 Creation Date
