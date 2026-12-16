@@ -222,8 +222,8 @@ The utility needs to know where the RM database file is located, the output
 report file name and its location.
 
 The next key: REPORT_FILE_PATH tells the utility where to create the report
-file. The setting as it is in the sample says create a file with a name starting
-with "REPORT_" in the current (working) folder.
+file. The setting as it is in the sample says create a file with name
+"REPORT.txt" in the current (working) folder.
 
 The next key: REPORT_FILENAME_TIMESTAMP tells the utility where whether to
 append a timestamp to the end of the report filename. Useful when you run one or
