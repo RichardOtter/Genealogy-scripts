@@ -1,5 +1,5 @@
 █_VARIABLES:
-UTILITY_NAME = External Files Info
+UTILITY_NAME = External files info
 SCRIPT_NAME = ExternalFilesInfo.py
 DATABASE_VERSIONS = 8 and later
 RMNOCASE_REQUIRED = no
