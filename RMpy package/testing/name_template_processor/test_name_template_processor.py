@@ -416,13 +416,82 @@ class TestAbbreviationOptions(unittest.TestCase):
         self.assertEqual("Full title|Short title", result)
 
     def test_without_separator_or_on_other_field_types_keeps_value(self):
+        self.assertEqual(
+            "Plain text",
+            process_name_template("[Plain:Abbrev]", {"Plain": ("Text", "Plain text")}),
+        )
+        for field_type in ("Name", "Date", "Place"):
+            with self.subTest(field_type=field_type):
+                result = process_name_template(
+                    "[Value:NoAbbrev]|[Value:Abbrev]",
+                    {"Value": (field_type, "Full||Short")},
+                )
+                self.assertEqual("Full||Short|Full||Short", result)
+
+
+class TestFieldOptionApplicability(unittest.TestCase):
+    """Test that field options are applied only to supported data types."""
+
+    def test_capitalization_options_apply_to_every_field_type(self):
+        expected_by_option = {
+            "NoCaps": "march 1900",
+            "Upper": "MARCH 1900",
+            "Lower": "march 1900",
+            "Caps": "March 1900",
+            "Proper": "March 1900",
+        }
+        for field_type in ("Text", "Name", "Date", "Place"):
+            for option, expected in expected_by_option.items():
+                with self.subTest(field_type=field_type, option=option):
+                    result = process_name_template(
+                        f"[Value:{option}]",
+                        {"Value": (field_type, "march 1900")},
+                    )
+                    self.assertEqual(expected, result)
+
+    def test_date_options_apply_only_to_date_fields(self):
+        expected_for_date = "22 Mar 1900|1900-03-22|1900"
+        expected_for_other_types = "22 March 1900|22 March 1900|22 March 1900"
+        for field_type in ("Text", "Name", "Date", "Place"):
+            with self.subTest(field_type=field_type):
+                result = process_name_template(
+                    "[Value:Short]|[Value:ISO]|[Value:Year]",
+                    {"Value": (field_type, "22 March 1900")},
+                )
+                expected = (
+                    expected_for_date if field_type == "Date"
+                    else expected_for_other_types
+                )
+                self.assertEqual(expected, result)
+
+    def test_name_and_place_options_follow_field_type(self):
         field_data = {
-            "Plain": ("Text", "Plain text"),
-            "Name": ("Name", "Full name||Short name"),
+            "Name": ("Name", "John Doe"),
+            "Place": ("Place", "Town, County"),
+            "Text": ("Text", "Town, County"),
+            "Date": ("Date", "22 March 1900"),
         }
         result = process_name_template(
-            "[Plain:Abbrev]|[Name:Abbrev]", field_data)
-        self.assertEqual("Plain text|Full name||Short name", result)
+            "[Name:Reverse]|[Place:Reverse]|[Text:Reverse]|[Date:Reverse]",
+            field_data,
+        )
+        self.assertEqual(
+            "Doe, John|County. Town|Town, County|22 March 1900", result)
+
+        for field_type in ("Text", "Name", "Date"):
+            with self.subTest(field_type=field_type):
+                result = process_name_template(
+                    "[Value:First]|[Value:Last]|[Value:ReverseComma]",
+                    {"Value": (field_type, "Town, County")},
+                )
+                self.assertEqual("Town, County|Town, County|Town, County", result)
+
+    def test_unimplemented_name_parts_leave_the_name_unchanged(self):
+        for option in ("Full", "Given", "First", "Surname"):
+            with self.subTest(option=option):
+                result = process_name_template(
+                    f"[Name:{option}]", {"Name": ("Name", "John Doe")})
+                self.assertEqual("John Doe", result)
 
 
 class TestDataTypes(unittest.TestCase):

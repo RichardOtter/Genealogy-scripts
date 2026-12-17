@@ -53,40 +53,37 @@ In Citation Name template
 only fields in the citation are allowed.
 
 
-Field Options and the field type applicable
+Field options and applicable field types
+Options not applicable to a field type have no effect.
 
 Capitalization
-Text, Name, Place field
+Text, Name, Date, Place fields
 NoCaps, Upper, Lower, Caps, Proper
 
 Abbreviation
-Text field
+Text field only
 Use `||` in the text field to separate the full and abbreviated forms:
 NOT_ABBREVIATED || ABBREVIATED
 NoAbbrev, Abbrev
+If `||` is absent, the text is returned unchanged.
 
 Name Parts
-Name field
-Full, Reverse, Given, First, Surname
+Name field only
+Reverse
+Full is the default. Given, First, and Surname are not implemented.
 
 Place Options
-Place field
-Full: leave the comma-delimited place unchanged
+Place field only
+Full is the default: leave the comma-delimited place unchanged
 Reverse: reverse the parts and separate them with periods
 ReverseComma: reverse the parts and separate them with commas
 First: return the first part
 Last: return the last part
 
 Date Options
-Place field
-Plain, Year, DayofWeek, NoDayOfWeek, Commas, NoCommas
-
-non RM standard added
-:ISO
-:Short
-
-
-These are not field options. They operate at a higher level.
+Date field only
+Year, Short, ISO
+Short and ISO are non-RM extensions.
 
 Formatting Codes
 <i> </i>
