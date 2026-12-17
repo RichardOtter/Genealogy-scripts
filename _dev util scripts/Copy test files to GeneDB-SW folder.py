@@ -89,6 +89,10 @@ COPY_DEFINITIONS = [
     {
         "source": SOURCE_FOLDER / "Citation name updater" / "CitationNameUpdater.py",
         "name": "99  CitationNameUpdater.py",
+    },
+    {
+        "source": SOURCE_FOLDER / "Repair fields" / "RepairFields.py",
+        "name": "99  RepairFields.py",
     }
 
 ]

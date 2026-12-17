@@ -372,8 +372,7 @@ class TestCapitalizationOptions(unittest.TestCase):
         result = process_name_template("[Title:Proper]", self.field_data)
         self.assertEqual("President Of The Company", result)
     
-    def test_reverse_name(self):
-        """Test Reverse option swaps name order and only applies to Name fields."""
+    def test_reverse_name_puts_surname_first_and_only_applies_to_name_fields(self):
         field_data = {
             "Given": ("Name", "John Q. Doe"),
             "Sur": ("Name", "Doe, John Q."),
@@ -381,7 +380,7 @@ class TestCapitalizationOptions(unittest.TestCase):
             "Title": ("Text", "Doe, John"),
         }
         self.assertEqual("Doe, John Q.", process_name_template("[Given:Reverse]", field_data))
-        self.assertEqual("John Q. Doe", process_name_template("[Sur:Reverse]", field_data))
+        self.assertEqual("Doe, John Q.", process_name_template("[Sur:Reverse]", field_data))
         self.assertEqual("Cher", process_name_template("[Single:Reverse]", field_data))
         self.assertEqual("Doe, John", process_name_template("[Title:Reverse]", field_data))
         self.assertEqual("DOE, JOHN Q.", process_name_template("[Given:Reverse:Upper]", field_data))
@@ -395,7 +394,7 @@ class TestCapitalizationOptions(unittest.TestCase):
         }
         self.assertEqual("Johann von Otter", process_name_template("[Marked]", field_data))
         self.assertEqual("von Otter, Johann", process_name_template("[Marked:Reverse]", field_data))
-        self.assertEqual("Johann von Otter", process_name_template("[Comma:Reverse]", field_data))
+        self.assertEqual("von Otter, Johann", process_name_template("[Comma:Reverse]", field_data))
         self.assertEqual("a /b/ c", process_name_template("[Text]", field_data))
 
     def test_multiple_options(self):
@@ -433,6 +432,51 @@ class TestDataTypes(unittest.TestCase):
         field_data = {"Description": ("Text", "Some description")}
         result = process_name_template("[Description]", field_data)
         self.assertEqual("Some description", result)
+
+
+class TestPlaceOptions(unittest.TestCase):
+    """Test options applied to comma-delimited Place fields."""
+
+    def setUp(self):
+        self.field_data = {
+            "Place": ("Place", "Town, County, State, Country"),
+        }
+
+    def test_full_keeps_place_unchanged(self):
+        self.assertEqual(
+            "Town, County, State, Country",
+            process_name_template("[Place:Full]", self.field_data),
+        )
+
+    def test_reverse_uses_period_separators(self):
+        self.assertEqual(
+            "Country. State. County. Town",
+            process_name_template("[Place:Reverse]", self.field_data),
+        )
+
+    def test_reverse_comma_uses_comma_separators(self):
+        expected = "Country, State, County, Town"
+        self.assertEqual(
+            expected,
+            process_name_template("[Place:ReverseComma]", self.field_data),
+        )
+
+    def test_first_and_last_return_place_endpoints(self):
+        self.assertEqual(
+            "Town",
+            process_name_template("[Place:First]", self.field_data),
+        )
+        self.assertEqual(
+            "Country",
+            process_name_template("[Place:Last]", self.field_data),
+        )
+
+    def test_empty_place_parts_are_preserved(self):
+        field_data = {"Place": ("Place", "Town, , Country")}
+        self.assertEqual(
+            "Country,  , Town",
+            process_name_template("[Place:ReverseComma]", field_data),
+        )
 
 
 class TestSimpleSwitches(unittest.TestCase):
@@ -542,6 +586,34 @@ class TestValueSwitches(unittest.TestCase):
         field_data = {"Nurse": ("Text", "yes")}
         result = process_name_template("<?[nurse]|Has nurse.>", field_data)
         self.assertEqual("Has nurse.", result)
+
+
+class TestPrivateSwitches(unittest.TestCase):
+    """Test switches selected by the source's Private flag."""
+
+    def test_false_private_flag_uses_not_private_branch(self):
+        result = process_name_template(
+            "<! NOT_PRIVATE_VALUE | PRIVATE_VALUE >",
+            {"_": ("Text", "")},
+            {"Private": False},
+        )
+        self.assertEqual("NOT_PRIVATE_VALUE", result)
+
+    def test_true_private_flag_uses_private_branch(self):
+        result = process_name_template(
+            "<! NOT_PRIVATE_VALUE | PRIVATE_VALUE >",
+            {"_": ("Text", "")},
+            {"Private": True},
+        )
+        self.assertEqual("PRIVATE_VALUE", result)
+
+    def test_private_flag_accepts_string_boolean_and_processes_fields(self):
+        result = process_name_template(
+            "<! Public | Private: [Address]>",
+            {"Address": ("Text", "123 Main Street")},
+            {"Private": "true"},
+        )
+        self.assertEqual("Private: 123 Main Street", result)
 
 
 class TestNestedSwitches(unittest.TestCase):

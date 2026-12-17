@@ -1,0 +1,173 @@
+From Barry Wolff
+
+Data Field Types:
+ These Work:
+o All data fields:
+ Capitalization Options
+ Abbreviation Options
+ Formatting Codes
+o Text – Only the Field Options listed under “All data fields” work
+o Name – “Some” Name Part Options work
+ I assume Prefix, Suffix, Nickname and Casual DO NOT work, but Full,
+Reverse, Given, First and Surname DO work?
+
+o Date – Date Options work
+o Place – Place Options work (Place &amp; Description Prefix Options only work in Fact
+Type Sentence Templates)
+o URL
+ These Won’t Work, Fact Specific:
+o Fields referring to a person or persons
+o Fields referring to fact details
+o Age Options
+o Fact Place Options
+o Place &amp; Description Prefix Options
+o Person Options
+o Person Name Cycling Options
+
+Switches:
+ These Work:
+o Conditional Brackets
+o Simple Switches
+o Value Switches
+o Private Switches
+o Switches Within Switches
+o Escape Characters
+ These Won’t Work, Fact Specific:
+o Gender Switches – Sex is not available to Source Citation
+o Living Switches – Living Status is not available to Source Citation
+
+o Plural Switches – Applies to Shared Fact situations
+
+===========================================DIV50==
+DO NOT CHANGE TEXT ABOVE THIS LINE
+===========================================DIV50==
+
+
+===========================================DIV50==
+Supported in Source and Citation Name Templates
+
+In Source Name template
+only fields in the source are allowed.
+
+In Citation Name template
+only fields in the citation are allowed.
+
+
+Field Options and the field type applicable
+
+Capitalization
+Text, Name, Place field
+NoCaps, Upper, Lower, Caps, Proper
+
+Abbreviation
+Text field
+These use a || in the data fields to separate full from abbrev
+NoAbbrev, Abbrev
+
+Name Parts
+Name field
+Full, Reverse, Given, First, Surname
+
+Place Options
+Place field
+Full: leave the comma-delimited place unchanged
+Reverse: reverse the parts and separate them with periods
+ReverseComma: reverse the parts and separate them with commas
+First: return the first part
+Last: return the last part
+
+Date Options
+Place field
+Plain, Year, DayofWeek, NoDayOfWeek, Commas, NoCommas
+
+non RM standard added
+:ISO
+:Short
+
+
+These are not field options. They operate at a higher level.
+
+Formatting Codes
+<i> </i>
+<b> </b>
+<u> </u>
+<sc> </sc>
+<sup> </sup>
+<sub> </sub>
+
+Switches
+< >
+< | >
+
+test type 
+?   value   can use a field that is in the src/cit
+!   private - Source has private flag. Use the form:
+                <! NOT_PRIVATE_VALUE | PRIVATE_VALUE >
+                The `Private` input flag selects the second value when True
+                and the first value when False. Pass it in the flags argument,
+                e.g. {"Private": True}. If omitted, it defaults to False.
+
+
+Not mentioned in RM help
+Name field
+Under investigation: verify RootsMagic treats comma-formatted names (e.g. Doe, John)
+as surname-first even when no / / markers are present.
+enclose multi-word surnames in / / so it can be treated as
+a surname in its entirety.
+if name has a comma, it is assumed to be revered and all words before the comma
+are considered the surname and all parts after the comma are considered the given name.
+The / / could be used to enclose the surname, but that is optional and not usual.
+
+If there is no comma, the name is in forward order. 
+Words in / /  are considered the surname.
+If there are no / characters, then the last word is the surname and all other
+words are the given name.
+If only one / is present, treat it as a normal name character.
+
+Escape character
+/       forward slash !
+
+
+
+===========================================DIV50==
+Not applicable to Source & Citation name templates
+
+Fact fields
+These are not in src/cit.
+Date, Place, PlaceDetails, Desc
+Person, Spouse, Couple, Husband, Wife, 
+ThisPerson, OtherPersons, Role, [Field N], [Field N,Field NN,...]
+
+Date Options
+No context in src/cit
+InOn
+
+Name Parts
+not clear if used in src/cit since only given vs surname is parseable
+Prefix, Suffix, Nickname, Casual
+
+
+Age options
+No birth date in src/cit, so these do not apply
+
+
+Place & Description Prefix Options
+Not clear
+Plain, In, At, A
+
+
+Person Options
+No Person in src/cit, so these do not apply.
+Name, Poss, HeShe, HisHer, HimHer, Age, Role, Count
+
+Person Name 
+Cycling Options
+No Person in src/cit, so these do not apply.
+Cycle, NoCycle
+
+
+test type
+src/cit does not have this info
+%   gender
+@   living
+#   plural

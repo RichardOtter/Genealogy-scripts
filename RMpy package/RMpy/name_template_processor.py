@@ -8,9 +8,9 @@ Standard RM language:
 - Field formats- text-  :NoCaps, :Upper, :Lower, :Caps, :Proper
 - Field formats- date- :Year
 - Formatting codes (HTML-like markup)
-- Simple and value switches with conditional logic
+- Simple, value, and private switches with conditional logic
 - Nested switches
-- Escape characters for literal output
+- Escape characters for literal output (forward slash)
 - Field formats- name- :Reverse
 
 Additional features
@@ -31,9 +31,33 @@ Unparsable date text is left unchanged.
 
 import re
 from calendar import monthrange
-from typing import Dict, Tuple, Optional
+from typing import Dict, Tuple, Optional, Union
 
 from . import RMDate
+
+
+def process_name_template(
+    template: Optional[str],
+    field_data: Dict[str, Tuple[str, Optional[str]]],
+    flags: Optional[Dict[str, Union[str, bool]]] = None,
+) -> str:
+    """
+    Process a genealogy citation template.
+
+    Args:
+        template: The template string (None or empty uses default)
+        field_data: Dictionary mapping field names to (data_type, value) tuples
+                   Data types: "Name", "Date", "Place", "Text"
+        flags: Optional dictionary of flags (None treated as empty)
+
+    Returns:
+        Processed template string
+    """
+    try:
+        processor = NameTemplateProcessor(template, field_data, flags)
+        return processor.process()
+    except Exception as exc:
+        raise NameTemplateProcessingError(f"Template processing error: {exc}") from exc
 
 
 _SURNAME_MARK_RE = re.compile(r"/([^/]*)/")
@@ -44,11 +68,10 @@ def _strip_surname_marks(value: str) -> str:
 
 
 def _reverse_name(value: str) -> str:
-    """Swap name order. A surname marked as /surname1 surname2/ may contain
-    spaces; without a mark the last word is the surname."""
+    """Put the surname first; verify RootsMagic handling of comma-formatted names."""
     if "," in value:
         surname, given = (part.strip() for part in value.split(",", 1))
-        return _strip_surname_marks(f"{given} {surname}".strip())
+        return _strip_surname_marks(f"{surname}, {given}".strip())
     marked = _SURNAME_MARK_RE.search(value)
     if marked:
         surname = marked.group(1).strip()
@@ -59,6 +82,23 @@ def _reverse_name(value: str) -> str:
     if len(words) < 2:
         return value
     return f"{words[-1]}, {' '.join(words[:-1])}"
+
+
+def _format_place(value: str, option: str) -> str:
+    """Apply a place-part option to a comma-delimited place."""
+    parts = [
+        part.strip() if part.strip() else part
+        for part in value.split(",")
+    ]
+    if option == "first":
+        return parts[0].strip() if parts else ""
+    if option == "last":
+        return parts[-1].strip() if parts else ""
+    if option == "reverse":
+        return ". ".join(reversed(parts))
+    if option == "reversecomma":
+        return ", ".join(reversed(parts))
+    return value
 
 
 def _format_date(value: str, option: str) -> str:
@@ -185,7 +225,7 @@ class NameTemplateProcessor:
     """
     
     def __init__(self, template: Optional[str], field_data: Dict[str, Tuple[str, Optional[str]]],
-                 flags: Optional[Dict[str, str]] = None, *, allow_empty_field_data: bool = False):
+                 flags: Optional[Dict[str, Union[str, bool]]] = None, *, allow_empty_field_data: bool = False):
         """
         Initialize the template processor.
         
@@ -328,6 +368,8 @@ class NameTemplateProcessor:
             start, end, switch_text = innermost_switch
             if switch_text.startswith('<?'):
                 result = self._process_value_switch(switch_text)
+            elif switch_text.startswith('<!'):
+                result = self._process_private_switch(switch_text)
             else:
                 result = self._process_simple_switch(switch_text)
             
@@ -420,6 +462,25 @@ class NameTemplateProcessor:
             return pieces[1].strip() if len(pieces) > 1 else ""
         else:
             return pieces[2].strip() if len(pieces) > 2 else ""
+
+    def _process_private_switch(self, switch_text: str) -> str:
+        """Select the private or non-private branch using the Private flag."""
+        pieces = self._split_switch_pieces(switch_text[2:-1])
+        if len(pieces) < 2:
+            return ""
+
+        private_flag = self.flags.get("Private", False)
+        if isinstance(private_flag, str):
+            normalized_flag = private_flag.casefold()
+            if normalized_flag not in {"true", "false"}:
+                raise ValueError("Private flag must be True or False")
+            is_private = normalized_flag == "true"
+        elif isinstance(private_flag, bool):
+            is_private = private_flag
+        else:
+            raise ValueError("Private flag must be True or False")
+
+        return pieces[1].strip() if is_private else pieces[0].strip()
     
     def _split_switch_pieces(self, text: str) -> list:
         """Split switch by | but respect nesting."""
@@ -579,10 +640,15 @@ class NameTemplateProcessor:
         # Apply options
         field_type, _ = self.field_data_normalized[field_name.casefold()]
         is_name = field_type.casefold() == "name"
+        is_place = field_type.casefold() == "place"
         for option in options:
             option_lower = option.casefold()
             if option_lower in ("short", "iso", "year") and field_type.casefold() == "date":
                 value = _format_date(value, option_lower)
+            elif is_place and option_lower in (
+                "first", "last", "reverse", "reversecomma",
+            ):
+                value = _format_place(value, option_lower)
             elif option_lower == "reverse" and is_name:
                 value = _reverse_name(value)
             elif option_lower == "nocaps":
@@ -626,25 +692,3 @@ class NameTemplateProcessor:
             text = re.sub(pattern, '', text)
         
         return text
-
-
-def process_name_template(template: Optional[str], 
-                    field_data: Dict[str, Tuple[str, Optional[str]]],
-                    flags: Optional[Dict[str, str]] = None) -> str:
-    """
-    Process a genealogy citation template.
-    
-    Args:
-        template: The template string (None or empty uses default)
-        field_data: Dictionary mapping field names to (data_type, value) tuples
-                   Data types: "Name", "Date", "Place", "Text"
-        flags: Optional dictionary of flags (None treated as empty)
-    
-    Returns:
-        Processed template string
-    """
-    try:
-        processor = NameTemplateProcessor(template, field_data, flags)
-        return processor.process()
-    except Exception as exc:
-        raise NameTemplateProcessingError(f"Template processing error: {exc}") from exc
