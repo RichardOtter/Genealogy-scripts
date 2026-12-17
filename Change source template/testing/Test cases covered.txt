@@ -1,0 +1,20 @@
+Unit test cases covered
+=======================
+
+Test file: test_change_source_template.py
+
+1. Parse field mappings and remove surrounding quotes from configuration strings.
+2. Rename XML fields, delete fields mapped to NULL, and create destination fields
+   mapped from NULL.
+3. Reject field mappings that would create a duplicate field name.
+4. Read source XML containing a legacy prefix and add a missing Fields element.
+5. Parse source-template field definitions and report source versus citation fields.
+6. Check old and new source-template names, including case-insensitive matches,
+   missing templates, and identical old/new names.
+7. Accept a field mapping that uses valid source and citation fields.
+8. Reject mappings that use a field from the wrong template field category.
+9. Convert a selected source and its citations, update the source template ID,
+   and preserve the citation/source field values.
+10. Convert and write citation XML for field renames without a separate commit.
+11. Dispatch MAKE_CHANGES through run_selected_features and update the database.
+12. Reject an invalid boolean value in the OPTIONS configuration.

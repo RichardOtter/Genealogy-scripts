@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 # Add RMpy package to path
-rmpy_path = Path(__file__).parent.parent
+rmpy_path = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(rmpy_path))
 
 from RMpy.name_template_processor import (

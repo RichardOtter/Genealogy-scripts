@@ -421,6 +421,8 @@ def adjust_xml_fields(field_mapping, root_element):
     # For now, make it a requirement that all fields in new template be
     # included as destinations in field mapping if they are to be fixed
     for transform in field_mapping:
+        if transform[1] == "NULL":
+            continue
         # check whether transform[1] already exists as a Name
         if root_element.find("Fields/Field[Name='" + transform[1] + "']") == None:
             # if it does not exist, create it

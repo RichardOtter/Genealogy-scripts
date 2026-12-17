@@ -16,7 +16,6 @@ import RMpy.common as RMc  # type: ignore
 
 
 # ===================================================DIV60==
-
 def launcher(utility_info):
 
     db_connection = None
@@ -37,7 +36,7 @@ def launcher(utility_info):
         # see   https://docs.python.org/3/library/configparser.html
         if len(sys.argv) > 2:
             raise RMc.RM_Py_Exception(
-                "\n\nERROR: Only one parameter allowed.\n"
+                "\n\nERROR: Only one commandline parameter allowed.\n"
                 "       Enclose the configuration file path parameter with \n"
                 "       double quotes if it contains spaces or special characters.")
         if len(sys.argv) == 2:
@@ -136,15 +135,19 @@ def launcher(utility_info):
             if not rmnocase_path.exists():
                 report_has_errors = True
                 raise RMc.RM_Py_Exception(
-                    f'ERROR: Path for RMNOCASE extension (unifuzz64.dll)\n'
+                    f'ERROR: Path for RMNOCASE extension (RMNOCASE_surrogate.dll)\n'
                     f'not found: {rmnocase_path}\n\n')
 
         if utility_info["RMNOCASE_optional"]:
-            rmnocase_path = Path(RMc.get_unquoted_value(config['FILE_PATHS']['RMNOCASE_PATH']))
-            if not rmnocase_path.exists():
+            if config.has_option('FILE_PATHS', 'RMNOCASE_PATH'):
+                rmnocase_path = Path(RMc.get_unquoted_value(
+                    config['FILE_PATHS']['RMNOCASE_PATH']))
+            else:
+                rmnocase_path = None
+            if rmnocase_path is not None and not rmnocase_path.exists():
                 report_has_errors = True
                 raise RMc.RM_Py_Exception(
-                    f'ERROR: Path for RMNOCASE extension (unifuzz64.dll)\n'
+                    f'ERROR: Path for RMNOCASE extension (RMNOCASE_surrogate.dll)\n'
                     f'not found: {rmnocase_path}\n\n')
 
         regexp_path = None
@@ -155,19 +158,23 @@ def launcher(utility_info):
                 report_has_errors = True
                 raise RMc.RM_Py_Exception(
                     'ERROR: REGEXP_PATH must be specified.')
-            if not rmnocase_path.exists():
-                report_has_errors = True
-                raise RMc.RM_Py_Exception(
-                    f'ERROR: Path for REGEXP extension not found:'
-                    f' {rmnocase_path}\n\n')
-
-        if utility_info["RegExp_optional"]:
-            regexp_path = Path(RMc.get_unquoted_value(config['FILE_PATHS']['REGEXP_PATH']))
             if not regexp_path.exists():
                 report_has_errors = True
                 raise RMc.RM_Py_Exception(
                     f'ERROR: Path for REGEXP extension not found:'
-                    f' {rmnocase_path}\n\n')
+                    f' {regexp_path}\n\n')
+
+        if utility_info["RegExp_optional"]:
+            if config.has_option('FILE_PATHS', 'REGEXP_PATH'):
+                regexp_path = Path(RMc.get_unquoted_value(
+                    config['FILE_PATHS']['REGEXP_PATH']))
+            else:
+                regexp_path = None
+            if regexp_path is not None and not regexp_path.exists():
+                report_has_errors = True
+                raise RMc.RM_Py_Exception(
+                    f'ERROR: Path for REGEXP extension not found:'
+                    f' {regexp_path}\n\n')
 
         # RM database file info
         file_modification_time = datetime.fromtimestamp(
