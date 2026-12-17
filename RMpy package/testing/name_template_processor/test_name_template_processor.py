@@ -406,6 +406,25 @@ class TestCapitalizationOptions(unittest.TestCase):
         self.assertEqual("JOHN DOE", result)
 
 
+class TestAbbreviationOptions(unittest.TestCase):
+    """Test abbreviation options for text fields."""
+
+    def test_selects_full_and_abbreviated_text(self):
+        field_data = {"Title": ("Text", "Full title || Short title")}
+        result = process_name_template(
+            "[Title:NoAbbrev]|[Title:Abbrev]", field_data)
+        self.assertEqual("Full title|Short title", result)
+
+    def test_without_separator_or_on_other_field_types_keeps_value(self):
+        field_data = {
+            "Plain": ("Text", "Plain text"),
+            "Name": ("Name", "Full name||Short name"),
+        }
+        result = process_name_template(
+            "[Plain:Abbrev]|[Name:Abbrev]", field_data)
+        self.assertEqual("Plain text|Full name||Short name", result)
+
+
 class TestDataTypes(unittest.TestCase):
     """Test that data types are handled correctly."""
     

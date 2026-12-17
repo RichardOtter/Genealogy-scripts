@@ -61,7 +61,8 @@ NoCaps, Upper, Lower, Caps, Proper
 
 Abbreviation
 Text field
-These use a || in the data fields to separate full from abbrev
+Use `||` in the text field to separate the full and abbreviated forms:
+NOT_ABBREVIATED || ABBREVIATED
 NoAbbrev, Abbrev
 
 Name Parts
@@ -110,23 +111,27 @@ test type
 
 Not mentioned in RM help
 Name field
+Enclose multi-word surnames in / / so the can be treated as a single surname.
+
+Escape character
+/       forward slash !
+
+
+Name field
+Can an entered name already be in the Reversed state?
 Under investigation: verify RootsMagic treats comma-formatted names (e.g. Doe, John)
-as surname-first even when no / / markers are present.
-enclose multi-word surnames in / / so it can be treated as
-a surname in its entirety.
-if name has a comma, it is assumed to be revered and all words before the comma
+as surname-first.
+if name has a comma, it is assumed to be reversed and all words before the comma
 are considered the surname and all parts after the comma are considered the given name.
-The / / could be used to enclose the surname, but that is optional and not usual.
+The / / could be used to enclose the surname, but that is optional and never output.
 
 If there is no comma, the name is in forward order. 
 Words in / /  are considered the surname.
 If there are no / characters, then the last word is the surname and all other
 words are the given name.
-If only one / is present, treat it as a normal name character.
-
-Escape character
-/       forward slash !
-
+If only one / is present, it is treated it as a normal name character.
+If multiple sets of / /  are found, use the first set as the surname delimiters.
+(This is probably an error case.)
 
 
 ===========================================DIV50==

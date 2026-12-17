@@ -643,7 +643,17 @@ class NameTemplateProcessor:
         is_place = field_type.casefold() == "place"
         for option in options:
             option_lower = option.casefold()
-            if option_lower in ("short", "iso", "year") and field_type.casefold() == "date":
+            if (
+                field_type.casefold() == "text"
+                and option_lower in ("noabbrev", "abbrev")
+            ):
+                not_abbreviated, separator, abbreviated = value.partition("||")
+                if separator:
+                    if option_lower == "noabbrev":
+                        value = not_abbreviated.strip()
+                    else:
+                        value = abbreviated.strip()
+            elif option_lower in ("short", "iso", "year") and field_type.casefold() == "date":
                 value = _format_date(value, option_lower)
             elif is_place and option_lower in (
                 "first", "last", "reverse", "reversecomma",
