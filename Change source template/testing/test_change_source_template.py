@@ -175,9 +175,96 @@ class ChangeSourceTemplateTests(unittest.TestCase):
         config["FIELD_MAP"]["MAPPING_CITATION"] = (
             "Person > PersonName\nPage > Volume")
         config["FIELD_MAP"]["MAPPING_SOURCE"] = (
-            "Title > Title\nOldSource > NULL")
+            "Title > Title\nOldSource > NULL\nNULL > NewSource")
         CHANGE.check_mapping_feature(config, report, self.connection)
         self.assertIn("No problems detected", report.getvalue())
+
+    def test_check_mapping_warns_about_unmapped_old_and_new_fields(self):
+        config = self.source_config()
+        config["FIELD_MAP"]["MAPPING_SOURCE"] = "Title > Title"
+        config["FIELD_MAP"]["MAPPING_CITATION"] = "Person > PersonName"
+        report = io.StringIO()
+
+        CHANGE.check_mapping_feature(config, report, self.connection)
+
+        output = report.getvalue()
+        self.assertIn(
+            'The new source field "NewSource" is not a MAPPING_SOURCE '
+            'destination and will not be created.', output)
+        self.assertIn(
+            'The old source field "OldSource" is not mapped and is absent '
+            "from the new template", output)
+        self.assertIn(
+            'The new citation field "Volume" is not a MAPPING_CITATION '
+            'destination and will not be created.', output)
+        self.assertIn(
+            'The old citation field "Page" is not mapped and is absent '
+            "from the new template", output)
+        self.assertIn("Mapping checks completed with warnings", output)
+        self.assertNotIn("No problems detected", output)
+
+    def test_check_mapping_warns_when_field_types_change(self):
+        new_defs = self.connection.execute(
+            "SELECT FieldDefs FROM SourceTemplateTable WHERE TemplateID = 2"
+        ).fetchone()[0]
+        new_defs = new_defs.replace(
+            b"<Field><FieldName>NewSource</FieldName><Type>Text</Type>",
+            b"<Field><FieldName>NewSource</FieldName><Type>Date</Type>")
+        self.connection.execute(
+            "UPDATE SourceTemplateTable SET FieldDefs = ? WHERE TemplateID = 2",
+            (new_defs,))
+
+        config = self.source_config()
+        config["FIELD_MAP"]["MAPPING_SOURCE"] = (
+            "Title > Title\nOldSource > NewSource")
+        config["FIELD_MAP"]["MAPPING_CITATION"] = (
+            "Person > PersonName\nPage > Volume")
+        report = io.StringIO()
+
+        CHANGE.check_mapping_feature(config, report, self.connection)
+
+        self.assertIn(
+            'MAPPING_SOURCE maps "OldSource" (Text) to "NewSource" (Date); '
+            "verify the type change is intended.", report.getvalue())
+
+    def test_check_mapping_warns_about_duplicate_template_field_names(self):
+        new_defs = self.connection.execute(
+            "SELECT FieldDefs FROM SourceTemplateTable WHERE TemplateID = 2"
+        ).fetchone()[0]
+        duplicate_field = (
+            b"<Field><FieldName>NewSource</FieldName><Type>Text</Type>"
+            b"<CitationField>False</CitationField></Field>")
+        new_defs = new_defs.replace(b"</Fields>", duplicate_field + b"</Fields>")
+        self.connection.execute(
+            "UPDATE SourceTemplateTable SET FieldDefs = ? WHERE TemplateID = 2",
+            (new_defs,))
+
+        config = self.source_config()
+        config["FIELD_MAP"]["MAPPING_CITATION"] = (
+            "Person > PersonName\nPage > Volume")
+        report = io.StringIO()
+
+        CHANGE.check_mapping_feature(config, report, self.connection)
+
+        self.assertIn(
+            'The new source template defines the source field "NewSource" '
+            "more than once.", report.getvalue())
+
+    def test_make_changes_reports_mapping_warnings_and_continues(self):
+        config = self.source_config(make_changes="on")
+        config["FIELD_MAP"]["MAPPING_SOURCE"] = "Title > Title"
+        config["FIELD_MAP"]["MAPPING_CITATION"] = (
+            "Person > PersonName\nPage > Volume")
+        report = io.StringIO()
+
+        CHANGE.run_selected_features(config, self.connection, report)
+
+        self.assertIn("Mapping warnings:", report.getvalue())
+        self.assertEqual(
+            2,
+            self.connection.execute(
+                "SELECT TemplateID FROM SourceTable WHERE SourceID = 10"
+            ).fetchone()[0])
 
     def test_check_mapping_feature_rejects_wrong_field_category(self):
         config = self.source_config()

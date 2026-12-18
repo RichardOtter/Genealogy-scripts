@@ -30,8 +30,8 @@ A common use case is to add to or rename the fields of a source template that's
 already in use. The work flow using this utility, involves :
 * Copy the in-use source template (using the "Copy" button in the RM source
   templates list window)
-* Rename and edit the Source Template copy to have the desired fields
-* Uses this utility to switch the sources that used the old template to
+* Edit the Source Template-copy to have the desired fields
+* Use this utility to switch the sources that used the old template to
   instead use the newly created template.
 
 See "All possible Source Template changes" in the Notes section before
@@ -57,55 +57,56 @@ Other utilities can do that. (see: LumpSources another utility in this suite.)
 █_INCLUDE: REUSE_LIB_STEPS_0_LARGE_CHANGES
 █_INCLUDE: REUSE_LIB_STEPS_1
 █_INCLUDE: REUSE_LIB_STEPS_2
+█_INCLUDE: REUSE_LIB_STEPS_2_A
 ==========-
-STEP 0		Both options off
-
-=========-
-Look at the section of the config file containing options:
+Next, look at the section of the config file containing options:
 [OPTIONS]
 CHECK_MAPPING_DETAILS  = off
 MAKE_CHANGES           = off
 
-Keep both of these options off at first while you configure the
-mappings and review the report.
-
-At most one of CHECK_MAPPING_DETAILS and MAKE_CHANGES may be on.
+Keep both of these options off for now.
 
 Save the config file but leave it open in Notepad.
 
 =========-
+STEP 0    Confirm DB_PATH
+
 Double click the "ChangeSourceTemplate.py" file in the working folder
 to start the utility.
 
 =========-
 A terminal window is momentarily displayed while the utility processes
 the commands and then the terminal window is closed and the
-utility is exited.
+utility exits.
 
 =========-
 The report file is displayed in Notepad for you inspection.
 
 =========-
-If the database file couldn't be found, fix the config file, save it and re-run
-the utility until you get it right.
-
 If the report file did not open in NotePad, read the section "APPENDIX
 Troubleshooting" below.
+
+If the database file couldn't be found, fix the config file, save it and re-run
+the utility until you get it right.
 
 ==========-
 STEP 1		Configure and check template names
 
-Now you know what to expect when running the utility and how to configure the
-config file. You're ready to start, but first, you need to figure out what needs
-to be accomplished and tell the utility.
+At this point, the config file has the information to allow the app to find your
+database.
 
-The report from the first run probably has an error message stating
-that the source templates could not be found.
+Now you know what to expect when running the utility and generally, how to
+configure the config file. You're ready to start, but first, you need to figure
+out what needs to be accomplished and tell the utility.
 
-Assumed scenario: There is a source template in the RM file that is not quite 
+Assumed scenario: 
+There is a source template in the RM file that is not quite 
 right. You've used it to create sources, and, because of the template, they're
 not quite right either.
 Check your database and determine the exact name of the not-quite-right template.
+
+The report from the first run probably has an error message stating
+that the source templates could not be found.
 
 Look at the config file, still open in NotePad and find the section :
 
@@ -129,28 +130,21 @@ Your config file in NotePad should now have the new names:
 TEMPLATE_OLD    = not-quite-right template name
 TEMPLATE_NEW    = new and improved template name
 
-for example, using a RM built-in template
+for example, using an old RM built-in template
 
 [SOURCE_TEMPLATES]
 TEMPLATE_OLD    = Birth Registration, state level
 TEMPLATE_NEW    = Birth Registration, state level-NEW
 
-The utility checks both names automatically on every run. Leave both options
-off for now and run it to confirm that the names exist and identify different
-templates.
-
 =========-
 Double click the "ChangeSourceTemplate.py" file in the working folder
 to start the utility.
-A terminal window is momentarily displayed while the utility processes
-the commands and then the terminal window is closed and the
-utility is exited.
-The report file is displayed in Notepad for you inspection.
+As before, the report file is displayed in Notepad for you inspection.
 
-=========-
-Check that there are no error messages listed in the Report file.
-If a source template name couldn't be found, fix the config file, save it and
-re-run the utility until you get it right.
+The utility checks that both names are found in your database. 
+
+If the report file state that one or both source template could not be
+found, edit the config file and re-run the program until you get it right.
 
 A common issue is that template names may an embedded space, a leading or
 trailing space.
@@ -170,41 +164,25 @@ In the config file, look for the line:
 SOURCE_NAME_LIKE  = %
 
 This line specifies the matching pattern that determines the sources to be
-switched. Leave it alone for now.
-
-The source list is included automatically in every report. Edit SOURCE_NAME_LIKE
-to choose which sources will be selected; use % to match all sources using the
-old template.
+switched. Leave it alone for now. 
+It is set to match all sources using TEMPLATE_OLD.
 
 =========-
-Double click the "ChangeSourceTemplate.py" file in the working folder
-to start the utility.
-A terminal window is momentarily displayed while the utility processes
-the commands and then the terminal window is closed and the
-utility is exited.
-The report file is displayed in Notepad for you inspection.
+The last Report file generated, assuming if found the templates, will also list
+all matching sources.
+If you want to change only some of the sources, see the Notes section below
+for "Limiting which source are changed"
 
 =========-
-Check that there are no error messages listed in the Report file. You should
-see a list of all sources that were created using the Old Template.
+Looking at the last Report file generated, 
+check that there are no error messages listed in the Report file.
+You should see a list of all sources that were created using the Old Template.
 Any or all of these listed sources may be converted to the new template.
-
-If you want to convert all of them, you can go to the next step. If only some
-are to be converted, you will need to edit the line SOURCE_NAME_LIKE = % and
-rerun the utility to confirm that the correct sources are listed.
-
-Note that SOURCE_NAME_LIKE can specify an exact match or a wildcard match.
-The wildcard match may use the two SQL LIKE wildcard characters "%" and "_".
-Note that the search is not case sensitive and more than one wildcard character
-can be used in a search. See Notes for further ideas.
-
-For additional help, see, for instance:
-https://www.sqlitetutorial.net/sqlite-like/
 
 ==========-
 STEP 3		Review template fields and prepare mappings
 
-Now the utility has to be told how the old template relates to the new one.
+Next the utility will be told how the old template relates to the new one.
 
 This is done with the FIELD_MAPPING section of the config file.
 Many changes can be made to source templates that do not require this
@@ -216,22 +194,11 @@ The fields in both templates are included automatically in every report.
 Use that listing to build the mappings in [FIELD_MAP].
 
 =========-
-Double click the "ChangeSourceTemplate.py" file in the working folder
-to start the utility.
-A terminal window is momentarily displayed while the utility processes
-the commands and then the terminal window is closed and the
-utility is exited.
-The report file is displayed in Notepad for you inspection.
-
-=========-
-Leave the report open in Notepad. It will be used in the next step.
-
-=========-
 Check that there are no error messages listed in the Report file.
 You will see a list of all the fields in the old and new templates.
 
 As part of the process of designing a new template that fixes an
-old one, it's important to map out how field names correspond.
+old one, it's important to map out how the old and new field names correspond.
 That is what the mapping values are for. That mapping will be
 inserted into the section [FIELD_MAP] as values for the
 keys MAPPING_SOURCE and MAPPING_CITATION.
@@ -241,10 +208,10 @@ switching templates.
 
 We'll create the mapping from the information in the report file just displayed.
 
-Using the built-in source template "Birth Registration, state level"
+Using the old RM source template "Birth Registration, state level"
 as an example-
 
-The report files lists its fields as-
+The report lists its fields as-
 
 OLD TEMPLATE
 source     Text     "Repository"
@@ -273,7 +240,7 @@ embedded, leading or trailing, must be enclosed in double quotes as shown.
 
 First, copy the Old Template listing into a new text file and then move the
 source fields to the top and the citation fields to the bottom and add a couple
-of blank lines to separate them, as they are processed separately.
+of blank lines to separate them, as they are processed separately. Like so-
 
 ======
 source     Text     "Repository"
@@ -328,8 +295,8 @@ citation    Date  "Date"             "Date"
 citation                             "ID-number"
 ======
 
-For a field that is to be created, but which will be empty because there is no
-existing data, use the word NULL in the source, as shown here:
+For a field that is to be created (and will be empty because there is no
+existing data) use the word NULL in the source, as shown here:
 
 ======
 source      Text   "Repository"      "RepositoryName"
@@ -345,7 +312,8 @@ citation           NULL              "ID-number"
 ======
 
 Check to be sure that the data types match for the source & destination.
-They do not have to match, but be convinced that you want to make the change.
+They do not have to match, but the utility will warn when a mapped field's
+type changes. Confirm that you intend to make the change.
 
 Next, remove the first 2 columns. They are not used in the mapping.
 
@@ -380,8 +348,9 @@ MAPPING_CITATION =
    NULL            > "ID-number"
 ======
 
-The rows with the field names must be indented with at least 1 space.
-All the rows in a value must have the same indentation.
+The rows with the field names must be indented with at least 1 space more
+than the Key names.
+All the rows in a value should have the same indentation.
 The space between the columns and the ">" is flexible.
 There is one or more blank lines at the end of a value (MAPPING_SOURCE and
 MAPPING_CITATION) separating it from the next item.
@@ -391,7 +360,11 @@ This text will be used in the next step.
 ==========-
 STEP 4		Validate the field mappings
 
-In [OPTIONS], set CHECK_MAPPING_DETAILS = on and MAKE_CHANGES = off.
+Edit the config file so the options are set as follows-
+[OPTIONS]
+CHECK_MAPPING_DETAILS  = on
+MAKE_CHANGES           = off
+
 Only one of these options may be on at a time.
 
 Look at the [FIELD_MAP] section in the config file.
@@ -403,17 +376,18 @@ Save the config file but leave it open in Notepad.
 Double click the "ChangeSourceTemplate.py" file in the working folder
 to start the utility.
 
-=========-
-A terminal window is momentarily displayed while the utility processes
-the commands and then the terminal window is closed and the
-utility is exited.
+As before, a terminal window is momentarily displayed and the report file is
+displayed in Notepad for you inspection.
 
 =========-
-The report file is displayed in Notepad for you inspection.
-
 Check that there are no error messages listed in the Report file.
 If the mapping checks out as valid, you will see the message:
 No problems detected in the specified mapping.
+
+The report may instead say that mapping checks completed with warnings.
+Warnings identify new fields without mapping destinations, old fields left
+unmapped, duplicate field names in a template, or mapped fields with different
+types. These warnings do not stop mapping validation.
 
 You may get a message saying that one of the fields could not be located.
 If so, make the fix in the Mapping and rerun.
@@ -421,16 +395,23 @@ If so, make the fix in the Mapping and rerun.
 If the report file did not open in NotePad, read the section "APPENDIX
 Troubleshooting" below. It's likely that a formatting error has been
 introduced in to the config file after pasting in the new mapping text.
+Config files can be tricky. Paste the file into AI and ask why the ini file is
+not correctly formatted for help.
 
 The utility also repeats these mapping checks automatically before making
-changes, so this validation run is optional.
+changes, so this validation run is optional, but recommended.
 
 ==========-
 STEP 5		Make the changes
 
-In [OPTIONS], set CHECK_MAPPING_DETAILS = off and MAKE_CHANGES = on.
+[OPTIONS]
+CHECK_MAPPING_DETAILS  = off
+MAKE_CHANGES           = on
+
 The utility checks the mappings and selected source data before it updates
 anything. Correct any reported configuration errors and run it again.
+Review any mapping warnings in the report; they are non-blocking, but may
+indicate fields that will not be created or data that will remain unused.
 
 Save the config file but leave it open in Notepad.
 
@@ -439,12 +420,8 @@ Double click the "ChangeSourceTemplate.py" file in the working folder
 to start the utility.
 
 =========-
-A terminal window is momentarily displayed while the utility processes
-the commands and then the terminal window is closed and the
-utility is exited.
-
-=========-
-The report file is displayed in Notepad for you inspection.
+As before,aA terminal window is momentarily displayed and the report file is 
+displayed in Notepad for you inspection.
 
 Check that there are no error messages listed in the Report file.
 
@@ -462,6 +439,21 @@ Consider whether to rename TEST.rmtree and use it as your research database.
 
 =========================================================================DIV80==
 Notes
+
+===========-
+Limiting which source are changed
+
+If only some are to be converted, you will need to edit the line
+SOURCE_NAME_LIKE = % and rerun the utility to confirm that the correct sources
+are listed.
+
+Note that SOURCE_NAME_LIKE can specify an exact match or a wildcard match.
+The wildcard match may use the two SQL LIKE wildcard characters "%" and "_".
+Note that the search is not case sensitive and more than one wildcard character
+can be used in a search. See Notes for further ideas.
+
+For additional help, see, for instance:
+https://www.sqlitetutorial.net/sqlite-like/
 
 ===========-
 Template specified data fields in RM
@@ -485,6 +477,7 @@ As above, the "others" are the data fields defined for this particular citation
 and they are specified by the Source Template.
 
 ===========-
+Reference
 Listing of all possible Source Template changes:
 
 Main window:
@@ -555,6 +548,17 @@ See the "LumpSources" utility for possible assistance.
 
 Group 4:
 *    add new data fields
+
+Use this utility to make these changes or 
+use the much simpler app RepairFields.
+
+If the utility is not used and these changes are made:
+*    add new fields
+
+New fields will not be correctly initialized, the RM sentence language will not
+see the new field as empty when tested by <> in the sentence language.
+
+Group 5:
 *    delete data fields
 *    change data field name
 
@@ -565,9 +569,6 @@ If the utility is not used and these changes are made:
 Data is be invisible when accessed with the new name. The old data remains, but
 is hidden. (it will still be accessible by the footnote templates, but the old
 field will not show during data entry/edit.)
-*    add new fields
-New fields will not be correctly initialized, the RM sentence language will not
-see the new field as empty when tested by <> in the sentence language.
 *    delete fields
 Old data not removed, but is only hidden. This is not really a problem, but
 it's not tidy.
@@ -646,8 +647,9 @@ contain space characters.
 
 If you specify a name in the config file that is not unique, the report file
 will show the problem. Simply rename the item in the database to make the name
-unique. If you have duplicate field names that are of the same type (source vs
-citation), I don't know what to say. You will find odd behavior. Good luck.
+unique. Duplicate field names within the same source/citation category produce
+a mapping warning. Review or rename them in RootsMagic before making changes,
+as they can make the mapping ambiguous.
 
 If the template name, field name or SOURCE_NAME_LIKE variable contains a space
 character at the start or the end the blank will generally be invisible when

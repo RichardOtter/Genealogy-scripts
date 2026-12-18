@@ -203,11 +203,9 @@ Rename the database copy to "TEST.rmtree" in order to prevent any
 confusion about the purpose of the new file.
 
 ==========-
-Edit the sample RM-Python-config.ini file in the working folder.
-(See the section "APPENDIX  Config file: location, contents and editing"
-if you need help)
+Edit the RM-Python-config.ini file in the working folder.
 
-A summary of the config file (ini file) structure:
+First, here is a summary of the config file (ini file) structure:
       The names in square brackets are section names.
       The items in a section are key-value pairs.
 
@@ -231,6 +229,9 @@ more utilities in sequence.
 
 The next key: REPORT_FILE_DISPLAY_APP names the app that will be automatically
 called to display the report file.
+
+See the section "APPENDIX  Config file: location, contents and editing" if
+you need help)
 
 =========================================================================DIV80==
 REUSE_LIB_STEPS_2_A

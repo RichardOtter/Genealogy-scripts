@@ -29,3 +29,7 @@ Test file: test_change_source_template.py
 18. Report missing field-map configuration without updating source data.
 19. Report an unmatched source pattern without changing the database.
 20. Reject enabling CHECK_MAPPING_DETAILS and MAKE_CHANGES together.
+21. Warn about new fields without mapping destinations and old fields left unmapped.
+22. Warn when a mapped field changes data type.
+23. Warn when a template defines the same field name more than once.
+24. Report non-blocking mapping warnings during MAKE_CHANGES.

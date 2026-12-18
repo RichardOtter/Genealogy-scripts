@@ -259,9 +259,12 @@ def validate_field_mappings(config, dbConnection):
         field_mapping_citation, "MAPPING_CITATION",
         old_citation_fields, new_citation_fields, "citation")
 
+    warnings = get_mapping_warnings(
+        old_fields, new_fields, field_mapping_source, field_mapping_citation)
+
     return (
         old_template_ID, new_template_ID,
-        field_mapping_source, field_mapping_citation)
+        field_mapping_source, field_mapping_citation, warnings)
 
 
 # ===================================================DIV60==
@@ -308,6 +311,96 @@ def validate_mapping_rows(mapping, mapping_name, old_fields, new_fields,
 
 
 # ===================================================DIV60==
+def get_mapping_warnings(old_fields, new_fields, mapping_source,
+                         mapping_citation):
+
+    warnings = []
+    for template_label, fields in (
+            ("old", old_fields), ("new", new_fields)):
+        seen_fields = set()
+        duplicate_fields = set()
+        for field in fields:
+            field_key = (field[1], field[3])
+            if field_key in seen_fields:
+                duplicate_fields.add(field_key)
+            seen_fields.add(field_key)
+        for field_category, field_name in sorted(
+                duplicate_fields, key=lambda item: (item[0], str(item[1]))):
+            warnings.append(
+                F'The {template_label} source template defines the {field_category} '
+                F'field "{field_name}" more than once.')
+
+    for field_category, mapping_name, field_mapping in (
+            ("source", "MAPPING_SOURCE", mapping_source),
+            ("citation", "MAPPING_CITATION", mapping_citation)):
+        old_category_fields = [
+            field for field in old_fields if field[1] == field_category]
+        new_category_fields = [
+            field for field in new_fields if field[1] == field_category]
+        old_names = [field[3] for field in old_category_fields]
+        new_names = [field[3] for field in new_category_fields]
+        old_name_set = set(old_names)
+        new_name_set = set(new_names)
+        mapped_sources = {
+            row[0] for row in field_mapping if row[0] != "NULL"}
+        mapped_destinations = {
+            row[1] for row in field_mapping if row[1] != "NULL"}
+
+        for field_name in dict.fromkeys(new_names):
+            if field_name in mapped_destinations:
+                continue
+            if field_name in old_name_set:
+                warnings.append(
+                    F'The new {field_category} field "{field_name}" is not a '
+                    F'{mapping_name} destination. Existing values can carry '
+                    "over, but missing XML fields will not be recreated.")
+            else:
+                warnings.append(
+                    F'The new {field_category} field "{field_name}" is not a '
+                    F'{mapping_name} destination and will not be created.')
+
+        for field_name in dict.fromkeys(old_names):
+            if field_name in mapped_sources or field_name in new_name_set:
+                continue
+            warnings.append(
+                F'The old {field_category} field "{field_name}" is not mapped '
+                "and is absent from the new template; its XML data may remain "
+                "unused.")
+
+        for source_field, destination_field in field_mapping:
+            if source_field == "NULL" or destination_field == "NULL":
+                continue
+            old_matches = [
+                field for field in old_category_fields
+                if field[3] == source_field]
+            new_matches = [
+                field for field in new_category_fields
+                if field[3] == destination_field]
+            if len(old_matches) != 1 or len(new_matches) != 1:
+                continue
+            old_type = old_matches[0][2]
+            new_type = new_matches[0][2]
+            if old_type != new_type:
+                warnings.append(
+                    F'{mapping_name} maps "{source_field}" ({old_type}) to '
+                    F'"{destination_field}" ({new_type}); verify the type '
+                    "change is intended.")
+
+    return warnings
+
+
+# ===================================================DIV60==
+def write_mapping_warnings(report_file, warnings):
+
+    if not warnings:
+        return
+    report_file.write("\nMapping warnings:\n")
+    for warning in warnings:
+        report_file.write(F"WARNING: {warning}\n")
+    report_file.write('\n')
+
+
+# ===================================================DIV60==
 def check_mapping_feature(config, report_file, dbConnection):
 
     report_file.write('\nThe field mappings, as entered in the configuration file:\n\n')
@@ -328,10 +421,15 @@ def check_mapping_feature(config, report_file, dbConnection):
                 report_file.write(mapping)
         report_file.write('\n\n')
 
-    validate_field_mappings(config, dbConnection)
-
-    report_file.write(
-        "\n\n" "No problems detected in the specified mapping." '\n\n')
+    _, _, _, _, warnings = validate_field_mappings(config, dbConnection)
+    write_mapping_warnings(report_file, warnings)
+    if warnings:
+        report_file.write(
+            "\nMapping checks completed with warnings; review them before "
+            "proceeding.\n\n")
+    else:
+        report_file.write(
+            "\n\n" "No problems detected in the specified mapping." '\n\n')
     return
 
 
@@ -351,8 +449,10 @@ def make_changes_feature(config, reportF, dbConnection):
             "ERROR: [SOURCES] SOURCE_NAME_LIKE cannot be empty. Use % to "
             "match all sources using the old template.")
 
-    oldTemplateID, newTemplateID, field_mapping_source, field_mapping_citation = (
-        validate_field_mappings(config, dbConnection))
+    (oldTemplateID, newTemplateID, field_mapping_source,
+     field_mapping_citation, mapping_warnings) = validate_field_mappings(
+         config, dbConnection)
+    write_mapping_warnings(reportF, mapping_warnings)
 
     # srcTuples has a subset of sourceTable rows and columns
     try:
