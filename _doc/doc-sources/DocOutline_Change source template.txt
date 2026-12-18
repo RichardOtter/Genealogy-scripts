@@ -57,7 +57,9 @@ Other utilities can do that. (see: LumpSources another utility in this suite.)
 █_INCLUDE: REUSE_LIB_STEPS_0_LARGE_CHANGES
 █_INCLUDE: REUSE_LIB_STEPS_1
 █_INCLUDE: REUSE_LIB_STEPS_2
-█_INCLUDE: REUSE_LIB_STEPS_2_A
+If you followed the above instructions exactly, no changes to the key-values in
+the [FILE_PATHS] section are needed.
+
 ==========-
 Next, look at the section of the config file containing options:
 [OPTIONS]
@@ -197,11 +199,10 @@ Use that listing to build the mappings in [FIELD_MAP].
 Check that there are no error messages listed in the Report file.
 You will see a list of all the fields in the old and new templates.
 
-As part of the process of designing a new template that fixes an
-old one, it's important to map out how the old and new field names correspond.
-That is what the mapping values are for. That mapping will be
-inserted into the section [FIELD_MAP] as values for the
-keys MAPPING_SOURCE and MAPPING_CITATION.
+As part of the process of designing a new template that fixes an old one, it's
+important to map out how the old and new field names correspond. That is what
+the mapping values are for. That mapping will be inserted into the section
+[FIELD_MAP] as values for the keys MAPPING_SOURCE and MAPPING_CITATION.
 
 These values tell the utility how to transfer the information when
 switching templates.
