@@ -20,9 +20,6 @@ import xml.etree.ElementTree as ET
 #    FILE_PATHS  REPORT_FILE_PATH
 #    FILE_PATHS  REPORT_FILE_DISPLAY_APP
 #
-#    OPTIONS     CHECK_TEMPLATE_NAMES
-#    OPTIONS     LIST_SOURCES
-#    OPTIONS     LIST_TEMPLATE_DETAILS
 #    OPTIONS     CHECK_MAPPING_DETAILS
 #    OPTIONS     MAKE_CHANGES
 #
@@ -61,42 +58,42 @@ def main():
 # ===================================================DIV60==
 def run_selected_features(config, db_connection, report_file):
 
-    # test option values conversion to boolean
-    RMc.get_bool_option(config, 'OPTIONS', 'CHECK_TEMPLATE_NAMES')
-    RMc.get_bool_option(config, 'OPTIONS', 'LIST_SOURCES')
-    RMc.get_bool_option(config, 'OPTIONS', 'LIST_TEMPLATE_DETAILS')
-    RMc.get_bool_option(config, 'OPTIONS', 'CHECK_MAPPING_DETAILS')
-    RMc.get_bool_option(config, 'OPTIONS', 'MAKE_CHANGES')
+    check_mapping = RMc.get_bool_option(
+        config, 'OPTIONS', 'CHECK_MAPPING_DETAILS')
+    make_changes = RMc.get_bool_option(config, 'OPTIONS', 'MAKE_CHANGES')
 
-    # run active options
-    if RMc.get_bool_option(config, 'OPTIONS', 'CHECK_TEMPLATE_NAMES'):
-        check_template_names_feature(config, report_file, db_connection)
-    elif RMc.get_bool_option(config, 'OPTIONS', 'LIST_SOURCES'):
-        list_sources_feature(config, report_file, db_connection)
-    elif RMc.get_bool_option(config, 'OPTIONS', 'LIST_TEMPLATE_DETAILS'):
-        list_template_details_feature(
-            config, report_file, db_connection, False)
-    elif RMc.get_bool_option(config, 'OPTIONS', 'CHECK_MAPPING_DETAILS'):
+    if not check_template_names_feature(config, report_file, db_connection):
+        return
+    list_sources_feature(config, report_file, db_connection)
+    list_template_details_feature(config, report_file, db_connection, False)
+
+    if check_mapping and make_changes:
+        raise RMc.RM_Py_Exception(
+            "Only one of CHECK_MAPPING_DETAILS and MAKE_CHANGES may be on at a time.")
+    if check_mapping:
         check_mapping_feature(config, report_file, db_connection)
-    elif RMc.get_bool_option(config, 'OPTIONS', 'MAKE_CHANGES'):
+    elif make_changes:
         make_changes_feature(config, report_file, db_connection)
 
 
 # ===================================================DIV60==
 def check_template_names_feature(config, report_file, dbConnection):
 
+    report_file.write("\n=====================================================\n")
+    report_file.write("SOURCE TEMPLATES\n")
+    report_file.write("=====================================================\n")
+
     try:
         old_template_name = RMc.get_unquoted_value(
             config['SOURCE_TEMPLATES']['TEMPLATE_OLD'])
         new_template_name = RMc.get_unquoted_value(
             config['SOURCE_TEMPLATES']['TEMPLATE_NEW'])
-    except:
+    except (AttributeError, KeyError, TypeError) as exc:
         raise RMc.RM_Py_Exception(
-            "ERROR: CHECK_TEMPLATE_NAMES option requires specification"
-            " of both TEMPLATE_OLD and TEMPLATE_NEW.")
-    check_source_templates(report_file, dbConnection,
-                           old_template_name, new_template_name)
-    return
+            "ERROR: Set both [SOURCE_TEMPLATES] TEMPLATE_OLD and "
+            "TEMPLATE_NEW in the configuration file.") from exc
+    return check_source_templates(
+        report_file, dbConnection, old_template_name, new_template_name)
 
 
 # ===================================================DIV60==
@@ -107,23 +104,43 @@ def list_template_details_feature(config, reportF, dbConnection, include_mapping
             config['SOURCE_TEMPLATES']['TEMPLATE_OLD'])
         newTemplateName = RMc.get_unquoted_value(
             config['SOURCE_TEMPLATES']['TEMPLATE_NEW'])
-
-        mapping_source = config['FIELD_MAP']['MAPPING_SOURCE']
-        mapping_citation = config['FIELD_MAP']['MAPPING_CITATION']
-
-    except:
+    except (AttributeError, KeyError, TypeError) as exc:
         raise RMc.RM_Py_Exception(
-            "ERROR: LIST_TEMPLATE_DETAILS option requires specification"
-            " of TEMPLATE_OLD and TEMPLATE_NEW, MAPPING_SOURCE & MAPPING_CITATION.")
+            "ERROR: Set both [SOURCE_TEMPLATES] TEMPLATE_OLD and "
+            "TEMPLATE_NEW in the configuration file.") from exc
 
-    old_template_ID = get_src_template_IDrows(
-        dbConnection, oldTemplateName)[0][0]
-    new_template_ID = get_src_template_IDrows(
-        dbConnection, newTemplateName)[0][0]
-    dump_src_template_fields(reportF, dbConnection, old_template_ID)
-    dump_src_template_fields(reportF, dbConnection, new_template_ID)
+    old_template_ID = get_unique_template_id(dbConnection, oldTemplateName)
+    new_template_ID = get_unique_template_id(dbConnection, newTemplateName)
+    reportF.write("=====================================================\n")
+    reportF.write("TEMPLATE DETAILS\n")
+    reportF.write("=====================================================\n\n")
+    try:
+        old_fields = get_list_src_template_fields(old_template_ID, dbConnection)
+        new_fields = get_list_src_template_fields(new_template_ID, dbConnection)
+        all_fields = old_fields + new_fields
+        location_width = max(
+            (len(item[1]) for item in all_fields), default=0)
+        type_width = max((len(item[2]) for item in all_fields), default=0)
+        dump_src_template_fields(
+            reportF, dbConnection, old_template_ID, old_fields,
+            location_width, type_width)
+        dump_src_template_fields(
+            reportF, dbConnection, new_template_ID, new_fields,
+            location_width, type_width)
+    except (ET.ParseError, AttributeError, IndexError, TypeError,
+            UnicodeDecodeError) as exc:
+        raise RMc.RM_Py_Exception(
+            "ERROR: Could not read the field definitions for one of the "
+            "configured source templates. Check the templates in RootsMagic.") from exc
 
     if include_mapping:
+        try:
+            mapping_source = config['FIELD_MAP']['MAPPING_SOURCE']
+            mapping_citation = config['FIELD_MAP']['MAPPING_CITATION']
+        except KeyError as exc:
+            raise RMc.RM_Py_Exception(
+                "ERROR: Set [FIELD_MAP] MAPPING_SOURCE and MAPPING_CITATION "
+                "in the configuration file.") from exc
         reportF.write(
             '\nThe field mappings, as entered in the configuration file:\n\n')
         reportF.write('Source mapping:\n')
@@ -135,7 +152,7 @@ def list_template_details_feature(config, reportF, dbConnection, include_mapping
             reportF.write(each)
         reportF.write('\n\n')
 
-    if G_DEBUG:
+    if G_DEBUG and include_mapping:
         reportF.write('\n\nSource fields:\n')
         reportF.write(str(parse_field_mapping(mapping_source)))
         reportF.write('Source fields:\n')
@@ -152,30 +169,42 @@ def list_sources_feature(config, reportF, dbConnection):
             config['SOURCE_TEMPLATES']['TEMPLATE_OLD'])
         source_names_like = RMc.get_unquoted_value(
             config['SOURCES']['SOURCE_NAME_LIKE'])
-    except:
-        raise RMc.RM_Py_Exception(
-            "ERROR: LIST_SOURCES option requires specification of"
-            " both TEMPLATE_OLD and SOURCE_NAME_LIKE.")
+    except (AttributeError, KeyError, TypeError):
+        reportF.write(
+            "ERROR: Set [SOURCES] SOURCE_NAME_LIKE in the configuration file "
+            "to list matching sources.\n\n")
+        return False
 
-    oldTemplateID = get_src_template_IDrows(
-        dbConnection, old_template_name)[0][0]
-    reportF.write(F'\nSources with template name: "{old_template_name}"\n'
+    if not source_names_like:
+        reportF.write(
+            "ERROR: [SOURCES] SOURCE_NAME_LIKE cannot be empty. Use % to "
+            "match all sources using the old template.\n\n")
+        return False
+
+    oldTemplateID = get_unique_template_id(dbConnection, old_template_name)
+    reportF.write("\n=====================================================\n")
+    reportF.write("MATCHING SOURCES\n")
+    reportF.write("=====================================================\n")
+    reportF.write(F'Sources with template name: "{old_template_name}"\n'
                   F'and source name like: "{source_names_like}"\n\n'
                   F'Source #      Source Name\n\n')
 
-    srcTuples = get_selected_sources(
-        reportF, dbConnection, oldTemplateID, source_names_like)
+    try:
+        srcTuples = get_selected_sources(
+            reportF, dbConnection, oldTemplateID, source_names_like)
+    except RMc.RM_Py_Exception:
+        reportF.write(
+            "No sources found. Adjust [SOURCES] SOURCE_NAME_LIKE; use % to "
+            "list all sources using the old template.\n\n")
+        return False
     for src in srcTuples:
         reportF.write(str(src[0]) + '     ' + src[1] + '\n')
-    return
+    reportF.write('\n\n\n')
+    return True
 
 
 # ===================================================DIV60==
-def check_mapping_feature(config, report_file, dbConnection):
-
-    # confirms each field in mapping appears in the corresponding
-    # template description
-    list_template_details_feature(config, report_file, dbConnection, True)
+def validate_field_mappings(config, dbConnection):
 
     try:
         old_template_name = RMc.get_unquoted_value(
@@ -184,73 +213,122 @@ def check_mapping_feature(config, report_file, dbConnection):
             config['SOURCE_TEMPLATES']['TEMPLATE_NEW'])
         mapping_source = config['FIELD_MAP']['MAPPING_SOURCE']
         mapping_citation = config['FIELD_MAP']['MAPPING_CITATION']
-
-    except:
+    except (AttributeError, KeyError, TypeError) as exc:
         raise RMc.RM_Py_Exception(
-            "ERROR: LIST_TEMPLATE_DETAILS option requires specification"
-            " of TEMPLATE_OLD and TEMPLATE_NEW, MAPPING_SOURCE & MAPPING_CITATION.")
+            "ERROR: Set TEMPLATE_OLD and TEMPLATE_NEW in [SOURCE_TEMPLATES], "
+            "and MAPPING_SOURCE and MAPPING_CITATION in [FIELD_MAP].") from exc
+
+    if not isinstance(mapping_source, str) or not mapping_source.strip():
+        raise RMc.RM_Py_Exception(
+            "ERROR: [FIELD_MAP] MAPPING_SOURCE must contain field mappings.")
+    if not isinstance(mapping_citation, str) or not mapping_citation.strip():
+        raise RMc.RM_Py_Exception(
+            "ERROR: [FIELD_MAP] MAPPING_CITATION must contain field mappings.")
+
+    old_template_ID = get_unique_template_id(dbConnection, old_template_name)
+    new_template_ID = get_unique_template_id(dbConnection, new_template_name)
+    if old_template_ID == new_template_ID:
+        raise RMc.RM_Py_Exception(
+            "ERROR: TEMPLATE_OLD and TEMPLATE_NEW must refer to different "
+            "source templates.")
+
+    try:
+        old_fields = get_list_src_template_fields(old_template_ID, dbConnection)
+        new_fields = get_list_src_template_fields(new_template_ID, dbConnection)
+    except (ET.ParseError, AttributeError, IndexError, TypeError,
+            UnicodeDecodeError) as exc:
+        raise RMc.RM_Py_Exception(
+            "ERROR: Could not read the field definitions for one of the "
+            "configured source templates. Check the templates in RootsMagic.") from exc
+
+    old_source_fields = {
+        field[3] for field in old_fields if field[1] == "source"}
+    old_citation_fields = {
+        field[3] for field in old_fields if field[1] == "citation"}
+    new_source_fields = {
+        field[3] for field in new_fields if field[1] == "source"}
+    new_citation_fields = {
+        field[3] for field in new_fields if field[1] == "citation"}
 
     field_mapping_source = parse_field_mapping(mapping_source)
     field_mapping_citation = parse_field_mapping(mapping_citation)
+    validate_mapping_rows(
+        field_mapping_source, "MAPPING_SOURCE",
+        old_source_fields, new_source_fields, "source")
+    validate_mapping_rows(
+        field_mapping_citation, "MAPPING_CITATION",
+        old_citation_fields, new_citation_fields, "citation")
 
-    old_template_ID = get_src_template_IDrows(
-        dbConnection, old_template_name)[0][0]
-    new_template_ID = get_src_template_IDrows(
-        dbConnection, new_template_name)[0][0]
+    return (
+        old_template_ID, new_template_ID,
+        field_mapping_source, field_mapping_citation)
 
-    new_st_fields = get_list_src_template_fields(new_template_ID, dbConnection)
-    old_st_fields = get_list_src_template_fields(old_template_ID, dbConnection)
 
-    # make lists of the 4 types of source template fields
-    old_src_fields = []
-    for each in old_st_fields:
-        if each[1] == "source":
-            old_src_fields.append(each[3])
-    old_src_fields.append('NULL')
+# ===================================================DIV60==
+def validate_mapping_rows(mapping, mapping_name, old_fields, new_fields,
+                          field_category):
 
-    old_cit_fields = []
-    for each in old_st_fields:
-        if each[1] == "citation":
-            old_cit_fields.append(each[3])
-    old_cit_fields.append('NULL')
+    if not mapping:
+        raise RMc.RM_Py_Exception(
+            F"ERROR: {mapping_name} must contain at least one field mapping.")
 
-    new_src_fields = []
-    for each in new_st_fields:
-        if each[1] == "source":
-            new_src_fields.append(each[3])
-    new_src_fields.append('NULL')
-
-    new_cit_fields = []
-    for each in new_st_fields:
-        if each[1] == "citation":
-            new_cit_fields.append(each[3])
-    new_cit_fields.append('NULL')
-
-    # Confirm that the entered mapping uses correct fields
-    for each in field_mapping_source:
-        if each[0] not in old_src_fields:
-            raise RMc.RM_Py_Exception(F'"{each[0]}" is not a source field '
-                                      'in the existing source template.')
-        if each[1] not in new_src_fields:
-            raise RMc.RM_Py_Exception(F'"{each[1]}" is not a citation field '
-                                      'in the new source template.')
-
-    for each in field_mapping_citation:
-        if each[0] not in old_cit_fields:
-            raise RMc.RM_Py_Exception(F'"{each[0]}" is not a source field '
-                                      'in the existing source template.')
-        if each[1] not in new_cit_fields:
-            raise RMc.RM_Py_Exception(F'"{each[1]}" is not a citation field '
-                                      'in the new source template.')
-
-    for each in field_mapping_source:
-        if each[0] == 'NULL' and each[1] == 'NULL':
+    seen_sources = set()
+    seen_destinations = set()
+    for line_number, row in enumerate(mapping, start=1):
+        if len(row) != 2 or not row[0] or not row[1]:
             raise RMc.RM_Py_Exception(
-                'ERROR: A NULL NULL field mapping is not allowed.')
-    for each in field_mapping_citation:
-        if each[0] == 'NULL' and each[1] == 'NULL':
+                F'ERROR: {mapping_name} line {line_number} must use the format '
+                '"old field > new field".')
+
+        source_field, destination_field = row
+        if source_field == "NULL" and destination_field == "NULL":
             raise RMc.RM_Py_Exception(
-                'ERROR: A NULL NULL field mapping is not allowed.')
+                F"ERROR: {mapping_name} line {line_number} cannot map NULL to NULL.")
+        if source_field != "NULL" and source_field not in old_fields:
+            raise RMc.RM_Py_Exception(
+                F'ERROR: {mapping_name} line {line_number}: "{source_field}" '
+                F"is not a {field_category} field in the old source template.")
+        if destination_field != "NULL" and destination_field not in new_fields:
+            raise RMc.RM_Py_Exception(
+                F'ERROR: {mapping_name} line {line_number}: "{destination_field}" '
+                F"is not a {field_category} field in the new source template.")
+        if source_field != "NULL" and source_field in seen_sources:
+            raise RMc.RM_Py_Exception(
+                F"ERROR: {mapping_name} maps source field "
+                F'"{source_field}" more than once.')
+        if destination_field != "NULL" and destination_field in seen_destinations:
+            raise RMc.RM_Py_Exception(
+                F"ERROR: {mapping_name} maps to destination field "
+                F'"{destination_field}" more than once.')
+
+        if source_field != "NULL":
+            seen_sources.add(source_field)
+        if destination_field != "NULL":
+            seen_destinations.add(destination_field)
+
+
+# ===================================================DIV60==
+def check_mapping_feature(config, report_file, dbConnection):
+
+    report_file.write('\nThe field mappings, as entered in the configuration file:\n\n')
+    try:
+        field_map = config['FIELD_MAP']
+    except KeyError:
+        field_map = {}
+    for key, label in (
+            ('MAPPING_SOURCE', 'Source mapping'),
+            ('MAPPING_CITATION', 'Citation mapping')):
+        report_file.write(F'{label}:\n')
+        try:
+            mapping = field_map[key]
+        except KeyError:
+            report_file.write('<missing>')
+        else:
+            if mapping is not None:
+                report_file.write(mapping)
+        report_file.write('\n\n')
+
+    validate_field_mappings(config, dbConnection)
 
     report_file.write(
         "\n\n" "No problems detected in the specified mapping." '\n\n')
@@ -260,36 +338,47 @@ def check_mapping_feature(config, report_file, dbConnection):
 # ===================================================DIV60==
 def make_changes_feature(config, reportF, dbConnection):
 
-    # TODO requires RMNOCASE. Do this in another utility.
-    # if config['CITATIONS'].getboolean('EMPTY_CIT_NAME'):
-    #     RMc.reindex_RMNOCASE(dbConnection)
-
     try:
-        old_template_name = RMc.get_unquoted_value(
-            config['SOURCE_TEMPLATES']['TEMPLATE_OLD'])
-        new_template_name = RMc.get_unquoted_value(
-            config['SOURCE_TEMPLATES']['TEMPLATE_NEW'])
         source_names_like = RMc.get_unquoted_value(
             config['SOURCES']['SOURCE_NAME_LIKE'])
-        mapping_source = config['FIELD_MAP']['MAPPING_SOURCE']
-        mapping_citation = config['FIELD_MAP']['MAPPING_CITATION']
         # TODO confirm empty citation name boolean
-    except:
+    except (AttributeError, KeyError, TypeError) as exc:
         raise RMc.RM_Py_Exception(
-            "ERROR: MAKE_CHANGES option requires specification of TEMPLATE_OLD"
-            " TEMPLATE_NEW, SOURCE_NAME_LIKE, MAPPING_SOURCE & MAPPING_CITATION.")
+            "ERROR: Set [SOURCES] SOURCE_NAME_LIKE before using MAKE_CHANGES.") from exc
 
-    oldTemplateID = get_src_template_IDrows(
-        dbConnection, old_template_name)[0][0]
-    newTemplateID = get_src_template_IDrows(
-        dbConnection, new_template_name)[0][0]
+    if not source_names_like:
+        raise RMc.RM_Py_Exception(
+            "ERROR: [SOURCES] SOURCE_NAME_LIKE cannot be empty. Use % to "
+            "match all sources using the old template.")
 
-    field_mapping_source = parse_field_mapping(mapping_source)
-    field_mapping_citation = parse_field_mapping(mapping_citation)
+    oldTemplateID, newTemplateID, field_mapping_source, field_mapping_citation = (
+        validate_field_mappings(config, dbConnection))
 
     # srcTuples has a subset of sourceTable rows and columns
-    srcTuples = get_selected_sources(
-        reportF, dbConnection, oldTemplateID, source_names_like)
+    try:
+        srcTuples = get_selected_sources(
+            reportF, dbConnection, oldTemplateID, source_names_like)
+    except RMc.RM_Py_Exception as exc:
+        raise RMc.RM_Py_Exception(
+            "No sources match [SOURCES] SOURCE_NAME_LIKE. Adjust the pattern "
+            "or use % to select all sources using the old template.") from exc
+
+    for srcTuple in srcTuples:
+        try:
+            source_root = get_root_element(dbConnection, SourceID=srcTuple[0])
+            adjust_xml_fields(field_mapping_source, source_root)
+            for citationTuple in get_citations_of_source(dbConnection, srcTuple[0]):
+                citation_root = get_root_element(
+                    dbConnection, CitationID=citationTuple[0])
+                adjust_xml_fields(field_mapping_citation, citation_root)
+        except (ET.ParseError, AttributeError, TypeError, UnicodeDecodeError,
+                RMc.RM_Py_Exception) as exc:
+            raise RMc.RM_Py_Exception(
+                F"Cannot safely apply the configured mappings to source "
+                F'{srcTuple[0]} "{srcTuple[1]}". Check [FIELD_MAP] and the '
+                "source/citation data before running MAKE_CHANGES again. "
+                F"Details: {exc}") from exc
+
     for srcTuple in srcTuples:
         reportF.write(
             '=====================================================\n')
@@ -330,7 +419,6 @@ WHERE SourceID = ?;
 """
     dbConnection.execute(SqlStmt_src_w, (newSrcFields, newTemplateID, srcID))
 
-    dbConnection.commit()
     return
 
 
@@ -361,9 +449,6 @@ UPDATE CitationTable
 WHERE CitationID = ?;
 """
     dbConnection.execute(SqlStmt, (newCitFields, citation_ID))
-    #  requires RMNOCASE. Do this in a different utility. TODO
-    #  if config['CITATIONS'].getboolean('EMPTY_CIT_NAME'):
-    #      empty_citation_name(citation_ID, dbConnection)
     return
 
 
@@ -511,6 +596,8 @@ def parse_field_mapping(in_str):
     list_of_lines=in_str.splitlines()
     list_of_lists=[]
     for each_line in list_of_lines:
+        if not each_line.strip():
+            continue
         item_set=list(each_line.split(sep='>'))
         item_set=[x.strip() for x in item_set]
         item_set=[x.strip('"') for x in item_set]
@@ -537,32 +624,42 @@ def check_source_templates(reportF, dbConnection, oldTemplateName, newTemplateNa
 
     if newTemplateName == oldTemplateName:
         reportF.write("The old and new template names must be different.")
-        return
+        return False
 
     IDs=[]
     IDs=get_src_template_IDrows(dbConnection, oldTemplateName)
     if len(IDs) == 0:
         reportF.write(
-            F'Could not find a SourceTemplate named: "{oldTemplateName}"')
-        return
+            F'Could not find a SourceTemplate named: "{oldTemplateName}". '
+            "Check TEMPLATE_OLD in [SOURCE_TEMPLATES].")
+        return False
     if len(IDs) > 1:
         reportF.write(
-            F'"{oldTemplateName}" is not a unique name. Edit the name in RM and try again')
-        return
+            F'"{oldTemplateName}" is not a unique name. Edit the name in '
+            "RootsMagic and try again.")
+        return False
     reportF.write(F'"{oldTemplateName}" checks out OK\n')
 
     IDs=get_src_template_IDrows(dbConnection, newTemplateName)
     if len(IDs) == 0:
         reportF.write(
-            F'Could not find a SourceTemplate named: "{newTemplateName}"')
-        return
+            F'Could not find a SourceTemplate named: "{newTemplateName}". '
+            "Check TEMPLATE_NEW in [SOURCE_TEMPLATES].")
+        return False
     if len(IDs) > 1:
         reportF.write(
-            F'"{newTemplateName}" is not a unique name. Edit the name in RM and try again')
-        return
+            F'"{newTemplateName}" is not a unique name. Edit the name in '
+            "RootsMagic and try again.")
+        return False
+    if IDs[0][0] == get_src_template_IDrows(
+            dbConnection, oldTemplateName)[0][0]:
+        reportF.write(
+            "TEMPLATE_OLD and TEMPLATE_NEW resolve to the same source template. "
+            "Choose two different templates.")
+        return False
     reportF.write(F'"{newTemplateName}" checks out OK\n')
 
-    return
+    return True
 
 
 # ===================================================DIV60==
@@ -580,12 +677,36 @@ WHERE Name COLLATE NOCASE = ?;
 
 
 # ===================================================DIV60==
-def dump_src_template_fields(reportF, dbConnection, TemplateID):
+def get_unique_template_id(dbConnection, template_name):
 
-    field_list=get_list_src_template_fields(TemplateID, dbConnection)
+    template_rows = get_src_template_IDrows(dbConnection, template_name)
+    if not template_rows:
+        raise RMc.RM_Py_Exception(
+            F'Could not find a SourceTemplate named: "{template_name}". '
+            "Check [SOURCE_TEMPLATES] in the configuration file.")
+    if len(template_rows) > 1:
+        raise RMc.RM_Py_Exception(
+            F'"{template_name}" is not a unique name. Edit the name in '
+            "RootsMagic and try again.")
+    return template_rows[0][0]
+
+
+# ===================================================DIV60==
+def dump_src_template_fields(reportF, dbConnection, TemplateID, field_list,
+                             location_width, type_width):
+
+    if not field_list:
+        row = dbConnection.execute(
+            "SELECT Name FROM SourceTemplateTable WHERE TemplateID = ?",
+            (TemplateID,)).fetchone()
+        template_name = row[0] if row else F"Template ID {TemplateID}"
+        reportF.write(F'{template_name}\n(no fields defined)\n\n')
+        return
     reportF.write(field_list[0][0] + '\n')
     for item in field_list:
-        reportF.write(F'{item[1]}   {item[2]}     "{item[3]}"\n')
+        reportF.write(
+            F'{item[1]:<{location_width}}   '
+            F'{item[2]:<{type_width}}   "{item[3]}"\n')
     reportF.write('\n\n')
 
     for item in field_list:
