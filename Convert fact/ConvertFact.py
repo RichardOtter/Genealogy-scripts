@@ -4,7 +4,6 @@ sys.path.append(str(Path.resolve(Path(__file__).resolve().parent / '../RMpy pack
 
 import RMpy.common as RMc       # noqa #type: ignore
 import RMpy.launcher            # noqa #type: ignore
-from RMpy.common import q_str   # noqa #type: ignore
 
 # Requirements:
 #   RootsMagic database file

@@ -62,27 +62,23 @@ def main():
 def run_selected_features(config, db_connection, report_file):
 
     # test option values conversion to boolean
-    try:
-        config['OPTIONS'].getboolean('CHECK_TEMPLATE_NAMES')
-        config['OPTIONS'].getboolean('LIST_SOURCES')
-        config['OPTIONS'].getboolean('LIST_TEMPLATE_DETAILS')
-        config['OPTIONS'].getboolean('CHECK_MAPPING_DETAILS')
-        config['OPTIONS'].getboolean('MAKE_CHANGES')
-    except:
-        raise RMc.RM_Py_Exception(
-            'ERROR: One of the OPTIONS values could not be parsed as boolean. \n')
+    RMc.get_bool_option(config, 'OPTIONS', 'CHECK_TEMPLATE_NAMES')
+    RMc.get_bool_option(config, 'OPTIONS', 'LIST_SOURCES')
+    RMc.get_bool_option(config, 'OPTIONS', 'LIST_TEMPLATE_DETAILS')
+    RMc.get_bool_option(config, 'OPTIONS', 'CHECK_MAPPING_DETAILS')
+    RMc.get_bool_option(config, 'OPTIONS', 'MAKE_CHANGES')
 
     # run active options
-    if config['OPTIONS'].getboolean('CHECK_TEMPLATE_NAMES'):
+    if RMc.get_bool_option(config, 'OPTIONS', 'CHECK_TEMPLATE_NAMES'):
         check_template_names_feature(config, report_file, db_connection)
-    elif config['OPTIONS'].getboolean('LIST_SOURCES'):
+    elif RMc.get_bool_option(config, 'OPTIONS', 'LIST_SOURCES'):
         list_sources_feature(config, report_file, db_connection)
-    elif config['OPTIONS'].getboolean('LIST_TEMPLATE_DETAILS'):
+    elif RMc.get_bool_option(config, 'OPTIONS', 'LIST_TEMPLATE_DETAILS'):
         list_template_details_feature(
             config, report_file, db_connection, False)
-    elif config['OPTIONS'].getboolean('CHECK_MAPPING_DETAILS'):
+    elif RMc.get_bool_option(config, 'OPTIONS', 'CHECK_MAPPING_DETAILS'):
         check_mapping_feature(config, report_file, db_connection)
-    elif config['OPTIONS'].getboolean('MAKE_CHANGES'):
+    elif RMc.get_bool_option(config, 'OPTIONS', 'MAKE_CHANGES'):
         make_changes_feature(config, report_file, db_connection)
 
 
@@ -90,9 +86,9 @@ def run_selected_features(config, db_connection, report_file):
 def check_template_names_feature(config, report_file, dbConnection):
 
     try:
-        old_template_name = unquote_config_string(
+        old_template_name = RMc.get_unquoted_value(
             config['SOURCE_TEMPLATES']['TEMPLATE_OLD'])
-        new_template_name = unquote_config_string(
+        new_template_name = RMc.get_unquoted_value(
             config['SOURCE_TEMPLATES']['TEMPLATE_NEW'])
     except:
         raise RMc.RM_Py_Exception(
@@ -107,9 +103,9 @@ def check_template_names_feature(config, report_file, dbConnection):
 def list_template_details_feature(config, reportF, dbConnection, include_mapping):
 
     try:
-        oldTemplateName = unquote_config_string(
+        oldTemplateName = RMc.get_unquoted_value(
             config['SOURCE_TEMPLATES']['TEMPLATE_OLD'])
-        newTemplateName = unquote_config_string(
+        newTemplateName = RMc.get_unquoted_value(
             config['SOURCE_TEMPLATES']['TEMPLATE_NEW'])
 
         mapping_source = config['FIELD_MAP']['MAPPING_SOURCE']
@@ -152,9 +148,9 @@ def list_template_details_feature(config, reportF, dbConnection, include_mapping
 def list_sources_feature(config, reportF, dbConnection):
 
     try:
-        old_template_name = unquote_config_string(
+        old_template_name = RMc.get_unquoted_value(
             config['SOURCE_TEMPLATES']['TEMPLATE_OLD'])
-        source_names_like = unquote_config_string(
+        source_names_like = RMc.get_unquoted_value(
             config['SOURCES']['SOURCE_NAME_LIKE'])
     except:
         raise RMc.RM_Py_Exception(
@@ -182,9 +178,9 @@ def check_mapping_feature(config, report_file, dbConnection):
     list_template_details_feature(config, report_file, dbConnection, True)
 
     try:
-        old_template_name = unquote_config_string(
+        old_template_name = RMc.get_unquoted_value(
             config['SOURCE_TEMPLATES']['TEMPLATE_OLD'])
-        new_template_name = unquote_config_string(
+        new_template_name = RMc.get_unquoted_value(
             config['SOURCE_TEMPLATES']['TEMPLATE_NEW'])
         mapping_source = config['FIELD_MAP']['MAPPING_SOURCE']
         mapping_citation = config['FIELD_MAP']['MAPPING_CITATION']
@@ -269,11 +265,11 @@ def make_changes_feature(config, reportF, dbConnection):
     #     RMc.reindex_RMNOCASE(dbConnection)
 
     try:
-        old_template_name = unquote_config_string(
+        old_template_name = RMc.get_unquoted_value(
             config['SOURCE_TEMPLATES']['TEMPLATE_OLD'])
-        new_template_name = unquote_config_string(
+        new_template_name = RMc.get_unquoted_value(
             config['SOURCE_TEMPLATES']['TEMPLATE_NEW'])
-        source_names_like = unquote_config_string(
+        source_names_like = RMc.get_unquoted_value(
             config['SOURCES']['SOURCE_NAME_LIKE'])
         mapping_source = config['FIELD_MAP']['MAPPING_SOURCE']
         mapping_citation = config['FIELD_MAP']['MAPPING_CITATION']
@@ -520,21 +516,6 @@ def parse_field_mapping(in_str):
         item_set=[x.strip('"') for x in item_set]
         list_of_lists.append(item_set)
     return list_of_lists
-
-
-# ===================================================DIV60==
-def unquote_config_string(instr):
-
-    # deals with names with leading and/or trailing space or quote characters
-    # name must be enclosed in quotes.
-    # can't deal with names containing both kinds of quotes and spaces !!
-    if instr.count('"') == 0 and instr.count("'") == 0:
-        return instr
-    else:
-        if instr[0] == '"':
-            return instr.replace('"', '')
-        elif instr[0] == "'":
-            return instr.replace("'", '')
 
 
 # ===================================================DIV60==

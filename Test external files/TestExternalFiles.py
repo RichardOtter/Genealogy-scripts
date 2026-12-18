@@ -8,7 +8,6 @@ import hashlib
 
 import RMpy.common as RMc       # noqa #type: ignore
 import RMpy.launcher            # noqa #type: ignore
-from RMpy.common import q_str   # noqa #type: ignore
 import RMpy.gitignore  # type: ignore
 
 
@@ -166,31 +165,31 @@ def missing_files_feature(config, db_connection, report_file):
         if dir_path.is_file():
             missing_items += 1
             report_file.write(
-                f"\n" "Directory path points to a file, not a folder:\n"
-                f"{RMc.q_str(dir_path)}\nfor file: {RMc.q_str(file_name)}\n")
+                F"\n" "Directory path points to a file, not a folder:\n"
+                F'"{dir_path}"\nfor file: "{file_name}"\n')
             if show_original_path:
                 report_file.write(
-                    f"{label_original_path} {RMc.q_str(dir_path_original)}\n")
+                    F'{label_original_path} "{dir_path_original}"\n')
 
             continue
         if not dir_path.is_dir():
             missing_items += 1
             report_file.write(
-                f"\n" "Directory path cannot be found:\n"
-                f"{RMc.q_str(dir_path)}\nfor file: {RMc.q_str(file_name)}\n")
+                F"\n" "Directory path cannot be found:\n"
+                F'"{dir_path}"\nfor file: "{file_name}"\n')
             if show_original_path:
                 report_file.write(
-                    f"{label_original_path} {RMc.q_str(dir_path_original)}\n")
+                    F'{label_original_path} "{dir_path_original}"\n')
             continue
         if file_path.is_file():
             if not case_insensitive and str(file_path) != str(file_path.resolve()):
                 missing_items += 1
                 report_file.write(
-                    f"\n" "File path with correct case not found:\n"
-                    f"{RMc.q_str(dir_path)}\nfor file: {RMc.q_str(file_name)}\n")
+                    F"\n" "File path with correct case not found:\n"
+                    F'"{dir_path}"\nfor file: "{file_name}"\n')
                 if show_original_path:
                     report_file.write(
-                        f"{label_original_path} {RMc.q_str(dir_path_original)}\n")
+                        F'{label_original_path} "{dir_path_original}"\n')
             else:
                 # found the file, on to the next one
                 continue
@@ -198,23 +197,23 @@ def missing_files_feature(config, db_connection, report_file):
             if file_path.is_dir():
                 missing_items += 1
                 report_file.write(
-                    f"\nPath does not lead to a file (perhaps a folder):\n"
-                    f"{RMc.q_str(file_path)} \n")
+                    F"\nPath does not lead to a file (perhaps a folder):\n"
+                    F'"{file_path}" \n')
                 if show_original_path:
                     report_file.write(
-                        f"{label_original_path} {RMc.q_str(row[0])} \n")
+                        F'{label_original_path} "{row[0]}" \n')
             else:
                 missing_items += 1
                 report_file.write(
-                    f"\n" "File path not found:\n"
-                    f"{RMc.q_str(dir_path)}\nfor file: {RMc.q_str(file_name)} \n")
+                    F"\n" "File path not found:\n"
+                    F'"{dir_path}"\nfor file: "{file_name}" \n')
                 if show_original_path:
                     report_file.write(
-                        f"{label_original_path} {RMc.q_str(dir_path_original)} \n")
+                        F'{label_original_path} "{dir_path_original}" \n')
 
     if missing_items > 0:
-        report_file.write(f"\nNumber of file links in "
-                          f"database not found on disk: {missing_items} \n")
+        report_file.write(F"\nNumber of file links in "
+                          F"database not found on disk: {missing_items} \n")
 
     if missing_items == 0:
         report_file.write("\n    No files were found missing.\n")
@@ -241,10 +240,10 @@ def list_unreferenced_files_feature(config, db_connection, report_file):
     # Validate the folder path
     if not ext_files_folder_path.exists():
         raise RMc.RM_Py_Exception(
-            f"ERROR: Directory path for SEARCH_ROOT_FLDR_PATH was not found: {RMc.q_str(ext_files_folder_path)}\n")
+            F'ERROR: Directory path for SEARCH_ROOT_FLDR_PATH was not found: "{ext_files_folder_path}"\n')
     if not ext_files_folder_path.is_dir():
         raise RMc.RM_Py_Exception(
-            f"ERROR: Path is not a directory: {RMc.q_str(ext_files_folder_path)} \n")
+            F'ERROR: Path is not a directory: "{ext_files_folder_path}" \n')
 
     # First check database for empty paths or filenames
     report_empty_paths(db_connection, report_file)
@@ -273,8 +272,7 @@ def list_unreferenced_files_feature(config, db_connection, report_file):
         # don't print full path from root folder
         cutoff = len(str(ext_files_folder_path))
         for i in range(len(unref_files)):
-            report_file.write(
-                RMc.q_str("." + str(unref_files[i])[cutoff:]) + "\n")
+            report_file.write(F'".{str(unref_files[i])[cutoff:]}"\n')
 
         report_file.write("\nFiles in processed folder not referenced by the database: "
                           + str(len(unref_files)) + "\n")
@@ -283,11 +281,11 @@ def list_unreferenced_files_feature(config, db_connection, report_file):
 
     possibly_unexpected = len(db_file_list) - len(filesystem_folder_file_list)
     summary = (
-        f"\n    Folder processed:  {ext_files_folder_path}"
-        f"\n    Number of files in folder: {
+        F"\n    Folder processed:  {ext_files_folder_path}"
+        F"\n    Number of files in folder: {
             len(filesystem_folder_file_list)} (exclusive of ignored items)"
-        f"\n    Number of database file links: {len(db_file_list)}"
-        f"\n    # DB links minus # non-ignored files: {possibly_unexpected} \n")
+        F"\n    Number of database file links: {len(db_file_list)}"
+        F"\n    # DB links minus # non-ignored files: {possibly_unexpected} \n")
 
     report_file.write(summary)
 
@@ -313,10 +311,9 @@ def files_with_no_tags_feature(config, db_connection, report_file):
         dir_path_orig = row[0]
         dir_path = expand_relative_dir_path(row[0])
         file_path = dir_path / row[1]
-        report_file.write(f'"{file_path}" \n')
+        report_file.write(F'"{file_path}" \n')
         if show_orig_path:
-            report_file.write(label_orig_path
-                              + RMc.q_str(dir_path_orig) + "\n")
+            report_file.write(F'{label_orig_path}"{dir_path_orig}"\n')
 
     if not found_no_tag_files:
         report_file.write("\n    No files with no tags were found.\n")
@@ -348,10 +345,10 @@ def list_folders_feature(config, db_connection, report_file):
         found_some_folders = True
         report_file.write(str(expand_relative_dir_path(row[0])) + "\n")
         if show_orig_path:
-            report_file.write(f"{label_orig_path} {RMc.q_str(row[0])} \n")
+            report_file.write(F'{label_orig_path} "{row[0]}" \n')
 
     if found_some_folders:
-        report_file.write(f"\n Folders referenced in database: {len(rows)} \n")
+        report_file.write(F"\n Folders referenced in database: {len(rows)} \n")
 
     if not found_some_folders:
         report_file.write("\n    No folders found in database.\n")
@@ -377,7 +374,7 @@ def duplicate_file_paths_feature(db_connection, report_file):
         dirPathOrig = row[0]
         dir_path = expand_relative_dir_path(row[0])
         file_path = dir_path / row[1]
-        report_file.write(RMc.q_str(file_path) + "\n")
+        report_file.write(F'"{file_path}"\n')
 
     if not found_some_dup_files:
         report_file.write(
@@ -400,7 +397,7 @@ def duplicate_file_names_feature(db_connection, report_file):
     for row in cur:
         found_some_dup_files = True
         file_name = row[0]
-        report_file.write(RMc.q_str(file_name) + "\n")
+        report_file.write(F'"{file_name}"\n')
 
     if not found_some_dup_files:
         report_file.write(
@@ -430,7 +427,7 @@ def file_hash_feature(config, db_connection, report_file):
         hash_file_folder.mkdir(parents=True, exist_ok=True)
     except OSError as exc:
         raise RMc.RM_Py_Exception(
-            f"ERROR: Cannot create hash folder:{RMc.q_str(hash_file_folder)} \n\n") from exc
+            F'ERROR: Cannot create hash folder:"{hash_file_folder}" \n\n') from exc
 
     hash_file_path = hash_file_folder / \
         Path("MediaFiles_HASH_" + RMc.time_stamp_now("file") + ".txt")
@@ -438,8 +435,8 @@ def file_hash_feature(config, db_connection, report_file):
     try:
         with open(hash_file_path, mode='w', encoding='utf-8') as hash_file:
             report_file.write(
-                f"MD5 hash of files saved in file:\n"
-                f"{hash_file_path} \n\n")
+                F"MD5 hash of files saved in file:\n"
+                F"{hash_file_path} \n\n")
             cur = get_db_file_list(db_connection)
 
             for row in cur:
@@ -450,15 +447,15 @@ def file_hash_feature(config, db_connection, report_file):
                 if not dir_path.exists():
                     found_some_missing_files = True
                     report_file.write(
-                        f"Directory path not found: \n{dir_path} \n"
-                        f" for file: {RMc.q_str(row[1])} \n")
+                        F"Directory path not found: \n{dir_path} \n"
+                        F' for file: "{row[1]}" \n')
 
                 else:
                     if file_path.exists():
                         if not file_path.is_file():
                             found_some_missing_files = True
                             report_file.write(
-                                f"File path is not a file: \n{file_path} \n")
+                                F"File path is not a file: \n{file_path} \n")
                         # take hash
                         BUF_SIZE = 65536  # reads in 64kb chunks
 
@@ -471,15 +468,15 @@ def file_hash_feature(config, db_connection, report_file):
                                 if not data:
                                     break
                                 md5.update(data)
-                        hash_file.write(f"{file_path!s} \n"
-                                        f"{md5.hexdigest()} \n\n")
+                        hash_file.write(F"{file_path!s} \n"
+                                        F"{md5.hexdigest()} \n\n")
                     else:
                         found_some_missing_files = True
                         report_file.write(
-                            f"File path not found: \n{file_path} \n")
+                            F"File path not found: \n{file_path} \n")
     except OSError as exc:
         raise RMc.RM_Py_Exception(
-            f"ERROR: Cannot create the hash file:{RMc.q_str(hash_file_path)} \n\n") from exc
+            F'ERROR: Cannot create the hash file:"{hash_file_path}" \n\n') from exc
 
     if not found_some_missing_files:
         report_file.write("\n    All files were processed.\n")
@@ -512,13 +509,13 @@ def files_not_in_media_folder_feature(config, db_connection, report_file):
             found_files += 1
             dir_path = expand_relative_dir_path(row[0])
             file_path = dir_path / row[1]
-            report_file.write(f"{file_path} \n")
+            report_file.write(F"{file_path} \n")
             if show_original_path:
-                report_file.write(f"{label_orig_path} {RMc.q_str(row[0])}\n\n")
+                report_file.write(F'{label_orig_path} "{row[0]}"\n\n')
 
     if found_files > 0:
         report_file.write(
-            f"\nNumber of file links in database not in Media Folder: {found_files} \n")
+            F"\nNumber of file links in database not in Media Folder: {found_files} \n")
 
     if found_files == 0:
         report_file.write(
@@ -574,14 +571,14 @@ def report_empty_paths(db_connection, report_file):
     rows = cur.fetchall()
     if len(rows) != 0:
         report_file.write(
-            f"{len(rows)} entires with blank filename or path found:\n\n")
+            F"{len(rows)} entires with blank filename or path found:\n\n")
         for row in rows:
             # MediaPath, MediaFile, Caption, Description
             report_file.write(
-                f"Path       = {row[0]} \n"
-                f"File Name  = {row[1]} \n"
-                f"Caption    = {row[2]} \n"
-                f"Description= {row[3]} \n\n")
+                F"Path       = {row[0]} \n"
+                F"File Name  = {row[1]} \n"
+                F"Caption    = {row[2]} \n"
+                F"Description= {row[3]} \n\n")
 
 
 # ===================================================DIV60==
@@ -636,11 +633,11 @@ def section(pos, name, report_file):
 
     Divider = "="*60 + "===DIV70=="
     if pos == "START":
-        text = f"\n{Divider}\n=== Start of {RMc.q_str(name)} listing\n\n"
+        text = F'\n{Divider}\n=== Start of "{name}" listing\n\n'
     elif pos == "END":
-        text = f"\n=== End of {RMc.q_str(name)} listing\n"
+        text = F'\n=== End of "{name}" listing\n'
     elif pos == "FINAL":
-        text = f"\n{Divider}\n=== End of Report\n"
+        text = F"\n{Divider}\n=== End of Report\n"
     else:
         raise RMc.RM_Py_Exception(
             "INTERNAL ERROR: Section position not correctly defined")
@@ -770,7 +767,7 @@ def folder_contents_minus_ignored(dir_path, config, report_file):
         ignore_file_path = dir_path / ignore_file_name
         if not ignore_file_path.exists():
             raise RMc.RM_Py_Exception(
-                f"Option:IGNORED_ITEMS_FILE requires the file:\n{ignore_file_path}")
+                F"Option:IGNORED_ITEMS_FILE requires the file:\n{ignore_file_path}")
 
         matches = RMpy.gitignore.parse(str(ignore_file_path), encoding="utf-8")
 

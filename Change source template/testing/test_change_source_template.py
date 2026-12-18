@@ -96,14 +96,11 @@ class ChangeSourceTemplateTests(unittest.TestCase):
         })
         return config
 
-    def test_parse_field_mapping_and_unquote_config_string(self):
+    def test_parse_field_mapping(self):
         self.assertEqual(
             [["Title", "Title"], ["OldSource", "NULL"], ["NULL", "NewSource"]],
             CHANGE.parse_field_mapping(
                 ' "Title" > "Title"\nOldSource > NULL\nNULL > NewSource '))
-        self.assertEqual("Old Template", CHANGE.unquote_config_string('"Old Template"'))
-        self.assertEqual("Old Template", CHANGE.unquote_config_string("'Old Template'"))
-        self.assertEqual("unquoted", CHANGE.unquote_config_string("unquoted"))
 
     def test_adjust_xml_fields_renames_deletes_and_creates_fields(self):
         root = ET.fromstring(

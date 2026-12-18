@@ -4,7 +4,6 @@ sys.path.append(str(Path.resolve(Path(__file__).resolve().parent / '../RMpy pack
 
 import RMpy.common as RMc       # noqa #type: ignore
 import RMpy.launcher            # noqa #type: ignore
-from RMpy.common import q_str   # noqa #type: ignore
 
 
 G_DEBUG = False
@@ -118,9 +117,9 @@ def section(pos, name, report_file):
 
     Divider = "="*60 + "===DIV70=="
     if pos == "START":
-        text = F"\n{Divider}\n=== Start of {RMc.q_str(name)} listing\n\n"
+        text = F'\n{Divider}\n=== Start of "{name}" listing\n\n'
     elif pos == "END":
-        text = F"\n=== End of {RMc.q_str(name)} listing\n"
+        text = F'\n=== End of "{name}" listing\n'
     elif pos == "FINAL":
         text = F"\n{Divider}\n=== End of Report\n"
     else:

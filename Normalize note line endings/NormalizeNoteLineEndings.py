@@ -61,7 +61,7 @@ def run_selected_features(config, db_connection, report_file):
             'ERROR: section: [OPTIONS], key: EOL_STYLE must be specified.\n')
     if eol_style not in ('LF', 'CRLF'):
         raise RMc.RM_Py_Exception(
-            F'ERROR: EOL_STYLE must be LF or CRLF, found: {RMc.q_str(eol_style)}\n')
+            F'ERROR: EOL_STYLE must be LF or CRLF, found: "{eol_style}"\n')
     new_eol = '\n' if eol_style == 'LF' else '\r\n'
 
     try:
@@ -160,7 +160,7 @@ def primary_key_column(connection, table_name):
         if column[5] == 1:
             return column[1]
     raise RMc.RM_Py_Exception(
-        F'ERROR: table {RMc.q_str(table_name)} has no single-column primary key.\n')
+        F'ERROR: table "{table_name}" has no single-column primary key.\n')
 
 
 # ===================================================DIV60==

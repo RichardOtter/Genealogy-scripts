@@ -8,6 +8,7 @@ import configparser
 from tkinter import messagebox
 import tkinter as tk
 from datetime import datetime
+import RMpy.common as RMc
 import RMpy.launcher
 import RMpy.RMDate
 
@@ -70,14 +71,10 @@ def build_gui(config, db_connection, report_file):
 
 
 def load_config(config):
-    auto_close = 1
     delay_ms = 3000
 
-    try:
-        auto_close_value = config['OPTIONS']['AUTO_CLOSE']
-        auto_close = 1 if str(auto_close_value).strip().lower() in {'1', 'true', 'yes', 'on'} else 0
-    except (KeyError, configparser.Error, ValueError):
-        auto_close = 1
+    auto_close = 1 if RMc.get_bool_option(
+        config, 'OPTIONS', 'AUTO_CLOSE', default=True) else 0
 
     try:
         delay_ms = int(config['OPTIONS']['AUTO_CLOSE_DELAY_MS'])

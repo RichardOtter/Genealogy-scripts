@@ -4,7 +4,6 @@ sys.path.append(str(Path.resolve(Path(__file__).resolve().parent / '../RMpy pack
 
 import RMpy.common as RMc       # noqa #type: ignore
 import RMpy.launcher            # noqa #type: ignore
-from RMpy.common import q_str   # noqa #type: ignore
 
 # Requirements:
 #   RootsMagic database file
@@ -75,7 +74,7 @@ def color_from_group_feature(config, db_connection, report_file):
             config[color_cmd_name]
         except:
             raise RMc.RM_Py_Exception(
-                F'section: [{q_str(color_cmd_name)}]   not found.')
+                F'section: ["{color_cmd_name}"]   not found.')
 
     Divider = "="*50 + "===DIV60=="
 
@@ -478,11 +477,11 @@ WHERE TagName=:Name COLLATE NOCASE AND TagType=0 COLLATE NOCASE
     GroupID=result[1]
 
     if existingNumber > 1:
-        raise RMc.RM_Py_Exception(F"\nERROR: Group: {q_str(group_name)}  exists more than once in the database.\n"
+        raise RMc.RM_Py_Exception(F'\nERROR: Group: "{group_name}"  exists more than once in the database.\n'
                                   "Rename one of the duplicates. \n")
     elif existingNumber == 0:
         raise RMc.RM_Py_Exception(
-            F'\nERROR: Group: {q_str(group_name)} does not exist in the database. \n')
+            F'\nERROR: Group: "{group_name}" does not exist in the database. \n')
 
     return GroupID
 

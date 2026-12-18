@@ -4,7 +4,6 @@ sys.path.append(str(Path.resolve(Path(__file__).resolve().parent / '../RMpy pack
 
 import RMpy.common as RMc       # noqa #type: ignore
 import RMpy.launcher            # noqa #type: ignore
-from RMpy.common import q_str   # noqa #type: ignore
 
 # Requirements:
 #   RootsMagic database file
@@ -68,7 +67,7 @@ def RunSQLGroupFeature(config, db_connection, report_file):
             config[group_name]
         except:
             raise RMc.RM_Py_Exception(
-                F'Section: [{q_str(group_name)}]   not found.')
+                F'Section: ["{group_name}"]   not found.')
 
     for group_name in group_name_list:
         if group_name == '':
@@ -87,7 +86,7 @@ def update_group(db_connection, config, report_file, group_name):
         SQL_statement = config[group_name]['SQL_QUERY']
     except:
         raise RMc.RM_Py_Exception(
-            F'Section: [{q_str(group_name)}],  key: SQL_QUERY not found.')
+            F'Section: ["{group_name}"],  key: SQL_QUERY not found.')
 
     if SQL_statement == '':
         raise RMc.RM_Py_Exception(
@@ -156,15 +155,15 @@ WHERE TagName COLLATE NOCASE = ? AND TagType COLLATE NOCASE = 0;
     GroupID = result[1]
 
     if existingNumber > 1:
-        raise RMc.RM_Py_Exception(f"\nERROR: Group: {q_str(Name)}  exists more than once in the database.\n"
+        raise RMc.RM_Py_Exception(F'\nERROR: Group: "{Name}"  exists more than once in the database.\n'
                                   "Rename one of the duplicates. \n")
 
     if existingNumber == 1:
-        report_file.write(f"Group: {q_str(Name)} will be updated. \n")
+        report_file.write(F'Group: "{Name}" will be updated. \n')
 
     else:  # existingNumber == 0
         raise RMc.RM_Py_Exception(
-            f"\nERROR: Group: {q_str(Name)} does not exist in the database. \n")
+            F'\nERROR: Group: "{Name}" does not exist in the database. \n')
 
     return GroupID
 

@@ -54,12 +54,6 @@ def reindex_RMNOCASE(dbConnection):
 
 
 # ===================================================DIV60==
-def q_str(in_str):
-
-    return '"' + str(in_str) + '"'
-
-
-# ===================================================DIV60==
 def get_bool_option(config, section_name, option_name, default=False):
 
     if not config.has_option(section_name, option_name):

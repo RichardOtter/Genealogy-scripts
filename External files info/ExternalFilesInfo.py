@@ -10,7 +10,7 @@ import hashlib
 
 import RMpy.common as RMc       # noqa #type: ignore
 import RMpy.launcher            # noqa #type: ignore
-from RMpy.common import q_str   # noqa #type: ignore
+import RMpy.UTCModDate as UTCModDate  # noqa #type: ignore
 
 
 # NOTE A test mode is defined whereby a hardcoded media folder is used
@@ -63,8 +63,7 @@ G_db_file_folder_path = None
 
 G_DEBUG = False
 
-# These are used by the time conversion routines
-MMJD_OFFSET =  2_415_018.5   # the microsoft standard used in Excel
+# This is used by the NTFS timestamp routines
 FILETIME_EPOCH = datetime.datetime(1601, 1, 1, tzinfo=datetime.timezone.utc)
 
 # ===================================================DIV60==
@@ -487,9 +486,9 @@ def section(pos, name, report_file):
 
     Divider = "="*60 + "===DIV70=="
     if pos == "START":
-        text = F"\n{Divider}\n=== Start of {RMc.q_str(name)} listing\n\n"
+        text = F'\n{Divider}\n=== Start of "{name}" listing\n\n'
     elif pos == "END":
-        text = F"\n=== End of {RMc.q_str(name)} listing\n"
+        text = F'\n=== End of "{name}" listing\n'
     elif pos == "FINAL":
         text = F"\n{Divider}\n=== End of Report\n"
     else:
@@ -584,77 +583,10 @@ def get_media_directory() ->Path:
     return Path(media_folder_path)
 
 
-# ===================================================DIV60==
-# MJD conversion helpers
-# ---------------------------------------------------------
-
-def datetime_to_mjd_float(dt):
-    """Convert datetime → Microsoft Modified Julian Date (float)."""
-    if dt.tzinfo is None:
-        dt = dt.astimezone()
-    dt = dt.astimezone(datetime.timezone.utc)
-
-    year = dt.year
-    month = dt.month
-    day_fraction = (
-        dt.day +
-        dt.hour / 24 +
-        dt.minute / 1440 +
-        dt.second / 86400 +
-        dt.microsecond / 86400_000_000
-    )
-
-    if month <= 2:
-        year -= 1
-        month += 12
-
-    A = year // 100
-    B = 2 - A + (A // 4)
-
-    jd = (
-        int(365.25 * (year + 4716)) +
-        int(30.6001 * (month + 1)) +
-        day_fraction + B - 1524.5
-    )
-
-    return jd - MMJD_OFFSET
-
-def mjd_float_to_datetime(mjd, LocalTZ=False):
-    jd = mjd + MMJD_OFFSET
-
-    Z = int(jd + 0.5)
-    F = (jd + 0.5) - Z
-
-    if Z < 2299161:
-        A = Z
-    else:
-        alpha = int((Z - 1867216.25) / 36524.25)
-        A = Z + 1 + alpha - (alpha // 4)
-
-    B = A + 1524
-    C = int((B - 122.1) / 365.25)
-    D = int(365.25 * C)
-    E = int((B - D) / 30.6001)
-
-    day = B - D - int(30.6001 * E) + F
-    month = E - 1 if E < 14 else E - 13
-    year = C - 4716 if month > 2 else C - 4715
-
-    day_int = int(day)
-    frac = day - day_int
-    seconds = frac * 86400
-
-    dt = datetime.datetime(year, month, day_int, tzinfo=datetime.timezone.utc) \
-         + datetime.timedelta(seconds=seconds)
-
-    if LocalTZ:
-        return dt.astimezone()   # system local timezone
-
-    return dt
-
 # ---------------------------------------------------------
 def local_time_str(mjd):
-    return mjd_float_to_datetime(mjd, LocalTZ=True).strftime("%Y-%m-%d %H:%M:%S")
+    return UTCModDate.ms_mjd_to_datetime(
+        mjd, to_local=True).strftime("%Y-%m-%d %H:%M:%S")
 
 
 # ---------------------------------------------------------
@@ -714,8 +646,8 @@ def get_file_info_tuple(path):
 
     return (
         stat.st_size,
-        datetime_to_mjd_float(created),
-        datetime_to_mjd_float(modified)
+        UTCModDate.datetime_to_ms_mjd(created),
+        UTCModDate.datetime_to_ms_mjd(modified)
     )
 
 # ---------------------------------------------------------
@@ -725,8 +657,8 @@ def set_file_dates_from_mjd_float(path, mjd_tuple):
     """
     created_mjd, modified_mjd = mjd_tuple
 
-    created_dt = mjd_float_to_datetime(created_mjd)
-    modified_dt = mjd_float_to_datetime(modified_mjd)
+    created_dt = UTCModDate.ms_mjd_to_datetime(created_mjd)
+    modified_dt = UTCModDate.ms_mjd_to_datetime(modified_mjd)
 
     set_ntfs_times(path, created_dt, modified_dt)
 
